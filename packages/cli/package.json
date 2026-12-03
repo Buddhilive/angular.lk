@@ -1,0 +1,11 @@
+{
+  "name": "@angular-lk/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shadcn-style CLI and registry tooling for Angular Layout Kit (angular.lk)",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "echo \"CLI not implemented yet (Stage 8)\""
+  }
+}
