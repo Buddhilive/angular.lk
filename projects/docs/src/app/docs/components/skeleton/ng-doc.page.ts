@@ -1,0 +1,13 @@
+import { NgDocPage } from '@ng-doc/core';
+import ComponentsCategory from '../ng-doc.category';
+import { SkeletonDemoComponent } from './skeleton-demo.component';
+
+const SkeletonPage: NgDocPage = {
+  title: 'Skeleton',
+  mdFile: './index.md',
+  category: ComponentsCategory,
+  order: 11,
+  demos: { SkeletonDemoComponent },
+};
+
+export default SkeletonPage;
