@@ -7,6 +7,10 @@
   },
   "sideEffects": false,
   "exports": {
-    ".": "./src/public-api.ts"
+    ".": "./src/public-api.ts",
+    "./styles/tokens.css": "./src/styles/tokens.css",
+    "./styles/themes.css": "./src/styles/themes.css",
+    "./styles/presets.css": "./src/styles/presets.css",
+    "./styles/index.css": "./src/styles/index.css"
   }
 }
