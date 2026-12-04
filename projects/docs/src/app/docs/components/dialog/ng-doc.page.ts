@@ -1,0 +1,13 @@
+import { NgDocPage } from '@ng-doc/core';
+import ComponentsCategory from '../ng-doc.category';
+import { DialogDemoComponent } from './dialog-demo.component';
+
+const DialogPage: NgDocPage = {
+  title: 'Dialog',
+  mdFile: './index.md',
+  category: ComponentsCategory,
+  order: 29,
+  demos: { DialogDemoComponent },
+};
+
+export default DialogPage;
