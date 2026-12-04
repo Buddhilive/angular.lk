@@ -130,3 +130,27 @@
     outline-offset: 2px;
   }
 }
+
+/* Stage 4: Native <details> disclosure expand/collapse transitions */
+.lk-disclosure-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+details[open] > .lk-disclosure-panel,
+[data-state='open'] > .lk-disclosure-panel,
+.lk-disclosure-panel[data-state='open'] {
+  grid-template-rows: 1fr;
+}
+
+.lk-disclosure-panel > .lk-disclosure-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lk-disclosure-panel {
+    transition: none;
+  }
+}
