@@ -2,8 +2,10 @@
   "name": "lk",
   "version": "0.0.1",
   "peerDependencies": {
+    "@angular/cdk": "^22.3.0",
     "@angular/common": "^22.3.0",
-    "@angular/core": "^22.3.0"
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0"
   },
   "sideEffects": false,
   "exports": {
