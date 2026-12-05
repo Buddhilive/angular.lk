@@ -1,0 +1,96 @@
+---
+keyword: InstallationPage
+---
+
+Install and configure **Angular Layout Kit (`angular.lk`)** in your Angular workspace using the Shadcn-style CLI or by importing the `lk` library directly.
+
+## Prerequisites
+
+- **Angular** 19–22+ (Angular 22 recommended for native Signal Forms support)
+- **Tailwind CSS v4** (`@tailwindcss/postcss` and `tailwindcss`)
+- **Node.js** 20.18+ or 22 LTS
+
+## Option 1: CLI Setup (Recommended)
+
+Initialize `components.json`, the `cn()` helper, and Tailwind v4 `oklch` design tokens in an existing Angular workspace:
+
+```bash
+npx @angular-lk/cli init
+```
+
+The `init` command detects your Angular project (`angular.json`), installs the core styling utilities (`clsx`, `tailwind-merge`, `class-variance-authority`, `lucide-angular`), scaffolds `cn()`, and injects the base `oklch` CSS variables into your global stylesheet.
+
+Add components or blocks directly into your source tree with automatic transitive dependency resolution:
+
+```bash
+npx @angular-lk/cli add button card dialog tabs switch
+```
+
+Useful CLI commands:
+
+- `lk search [query]` — Search available components, blocks, and charts
+- `lk view <item...>` — Inspect registry metadata, files, and dependencies
+- `lk diff <component>` — Compare local files against upstream registry sources
+- `lk mcp` — Start the Model Context Protocol (`stdio`) server for AI coding agents
+
+## Option 2: Library Package Setup
+
+### 1. Install Dependencies
+
+Install `lk` alongside its peer and styling dependencies:
+
+```bash
+npm install lk @angular/cdk lucide-angular class-variance-authority clsx tailwind-merge
+```
+
+### 2. Import Stylesheets
+
+Import Tailwind CSS v4 and the `lk` theme tokens in your global stylesheet (`src/styles.css`):
+
+```css
+@import "tailwindcss";
+@import "lk/styles/index.css";
+```
+
+### 3. Configure `provideLkTheme()`
+
+Register the runtime theme provider in `src/app/app.config.ts`:
+
+```ts
+import { ApplicationConfig } from '@angular/core';
+import { provideLkTheme } from 'lk';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideLkTheme({
+      defaultMode: 'system',
+      defaultTheme: 'neutral',
+      defaultStyle: 'vega',
+    }),
+  ],
+};
+```
+
+### 4. Use Standalone Components
+
+Import any `lk` directive or component directly into your standalone Angular components:
+
+```ts
+import { Component } from '@angular/core';
+import { LkButton } from 'lk';
+
+@Component({
+  selector: 'app-getting-started',
+  imports: [LkButton],
+  template: `
+    <button lkButton type="button">Get Started</button>
+  `,
+})
+export class GettingStartedComponent {}
+```
+
+## Next Steps
+
+- Explore [Theming](/get-started/theming) for the 24 `oklch` color palettes, 8 style presets, and `ThemeService`.
+- Review [Utilities](/get-started/utilities) for `cn()` and `cva` variant composition.
+- Check [Responsive](/get-started/responsive) for signal-based viewport detection and [Icons](/get-started/icons) for `LkIcon`.

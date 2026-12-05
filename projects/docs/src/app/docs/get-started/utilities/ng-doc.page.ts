@@ -5,7 +5,7 @@ const UtilitiesPage: NgDocPage = {
   title: 'Utilities',
   mdFile: './index.md',
   category: GetStartedCategory,
-  order: 2,
+  order: 3,
 };
 
 export default UtilitiesPage;

@@ -6,7 +6,7 @@ const ResponsivePage: NgDocPage = {
   title: 'Responsive',
   mdFile: './index.md',
   category: GetStartedCategory,
-  order: 3,
+  order: 4,
   demos: {
     ResponsiveDemoComponent,
   },
