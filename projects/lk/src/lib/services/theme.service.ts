@@ -1,13 +1,14 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
-  DestroyRef,
-  InjectionToken,
-  Injectable,
-  PLATFORM_ID,
-  type EnvironmentProviders,
   computed,
+  DestroyRef,
+  effect,
   inject,
+  Injectable,
+  InjectionToken,
+  type EnvironmentProviders,
   makeEnvironmentProviders,
+  PLATFORM_ID,
   signal,
 } from '@angular/core';
 import { FONT_DEFINITIONS, type FontName } from '../tokens/fonts';
@@ -15,82 +16,60 @@ import { STYLE_PRESETS, type StyleName } from '../tokens/styles';
 import { THEMES, type ThemeName } from '../tokens/themes';
 
 export type ColorMode = 'light' | 'dark' | 'system';
-export type ResolvedColorMode = 'light' | 'dark';
 
 export interface LkThemeConfig {
   readonly defaultMode?: ColorMode;
-  readonly defaultTheme?: ThemeName;
-  readonly defaultStyle?: StyleName;
-  readonly defaultBodyFont?: FontName;
-  readonly defaultHeadingFont?: FontName | null;
-  readonly storageKey?: string | null;
+  readonly defaultTheme?: ThemeName | string;
+  readonly defaultStyle?: StyleName | string;
+  readonly defaultBodyFont?: FontName | string;
+  readonly defaultHeadingFont?: FontName | string;
+  readonly storageKey?: string;
 }
 
-interface PersistedThemeState {
-  mode?: ColorMode;
-  theme?: ThemeName;
-  style?: StyleName;
-  bodyFont?: FontName;
-  headingFont?: FontName | null;
-}
+export const LK_THEME_CONFIG = new InjectionToken<LkThemeConfig>('LK_THEME_CONFIG');
 
-const DEFAULT_STORAGE_KEY = 'lk-theme-state';
-const VALID_MODES = new Set<ColorMode>(['light', 'dark', 'system']);
+const DEFAULT_STORAGE_KEY = 'lk-theme-preferences';
+
 const VALID_THEMES = new Set<string>(THEMES.map((t) => t.name));
 const VALID_STYLES = new Set<string>(STYLE_PRESETS.map((s) => s.name));
-const FONT_BY_NAME = new Map(FONT_DEFINITIONS.map((f) => [f.name, f]));
-
-export const LK_THEME_CONFIG = new InjectionToken<LkThemeConfig>(
-  'LK_THEME_CONFIG',
+const FONT_BY_NAME = new Map<string, (typeof FONT_DEFINITIONS)[number]>(
+  FONT_DEFINITIONS.map((f) => [f.name, f]),
 );
 
-/**
- * Configures initial defaults and storage behavior for `ThemeService`.
- */
-export function provideLkTheme(config: LkThemeConfig = {}): EnvironmentProviders {
-  return makeEnvironmentProviders([
-    { provide: LK_THEME_CONFIG, useValue: config },
-  ]);
+interface StoredThemePrefs {
+  mode?: ColorMode;
+  theme?: string;
+  style?: string;
+  bodyFont?: string;
+  headingFont?: string;
 }
 
 /**
- * Signal-based runtime theme, color-mode, style-preset, and typography manager.
+ * Signal-based runtime theme, color-mode, style-preset, and font manager.
  */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly config = inject(LK_THEME_CONFIG, { optional: true }) ?? {};
+  private readonly config = inject(LK_THEME_CONFIG, { optional: true });
 
-  private readonly storageKey =
-    this.config.storageKey === undefined
-      ? DEFAULT_STORAGE_KEY
-      : this.config.storageKey;
+  private readonly storageKey = this.config?.storageKey ?? DEFAULT_STORAGE_KEY;
+  private readonly defaultMode: ColorMode = this.config?.defaultMode ?? 'system';
+  private readonly defaultTheme = this.sanitizeTheme(this.config?.defaultTheme ?? 'neutral');
+  private readonly defaultStyle = this.sanitizeStyle(this.config?.defaultStyle ?? 'vega');
+  private readonly defaultBodyFont = this.sanitizeFont(this.config?.defaultBodyFont ?? 'inter');
+  private readonly defaultHeadingFont = this.sanitizeFont(
+    this.config?.defaultHeadingFont ?? 'inter',
+  );
 
-  private readonly initialMode: ColorMode = this.config.defaultMode ?? 'system';
-  private readonly initialTheme: ThemeName = this.normalizeTheme(
-    this.config.defaultTheme,
-  );
-  private readonly initialStyle: StyleName = this.normalizeStyle(
-    this.config.defaultStyle,
-  );
-  private readonly initialBodyFont: FontName = this.normalizeFont(
-    this.config.defaultBodyFont,
-  );
-  private readonly initialHeadingFont: FontName | null =
-    this.config.defaultHeadingFont
-      ? this.normalizeFont(this.config.defaultHeadingFont)
-      : null;
+  private readonly systemDark = signal(false);
 
-  private readonly systemPrefersDark = signal<boolean>(false);
-  private readonly _mode = signal<ColorMode>(this.initialMode);
-  private readonly _theme = signal<ThemeName>(this.initialTheme);
-  private readonly _style = signal<StyleName>(this.initialStyle);
-  private readonly _bodyFont = signal<FontName>(this.initialBodyFont);
-  private readonly _headingFont = signal<FontName | null>(
-    this.initialHeadingFont,
-  );
+  private readonly _mode = signal<ColorMode>(this.defaultMode);
+  private readonly _theme = signal<string>(this.defaultTheme);
+  private readonly _style = signal<string>(this.defaultStyle);
+  private readonly _bodyFont = signal<string>(this.defaultBodyFont);
+  private readonly _headingFont = signal<string>(this.defaultHeadingFont);
 
   readonly mode = this._mode.asReadonly();
   readonly theme = this._theme.asReadonly();
@@ -98,230 +77,172 @@ export class ThemeService {
   readonly bodyFont = this._bodyFont.asReadonly();
   readonly headingFont = this._headingFont.asReadonly();
 
-  readonly resolvedMode = computed<ResolvedColorMode>(() => {
+  readonly resolvedMode = computed<'light' | 'dark'>(() => {
     const current = this._mode();
-    if (current === 'system') {
-      return this.systemPrefersDark() ? 'dark' : 'light';
-    }
-    return current;
+    if (current === 'dark') return 'dark';
+    if (current === 'light') return 'light';
+    return this.systemDark() ? 'dark' : 'light';
   });
 
   constructor() {
-    this.initBrowserSync();
+    this.restoreFromStorage();
+    this.initSystemColorSchemeListener();
+
+    effect(() => {
+      this.syncDom(
+        this.resolvedMode(),
+        this._theme(),
+        this._style(),
+        this._bodyFont(),
+        this._headingFont(),
+      );
+    });
   }
 
   setMode(mode: ColorMode): void {
-    if (!VALID_MODES.has(mode)) {
-      return;
-    }
     this._mode.set(mode);
-    this.syncColorModeDom();
-    this.persistState();
+    this.saveToStorage();
   }
 
-  toggleMode(): void {
-    const next: ResolvedColorMode =
-      this.resolvedMode() === 'dark' ? 'light' : 'dark';
-    this.setMode(next);
+  setTheme(theme: string): void {
+    this._theme.set(this.sanitizeTheme(theme));
+    this.saveToStorage();
   }
 
-  setTheme(theme: ThemeName | string): void {
-    this._theme.set(this.normalizeTheme(theme));
-    this.syncThemeDom();
-    this.persistState();
+  setStyle(style: string): void {
+    this._style.set(this.sanitizeStyle(style));
+    this.saveToStorage();
   }
 
-  setStyle(style: StyleName | string): void {
-    this._style.set(this.normalizeStyle(style));
-    this.syncStyleDom();
-    this.persistState();
+  setBodyFont(font: string): void {
+    this._bodyFont.set(this.sanitizeFont(font));
+    this.saveToStorage();
   }
 
-  setBodyFont(font: FontName | string): void {
-    this._bodyFont.set(this.normalizeFont(font));
-    this.syncFontDom();
-    this.persistState();
-  }
-
-  setHeadingFont(font: FontName | string | null): void {
-    this._headingFont.set(font === null ? null : this.normalizeFont(font));
-    this.syncFontDom();
-    this.persistState();
+  setHeadingFont(font: string): void {
+    this._headingFont.set(this.sanitizeFont(font));
+    this.saveToStorage();
   }
 
   reset(): void {
-    this._mode.set(this.initialMode);
-    this._theme.set(this.initialTheme);
-    this._style.set(this.initialStyle);
-    this._bodyFont.set(this.initialBodyFont);
-    this._headingFont.set(this.initialHeadingFont);
-    this.syncAllDom();
-    this.persistState();
+    this._mode.set(this.defaultMode);
+    this._theme.set(this.defaultTheme);
+    this._style.set(this.defaultStyle);
+    this._bodyFont.set(this.defaultBodyFont);
+    this._headingFont.set(this.defaultHeadingFont);
+    this.saveToStorage();
   }
 
-  private initBrowserSync(): void {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
+  private sanitizeTheme(theme: string): string {
+    return VALID_THEMES.has(theme) ? theme : 'neutral';
+  }
 
+  private sanitizeStyle(style: string): string {
+    return VALID_STYLES.has(style) ? style : 'vega';
+  }
+
+  private sanitizeFont(font: string): string {
+    return FONT_BY_NAME.has(font) ? font : 'inter';
+  }
+
+  private initSystemColorSchemeListener(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
     const win = this.document.defaultView;
-    if (win && typeof win.matchMedia === 'function') {
-      const mql = win.matchMedia('(prefers-color-scheme: dark)');
-      this.systemPrefersDark.set(mql.matches);
-      const onChange = (event: MediaQueryListEvent) => {
-        this.systemPrefersDark.set(event.matches);
-        if (this._mode() === 'system') {
-          this.syncColorModeDom();
-        }
-      };
+    if (!win || typeof win.matchMedia !== 'function') return;
+
+    const mql = win.matchMedia('(prefers-color-scheme: dark)');
+    this.systemDark.set(mql.matches);
+
+    const onChange = (event: MediaQueryListEvent) => {
+      this.systemDark.set(event.matches);
+    };
+
+    if (typeof mql.addEventListener === 'function') {
       mql.addEventListener('change', onChange);
-      this.destroyRef.onDestroy(() => {
-        mql.removeEventListener('change', onChange);
-      });
+      this.destroyRef.onDestroy(() => mql.removeEventListener('change', onChange));
+    } else if (typeof mql.addListener === 'function') {
+      mql.addListener(onChange);
+      this.destroyRef.onDestroy(() => mql.removeListener(onChange));
     }
-
-    this.restoreState();
-    this.syncAllDom();
   }
 
-  private syncAllDom(): void {
-    this.syncColorModeDom();
-    this.syncThemeDom();
-    this.syncStyleDom();
-    this.syncFontDom();
-  }
-
-  private syncColorModeDom(): void {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
+  private syncDom(
+    resolvedMode: 'light' | 'dark',
+    theme: string,
+    style: string,
+    bodyFont: string,
+    headingFont: string,
+  ): void {
+    if (!isPlatformBrowser(this.platformId)) return;
     const root = this.document.documentElement;
-    const resolved = this.resolvedMode();
-    root.classList.toggle('dark', resolved === 'dark');
-    root.style.colorScheme = resolved;
-  }
+    if (!root) return;
 
-  private syncThemeDom(): void {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
-    this.document.documentElement.setAttribute('data-theme', this._theme());
-  }
+    root.classList.toggle('dark', resolvedMode === 'dark');
+    root.setAttribute('data-theme', theme);
+    root.setAttribute('data-style', style);
 
-  private syncStyleDom(): void {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
-    this.document.documentElement.setAttribute('data-style', this._style());
-  }
-
-  private syncFontDom(): void {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
-    const rootStyle = this.document.documentElement.style;
-    const bodyDef = FONT_BY_NAME.get(this._bodyFont());
+    const bodyDef = FONT_BY_NAME.get(bodyFont);
     if (bodyDef) {
-      rootStyle.setProperty(bodyDef.registryVariable, bodyDef.family);
+      root.style.setProperty('--font-sans', bodyDef.family);
     }
 
-    const heading = this._headingFont();
-    if (heading) {
-      const headingDef = FONT_BY_NAME.get(heading);
-      if (headingDef) {
-        rootStyle.setProperty('--font-heading', headingDef.family);
-      }
-    } else {
-      rootStyle.removeProperty('--font-heading');
+    const headingDef = FONT_BY_NAME.get(headingFont);
+    if (headingDef) {
+      root.style.setProperty('--font-heading', headingDef.family);
     }
   }
 
-  private restoreState(): void {
-    if (!this.storageKey) {
-      return;
-    }
-    const storage = this.safeStorage();
-    if (!storage) {
-      return;
-    }
+  private restoreFromStorage(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
     try {
-      const raw = storage.getItem(this.storageKey);
-      if (!raw) {
-        return;
-      }
-      const parsed = JSON.parse(raw) as PersistedThemeState;
-      if (parsed.mode && VALID_MODES.has(parsed.mode)) {
+      const raw = this.document.defaultView?.localStorage?.getItem(this.storageKey);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as StoredThemePrefs;
+      if (parsed.mode === 'light' || parsed.mode === 'dark' || parsed.mode === 'system') {
         this._mode.set(parsed.mode);
       }
-      if (parsed.theme) {
-        this._theme.set(this.normalizeTheme(parsed.theme));
+      if (typeof parsed.theme === 'string') {
+        this._theme.set(this.sanitizeTheme(parsed.theme));
       }
-      if (parsed.style) {
-        this._style.set(this.normalizeStyle(parsed.style));
+      if (typeof parsed.style === 'string') {
+        this._style.set(this.sanitizeStyle(parsed.style));
       }
-      if (parsed.bodyFont) {
-        this._bodyFont.set(this.normalizeFont(parsed.bodyFont));
+      if (typeof parsed.bodyFont === 'string') {
+        this._bodyFont.set(this.sanitizeFont(parsed.bodyFont));
       }
-      if (parsed.headingFont !== undefined) {
-        this._headingFont.set(
-          parsed.headingFont === null
-            ? null
-            : this.normalizeFont(parsed.headingFont),
-        );
+      if (typeof parsed.headingFont === 'string') {
+        this._headingFont.set(this.sanitizeFont(parsed.headingFont));
       }
     } catch {
-      // Ignore malformed JSON or restricted storage errors.
+      // Gracefully degrade when localStorage is unavailable or throws SecurityError
     }
   }
 
-  private persistState(): void {
-    if (!this.storageKey || !isPlatformBrowser(this.platformId)) {
-      return;
-    }
-    const storage = this.safeStorage();
-    if (!storage) {
-      return;
-    }
+  private saveToStorage(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
     try {
-      const payload: PersistedThemeState = {
+      const payload: StoredThemePrefs = {
         mode: this._mode(),
         theme: this._theme(),
         style: this._style(),
         bodyFont: this._bodyFont(),
         headingFont: this._headingFont(),
       };
-      storage.setItem(this.storageKey, JSON.stringify(payload));
+      this.document.defaultView?.localStorage?.setItem(
+        this.storageKey,
+        JSON.stringify(payload),
+      );
     } catch {
-      // Ignore QuotaExceededError or SecurityError in restricted browsing modes.
+      // Gracefully degrade when localStorage throws SecurityError or QuotaExceededError
     }
   }
+}
 
-  private safeStorage(): Storage | null {
-    try {
-      return this.document.defaultView?.localStorage ?? null;
-    } catch {
-      return null;
-    }
-  }
-
-  private normalizeTheme(theme?: string): ThemeName {
-    if (theme && VALID_THEMES.has(theme)) {
-      return theme as ThemeName;
-    }
-    return 'neutral';
-  }
-
-  private normalizeStyle(style?: string): StyleName {
-    if (style && VALID_STYLES.has(style)) {
-      return style as StyleName;
-    }
-    return 'vega';
-  }
-
-  private normalizeFont(font?: string): FontName {
-    if (font && FONT_BY_NAME.has(font as FontName)) {
-      return font as FontName;
-    }
-    return 'inter';
-  }
+/**
+ * Configures default theme, color-mode, style preset, and font options for `ThemeService`.
+ */
+export function provideLkTheme(config: LkThemeConfig = {}): EnvironmentProviders {
+  return makeEnvironmentProviders([
+    { provide: LK_THEME_CONFIG, useValue: config },
+  ]);
 }

@@ -24,6 +24,11 @@ export default ({ mode }) => {
   return {
     root: workspace('projects/docs/src'),
     publicDir: false,
+    server: {
+      host: '0.0.0.0',
+      port: 3000,
+      allowedHosts: true,
+    },
     plugins: [
       createNgDocApplicationPlugin({
         workspaceRoot,

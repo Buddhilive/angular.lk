@@ -3,16 +3,16 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
+    "dev": "ng build lk && ng serve --host 0.0.0.0 --port 3000",
+    "start": "ng serve --host 0.0.0.0 --port 3000",
+    "build": "ng build lk && ng build docs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "cli:build": "pnpm --filter @angular-lk/cli build",
-    "cli:test": "pnpm --filter @angular-lk/cli test",
+    "cli:build": "npm run build --workspace=@angular-lk/cli",
+    "cli:test": "npm run test --workspace=@angular-lk/cli",
     "registry:build": "node scripts/generate-registry.mjs && node packages/cli/dist/index.js build --output projects/docs/public/r"
   },
   "private": true,
-  "packageManager": "pnpm@12.26.0",
   "dependencies": {
     "@angular/cdk": "^22.3.2",
     "@angular/common": "^22.3.0",
@@ -46,6 +46,8 @@
     "typescript": "~6.0.2",
     "vite": "^8.3.0",
     "vitest": "^5.0.0"
-  }
+  },
+  "workspaces": [
+    "packages/*"
+  ]
 }
-

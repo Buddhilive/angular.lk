@@ -3,6 +3,61 @@ import { type ConnectedPosition } from '@angular/cdk/overlay';
 export type OverlaySide = 'top' | 'right' | 'bottom' | 'left';
 export type OverlayAlign = 'start' | 'center' | 'end';
 
+function toHorizontalAlign(align: OverlayAlign): 'start' | 'center' | 'end' {
+  return align;
+}
+
+function toVerticalAlign(align: OverlayAlign): 'top' | 'center' | 'bottom' {
+  if (align === 'start') return 'top';
+  if (align === 'end') return 'bottom';
+  return 'center';
+}
+
+function positionFor(side: OverlaySide, align: OverlayAlign, offset: number): ConnectedPosition {
+  switch (side) {
+    case 'top': {
+      const h = toHorizontalAlign(align);
+      return {
+        originX: h,
+        originY: 'top',
+        overlayX: h,
+        overlayY: 'bottom',
+        offsetY: -offset,
+      };
+    }
+    case 'bottom': {
+      const h = toHorizontalAlign(align);
+      return {
+        originX: h,
+        originY: 'bottom',
+        overlayX: h,
+        overlayY: 'top',
+        offsetY: offset,
+      };
+    }
+    case 'left': {
+      const v = toVerticalAlign(align);
+      return {
+        originX: 'start',
+        originY: v,
+        overlayX: 'end',
+        overlayY: v,
+        offsetX: -offset,
+      };
+    }
+    case 'right': {
+      const v = toVerticalAlign(align);
+      return {
+        originX: 'end',
+        originY: v,
+        overlayX: 'start',
+        overlayY: v,
+        offsetX: offset,
+      };
+    }
+  }
+}
+
 const OPPOSITE_SIDE: Record<OverlaySide, OverlaySide> = {
   top: 'bottom',
   bottom: 'top',
@@ -10,37 +65,9 @@ const OPPOSITE_SIDE: Record<OverlaySide, OverlaySide> = {
   right: 'left',
 };
 
-function buildSinglePosition(
-  side: OverlaySide,
-  align: OverlayAlign,
-  sideOffset: number,
-): ConnectedPosition {
-  if (side === 'top' || side === 'bottom') {
-    const originX = align;
-    const overlayX = align;
-    return {
-      originX,
-      originY: side === 'top' ? 'top' : 'bottom',
-      overlayX,
-      overlayY: side === 'top' ? 'bottom' : 'top',
-      offsetY: side === 'top' ? -sideOffset : sideOffset,
-    };
-  }
-
-  const originY = align === 'start' ? 'top' : align === 'end' ? 'bottom' : 'center';
-  const overlayY = originY;
-  return {
-    originX: side === 'left' ? 'start' : 'end',
-    originY,
-    overlayX: side === 'left' ? 'end' : 'start',
-    overlayY,
-    offsetX: side === 'left' ? -sideOffset : sideOffset,
-  };
-}
-
 /**
- * Builds primary and collision-flipped `@angular/cdk/overlay` `ConnectedPosition[]`
- * from Shadcn-style `side`, `align`, and `sideOffset` inputs.
+ * Builds CDK `ConnectedPosition[]` ordered by preferred `side`, `align`, and `sideOffset`
+ * with automatic collision flip fallbacks.
  */
 export function buildConnectedPositions(
   side: OverlaySide = 'bottom',
@@ -49,7 +76,9 @@ export function buildConnectedPositions(
 ): ConnectedPosition[] {
   const opposite = OPPOSITE_SIDE[side];
   return [
-    buildSinglePosition(side, align, sideOffset),
-    buildSinglePosition(opposite, align, sideOffset),
+    positionFor(side, align, sideOffset),
+    positionFor(opposite, align, sideOffset),
+    positionFor(side, 'center', sideOffset),
+    positionFor(opposite, 'center', sideOffset),
   ];
 }

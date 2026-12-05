@@ -1,44 +1,35 @@
-/* Shadcn v4 Style Presets & Motion Defaults for Angular Layout Kit (lk) */
+/* Style Presets (vega, nova, maia, lyra, luma, mira, rhea, sera) */
 
-:root,
-[data-style='vega'] {
+[data-style="vega"] {
   --radius: 0.625rem;
-  --lk-spacing-unit: 0.25rem;
 }
 
-[data-style='nova'] {
-  --radius: 0.5rem;
-  --lk-spacing-unit: 0.225rem;
-}
-
-[data-style='maia'] {
-  --radius: 0.875rem;
-  --lk-spacing-unit: 0.275rem;
-}
-
-[data-style='lyra'] {
-  --radius: 0.125rem;
-  --lk-spacing-unit: 0.25rem;
-}
-
-[data-style='mira'] {
+[data-style="nova"] {
   --radius: 0.375rem;
-  --lk-spacing-unit: 0.2rem;
 }
 
-[data-style='luma'] {
-  --radius: 1rem;
-  --lk-spacing-unit: 0.2625rem;
-}
-
-[data-style='sera'] {
-  --radius: 0.25rem;
-  --lk-spacing-unit: 0.25rem;
-}
-
-[data-style='rhea'] {
+[data-style="maia"] {
   --radius: 0.875rem;
-  --lk-spacing-unit: 0.225rem;
+}
+
+[data-style="lyra"] {
+  --radius: 0.125rem;
+}
+
+[data-style="luma"] {
+  --radius: 0.75rem;
+}
+
+[data-style="mira"] {
+  --radius: 0.25rem;
+}
+
+[data-style="rhea"] {
+  --radius: 0.5rem;
+}
+
+[data-style="sera"] {
+  --radius: 0.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

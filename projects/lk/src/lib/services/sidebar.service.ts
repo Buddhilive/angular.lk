@@ -1,159 +1,122 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import {
-  Injectable,
-  PLATFORM_ID,
-  computed,
-  inject,
-  signal,
-  type Signal,
-} from '@angular/core';
-import { MobileService } from '../services/mobile.service';
+import { computed, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import { MobileService } from './mobile.service';
 
 export const SIDEBAR_COOKIE_NAME = 'sidebar_state';
-export const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7; // 7 days
-export const SIDEBAR_STORAGE_KEY = 'lk_sidebar_state';
+export const SIDEBAR_STORAGE_KEY = 'lk-sidebar-state';
+export const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
 export const SIDEBAR_KEYBOARD_SHORTCUT = 'b';
 
-export type SidebarState = 'expanded' | 'collapsed';
-export type SidebarPersistenceMode = 'cookie' | 'localStorage' | 'both' | 'none';
+export type SidebarPersistenceMode = 'cookie' | 'storage' | 'none';
 
 export interface SidebarConfig {
-  defaultOpen?: boolean;
-  persistence?: SidebarPersistenceMode;
-  cookieName?: string;
-  storageKey?: string;
+  readonly defaultOpen?: boolean;
+  readonly persistence?: SidebarPersistenceMode;
+  readonly cookieName?: string;
+  readonly storageKey?: string;
 }
 
-/**
- * Signal-backed state service for `LkSidebar` (`useSidebar` equivalent).
- * Manages desktop expansion, mobile sheet state, `Cmd+B`/`Ctrl+B` shortcut, and SSR-safe persistence.
- */
 @Injectable()
 export class LkSidebarService {
+  private readonly mobileService = inject(MobileService);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly document = inject(DOCUMENT);
-  private readonly mobileService = inject(MobileService);
 
-  private readonly _open = signal(true);
-  private readonly _openMobile = signal(false);
+  readonly isMobile = this.mobileService.isMobile;
+  readonly open = signal<boolean>(true);
+  readonly openMobile = signal<boolean>(false);
+  readonly state = computed<'expanded' | 'collapsed'>(() =>
+    this.open() ? 'expanded' : 'collapsed',
+  );
+
   private persistence: SidebarPersistenceMode = 'cookie';
   private cookieName = SIDEBAR_COOKIE_NAME;
   private storageKey = SIDEBAR_STORAGE_KEY;
-  private externalSetter: ((value: boolean) => void) | null = null;
+  private onOpenChange?: (next: boolean) => void;
 
-  /** Whether the viewport is currently below the mobile breakpoint (768px). */
-  readonly isMobile: Signal<boolean> = this.mobileService.isMobile;
-
-  /** Desktop sidebar open state. */
-  readonly open: Signal<boolean> = this._open.asReadonly();
-
-  /** Mobile drawer (`LkSheet`) open state. */
-  readonly openMobile: Signal<boolean> = this._openMobile.asReadonly();
-
-  /** Semantic desktop state (`'expanded' | 'collapsed'`). */
-  readonly state: Signal<SidebarState> = computed(() =>
-    this._open() ? 'expanded' : 'collapsed',
-  );
-
-  /**
-   * Initializes configuration and hydrates persisted state in the browser.
-   */
-  configure(config: SidebarConfig, externalSetter?: (value: boolean) => void): void {
+  configure(config: SidebarConfig, onOpenChange?: (next: boolean) => void): void {
     this.persistence = config.persistence ?? 'cookie';
     this.cookieName = config.cookieName ?? SIDEBAR_COOKIE_NAME;
     this.storageKey = config.storageKey ?? SIDEBAR_STORAGE_KEY;
-    this.externalSetter = externalSetter ?? null;
+    this.onOpenChange = onOpenChange;
 
-    const persisted = this.readPersistedState();
-    const initial = persisted ?? config.defaultOpen ?? true;
-    this._open.set(initial);
+    const restored = this.readPersistedOpen();
+    this.open.set(restored ?? config.defaultOpen ?? true);
   }
 
-  /** Synchronizes internal signal from a controlled `open` model without re-writing persistence. */
   syncControlledOpen(value: boolean): void {
-    if (this._open() !== value) {
-      this._open.set(value);
-    }
+    this.open.set(value);
   }
 
-  /** Sets desktop sidebar open state and persists it if enabled. */
   setOpen(value: boolean | ((prev: boolean) => boolean)): void {
-    const next = typeof value === 'function' ? value(this._open()) : value;
-    this._open.set(next);
-    this.externalSetter?.(next);
-    this.writePersistedState(next);
+    const next = typeof value === 'function' ? value(this.open()) : value;
+    this.open.set(next);
+    this.persistOpen(next);
+    this.onOpenChange?.(next);
   }
 
-  /** Sets mobile sheet open state. */
-  setOpenMobile(value: boolean | ((prev: boolean) => boolean)): void {
-    const next = typeof value === 'function' ? value(this._openMobile()) : value;
-    this._openMobile.set(next);
+  setOpenMobile(value: boolean): void {
+    this.openMobile.set(value);
   }
 
-  /** Toggles mobile sheet on mobile viewports or desktop expansion otherwise. */
   toggleSidebar(): void {
     if (this.isMobile()) {
-      this.setOpenMobile((open) => !open);
+      this.openMobile.update((v) => !v);
     } else {
-      this.setOpen((open) => !open);
+      this.setOpen((prev) => !prev);
     }
   }
 
-  private readPersistedState(): boolean | null {
+  private readPersistedOpen(): boolean | null {
     if (!isPlatformBrowser(this.platformId) || this.persistence === 'none') {
       return null;
     }
 
-    if (this.persistence === 'localStorage' || this.persistence === 'both') {
+    if (this.persistence === 'cookie') {
       try {
-        const stored = this.document.defaultView?.localStorage?.getItem(this.storageKey);
-        if (stored === 'true') return true;
-        if (stored === 'false') return false;
-      } catch {
-        // Ignore restricted storage access
-      }
-    }
-
-    if (this.persistence === 'cookie' || this.persistence === 'both') {
-      try {
-        const cookieStr = this.document.cookie ?? '';
         const prefix = `${this.cookieName}=`;
-        const match = cookieStr
+        const match = this.document.cookie
           .split(';')
           .map((part) => part.trim())
           .find((part) => part.startsWith(prefix));
-        if (match) {
-          const raw = match.slice(prefix.length);
-          if (raw === 'true') return true;
-          if (raw === 'false') return false;
-        }
+        if (!match) return null;
+        const val = match.slice(prefix.length);
+        if (val === 'true') return true;
+        if (val === 'false') return false;
       } catch {
-        // Ignore restricted cookie access
+        return null;
       }
+      return null;
     }
 
+    try {
+      const val = this.document.defaultView?.localStorage?.getItem(this.storageKey);
+      if (val === 'true') return true;
+      if (val === 'false') return false;
+    } catch {
+      return null;
+    }
     return null;
   }
 
-  private writePersistedState(openState: boolean): void {
+  private persistOpen(next: boolean): void {
     if (!isPlatformBrowser(this.platformId) || this.persistence === 'none') {
       return;
     }
 
-    if (this.persistence === 'cookie' || this.persistence === 'both') {
+    if (this.persistence === 'cookie') {
       try {
-        this.document.cookie = `${this.cookieName}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}; SameSite=Lax`;
+        this.document.cookie = `${this.cookieName}=${next}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
       } catch {
-        // Ignore restricted cookie access
+        // Ignore restricted cookie environments
       }
+      return;
     }
 
-    if (this.persistence === 'localStorage' || this.persistence === 'both') {
-      try {
-        this.document.defaultView?.localStorage?.setItem(this.storageKey, String(openState));
-      } catch {
-        // Ignore restricted storage access
-      }
+    try {
+      this.document.defaultView?.localStorage?.setItem(this.storageKey, String(next));
+    } catch {
+      // Ignore restricted storage environments
     }
   }
 }

@@ -1,18 +1,17 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   DestroyRef,
+  inject,
   Injectable,
   PLATFORM_ID,
-  type Signal,
-  inject,
   signal,
+  type Signal,
 } from '@angular/core';
 
-/** Default mobile viewport threshold in pixels (matches Shadcn `use-mobile`). */
 export const MOBILE_BREAKPOINT = 768;
 
 /**
- * SSR-safe signal service tracking responsive viewport breakpoints via `matchMedia`.
+ * SSR-safe, signal-based responsive viewport service defaulting to `< 768px`.
  */
 @Injectable({ providedIn: 'root' })
 export class MobileService {
@@ -20,49 +19,45 @@ export class MobileService {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
 
-  /** Whether the viewport is currently narrower than `MOBILE_BREAKPOINT` (768px). */
-  readonly isMobile: Signal<boolean> = this.observeBreakpoint(MOBILE_BREAKPOINT);
+  readonly isMobile = this.observeBreakpoint(MOBILE_BREAKPOINT);
 
-  /**
-   * Returns a reactive signal that is `true` while the viewport width is strictly less than `maxWidthPx`.
-   */
-  observeBreakpoint(
-    maxWidthPx: number,
-    destroyRef: DestroyRef = this.destroyRef,
-  ): Signal<boolean> {
+  observeBreakpoint(maxWidthPx = MOBILE_BREAKPOINT): Signal<boolean> {
+    const state = signal(false);
+
     if (!isPlatformBrowser(this.platformId)) {
-      return signal(false).asReadonly();
+      return state.asReadonly();
     }
 
     const win = this.document.defaultView;
     if (!win || typeof win.matchMedia !== 'function') {
-      return signal(false).asReadonly();
+      return state.asReadonly();
     }
 
-    const query = `(max-width: ${maxWidthPx - 1}px)`;
-    const mql = win.matchMedia(query);
-    const matches = signal(mql.matches);
+    const mql = win.matchMedia(`(max-width: ${maxWidthPx - 1}px)`);
+    state.set(mql.matches);
 
     const onChange = (event: MediaQueryListEvent) => {
-      matches.set(event.matches);
+      state.set(event.matches);
     };
 
-    mql.addEventListener('change', onChange);
-    destroyRef.onDestroy(() => {
-      mql.removeEventListener('change', onChange);
-    });
+    if (typeof mql.addEventListener === 'function') {
+      mql.addEventListener('change', onChange);
+      this.destroyRef.onDestroy(() => mql.removeEventListener('change', onChange));
+    } else if (typeof mql.addListener === 'function') {
+      mql.addListener(onChange);
+      this.destroyRef.onDestroy(() => mql.removeListener(onChange));
+    }
 
-    return matches.asReadonly();
+    return state.asReadonly();
   }
 }
 
 /**
- * Injection helper returning a lifecycle-bound signal for the given breakpoint (default `768px`).
+ * Injects a reactive signal tracking whether the viewport is narrower than `breakpointPx`.
  */
-export function injectIsMobile(maxWidthPx = MOBILE_BREAKPOINT): Signal<boolean> {
-  const mobileService = inject(MobileService);
-  if (maxWidthPx === MOBILE_BREAKPOINT) {
-    return mobileService.isMobile;
-  }
-  return mobileService.observeBreakpoint(maxWidthPx, inject(DestroyRef));
+export function injectIsMobile(breakpointPx = MOBILE_BREAKPOINT): Signal<boolean> {
+  const service = inject(MobileService);
+  return breakpointPx === MOBILE_BREAKPOINT
+    ? service.isMobile
+    : service.observeBreakpoint(breakpointPx);
 }

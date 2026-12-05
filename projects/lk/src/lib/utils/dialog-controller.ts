@@ -1,9 +1,5 @@
 import { type Signal, type WritableSignal } from '@angular/core';
 
-/**
- * Shared context interface implemented by `<dialog>`-backed overlay roots
- * (`LkDialog`, `LkAlertDialog`, `LkSheet`, `LkDrawer`).
- */
 export interface LkModalContext {
   readonly open: Signal<boolean>;
   readonly titleId: Signal<string>;
@@ -18,63 +14,67 @@ export interface LkModalContext {
 }
 
 /**
- * Opens a native `<dialog>` via `showModal()` when supported, falling back
- * to setting the `open` attribute in environments without `showModal` (e.g. `jsdom`/SSR).
- */
-export function openNativeDialog(dialog: HTMLDialogElement | null | undefined): void {
-  if (!dialog) return;
-  if (typeof dialog.showModal === 'function') {
-    if (!dialog.open) {
-      dialog.showModal();
-    }
-    return;
-  }
-  dialog.setAttribute('open', '');
-}
-
-/**
- * Closes a native `<dialog>` via `close()` when supported, falling back
- * to removing the `open` attribute in `jsdom`/SSR environments.
- */
-export function closeNativeDialog(dialog: HTMLDialogElement | null | undefined): void {
-  if (!dialog) return;
-  if (typeof dialog.close === 'function') {
-    if (dialog.open) {
-      dialog.close();
-    }
-    return;
-  }
-  dialog.removeAttribute('open');
-}
-
-/**
- * Returns `true` when a click event landed directly on the `<dialog>` backdrop
- * (outside the inner content surface).
- */
-export function isDialogBackdropClick(
-  dialog: HTMLDialogElement | null | undefined,
-  event: MouseEvent,
-): boolean {
-  return Boolean(dialog && event.target === dialog);
-}
-
-/**
- * Synchronizes a reactive `open` state signal with a native `<dialog>` element
- * and restores focus to the invoking trigger on close.
+ * Synchronizes a native `<dialog>` element's top-layer modal state with a boolean signal,
+ * with feature-detection guards for SSR and jsdom.
  */
 export function syncDialogOpenState(
-  dialog: HTMLDialogElement | null | undefined,
+  dialog: HTMLDialogElement | undefined,
   isOpen: boolean,
   restoreFocus: () => void,
   wasOpen: WritableSignal<boolean>,
 ): void {
   if (!dialog) return;
-  if (isOpen && !wasOpen()) {
-    wasOpen.set(true);
-    openNativeDialog(dialog);
-  } else if (!isOpen && wasOpen()) {
+
+  if (isOpen) {
+    if (!wasOpen()) {
+      wasOpen.set(true);
+    }
+    if (!dialog.open) {
+      if (typeof dialog.showModal === 'function') {
+        try {
+          dialog.showModal();
+        } catch {
+          dialog.setAttribute('open', '');
+        }
+      } else {
+        dialog.setAttribute('open', '');
+      }
+    }
+  } else if (wasOpen()) {
     wasOpen.set(false);
-    closeNativeDialog(dialog);
+    if (dialog.open) {
+      if (typeof dialog.close === 'function') {
+        try {
+          dialog.close();
+        } catch {
+          dialog.removeAttribute('open');
+        }
+      } else {
+        dialog.removeAttribute('open');
+      }
+    }
     restoreFocus();
   }
+}
+
+/**
+ * Determines whether a click event landed on the `<dialog>` backdrop outside its surface bounds.
+ */
+export function isDialogBackdropClick(
+  dialog: HTMLDialogElement | undefined,
+  event: MouseEvent,
+): boolean {
+  if (!dialog || event.target !== dialog) {
+    return false;
+  }
+  const rect = dialog.getBoundingClientRect();
+  if (rect.width === 0 && rect.height === 0) {
+    return true;
+  }
+  return (
+    event.clientX < rect.left ||
+    event.clientX > rect.right ||
+    event.clientY < rect.top ||
+    event.clientY > rect.bottom
+  );
 }
