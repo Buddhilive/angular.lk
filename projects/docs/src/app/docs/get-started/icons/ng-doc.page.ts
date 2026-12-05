@@ -6,7 +6,7 @@ const IconsPage: NgDocPage = {
   title: 'Icons',
   mdFile: './index.md',
   category: GetStartedCategory,
-  order: 4,
+  order: 5,
   demos: {
     IconDemoComponent,
   },

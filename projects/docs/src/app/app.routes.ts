@@ -10,7 +10,12 @@ export const routes: Routes = [
   {
     path: 'guides',
     pathMatch: 'full',
-    redirectTo: 'get-started',
+    redirectTo: 'get-started/installation',
+  },
+  {
+    path: 'get-started',
+    pathMatch: 'full',
+    redirectTo: 'get-started/installation',
   },
   {
     path: 'blocks/preview',

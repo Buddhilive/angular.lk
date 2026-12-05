@@ -7,7 +7,7 @@ const ThemingPage: NgDocPage = {
   title: 'Theming',
   mdFile: './index.md',
   category: GetStartedCategory,
-  order: 1,
+  order: 2,
   demos: {
     ThemeSwitcherDemoComponent,
     ModeToggleComponent,

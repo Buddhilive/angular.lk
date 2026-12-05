@@ -86,7 +86,10 @@ interface ThemeSwatchOption {
       <section class="border-b border-border">
         <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium tracking-wider text-muted-foreground uppercase lg:hidden">
-            <a routerLink="/get-started" class="text-foreground underline-offset-4 hover:underline">
+            <a
+              routerLink="/get-started/installation"
+              class="text-foreground underline-offset-4 hover:underline"
+            >
               Get Started
             </a>
             <span aria-hidden="true">/</span>
@@ -131,7 +134,7 @@ interface ThemeSwatchOption {
           </p>
 
           <div class="mt-8 flex flex-wrap items-center gap-3">
-            <a lkButton routerLink="/get-started" size="lg">
+            <a lkButton routerLink="/get-started/installation" size="lg">
               Browse Guides
               <lk-icon [icon]="arrowRightIcon" size="sm" />
             </a>
@@ -510,7 +513,9 @@ interface ThemeSwatchOption {
           </p>
           <nav aria-label="Footer" class="flex flex-wrap items-center gap-5">
             <a routerLink="/" class="transition-colors hover:text-foreground">Home</a>
-            <a routerLink="/get-started" class="transition-colors hover:text-foreground">Guides</a>
+            <a routerLink="/get-started/installation" class="transition-colors hover:text-foreground">
+              Guides
+            </a>
             <a routerLink="/components" class="transition-colors hover:text-foreground">
               Components
             </a>
@@ -580,9 +585,10 @@ export class HomeComponent {
   protected readonly guideSections: readonly QuickGuideLink[] = [
     {
       title: 'Get Started',
-      description: 'Theming, oklch tokens, style presets, cn() utilities, responsive signals, and icons.',
-      route: '/get-started',
-      count: '4 guides',
+      description:
+        'Installation, theming, oklch tokens, style presets, cn() utilities, responsive signals, and icons.',
+      route: '/get-started/installation',
+      count: '5 guides',
     },
     {
       title: 'Components',
