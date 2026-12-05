@@ -4,11 +4,11 @@
 
 ## Overview
 - **Project**: `angular.lk` — Angular 22 component library (`lk`) mirroring Shadcn UI (`.ref/ui`).
-- **Workspace**: Angular 22 multi-project + `pnpm` workspace (`projects/lk`, `projects/docs`, `packages/cli`).
+- **Workspace**: Angular 22 multi-project npm workspace (`projects/lk`, `projects/docs`, `packages/cli`).
 - **Docs**: NgDoc (`projects/docs`).
 
 ## Commands
-- **Install**: `pnpm install`
+- **Install**: `npm install`
 - **Build Library**: `ng build lk`
 - **Build Docs**: `ng build docs`
 - **Serve Docs**: `ng serve docs`
