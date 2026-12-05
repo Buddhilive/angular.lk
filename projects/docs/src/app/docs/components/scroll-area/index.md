@@ -7,3 +7,7 @@ Native `overflow: auto` scroll container with custom-styled vertical and horizon
 ## Live Demo
 
 {{ NgDocActions.demo("ScrollAreaDemoComponent") }}
+
+## Horizontal
+
+{{ NgDocActions.demo("ScrollAreaHorizontalDemoComponent") }}

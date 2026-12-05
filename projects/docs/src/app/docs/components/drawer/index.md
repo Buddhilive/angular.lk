@@ -7,3 +7,9 @@ Mobile-friendly drawer built on native `<dialog>` with pointer/touch drag-to-dis
 ## Live Demo
 
 {{ NgDocActions.demo("DrawerDemoComponent") }}
+
+## Examples
+
+### Responsive Dialog
+
+{{ NgDocActions.demo("DrawerDialogComponent") }}

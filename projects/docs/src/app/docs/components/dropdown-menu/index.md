@@ -7,3 +7,15 @@ Menu triggered by a button (`@angular/cdk/menu`), supporting items, checkboxes, 
 ## Live Demo
 
 {{ NgDocActions.demo("DropdownMenuDemoComponent") }}
+
+## Checkboxes
+
+{{ NgDocActions.demo("DropdownMenuCheckboxesComponent") }}
+
+## Radio Group
+
+{{ NgDocActions.demo("DropdownMenuRadioGroupComponent") }}
+
+## Dialog
+
+{{ NgDocActions.demo("DropdownMenuDialogComponent") }}

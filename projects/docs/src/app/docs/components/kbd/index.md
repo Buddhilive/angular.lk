@@ -7,3 +7,19 @@ Displays textual user input from a keyboard using native `<kbd>` elements (`kbd[
 ## Live Demo
 
 {{ NgDocActions.demo("KbdDemoComponent") }}
+
+## Group
+
+{{ NgDocActions.demo("KbdGroupComponent") }}
+
+## Button
+
+{{ NgDocActions.demo("KbdButtonComponent") }}
+
+## Tooltip
+
+{{ NgDocActions.demo("KbdTooltipComponent") }}
+
+## Input Group
+
+{{ NgDocActions.demo("KbdInputGroupComponent") }}

@@ -7,3 +7,7 @@ Displays a placeholder loading state (`<lk-skeleton>`) hidden from assistive tec
 ## Live Demo
 
 {{ NgDocActions.demo("SkeletonDemoComponent") }}
+
+## Card
+
+{{ NgDocActions.demo("SkeletonCardComponent") }}

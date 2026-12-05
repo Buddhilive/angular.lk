@@ -7,3 +7,9 @@ Opinionated toast notification system (`LkToaster` + `LkToastService`) using `[p
 ## Live Demo
 
 {{ NgDocActions.demo("SonnerDemoComponent") }}
+
+## Examples
+
+### Types
+
+{{ NgDocActions.demo("SonnerTypesComponent") }}

@@ -7,3 +7,17 @@ Styled native `<select lkNativeSelect>` directive with `<lk-native-select-wrappe
 ## Live Demo
 
 {{ NgDocActions.demo("NativeSelectDemoComponent") }}
+
+## Examples
+
+### Groups
+
+{{ NgDocActions.demo("NativeSelectGroupsComponent") }}
+
+### Disabled
+
+{{ NgDocActions.demo("NativeSelectDisabledComponent") }}
+
+### Invalid
+
+{{ NgDocActions.demo("NativeSelectInvalidComponent") }}

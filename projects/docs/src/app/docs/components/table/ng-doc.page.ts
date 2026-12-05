@@ -1,5 +1,6 @@
 import { NgDocPage } from '@ng-doc/core';
 import ComponentsCategory from '../ng-doc.category';
+import { DataTableDemoComponent } from './data-table-demo.component';
 import { TableDemoComponent } from './table-demo.component';
 
 const TablePage: NgDocPage = {
@@ -7,7 +8,7 @@ const TablePage: NgDocPage = {
   mdFile: './index.md',
   category: ComponentsCategory,
   order: 51,
-  demos: { TableDemoComponent },
+  demos: { TableDemoComponent, DataTableDemoComponent },
 };
 
 export default TablePage;

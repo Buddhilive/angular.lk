@@ -7,3 +7,29 @@ Theme-aware, accessible charts powered by **Apache ECharts** (`echarts/core`) wi
 ## Live Demo
 
 {{ NgDocActions.demo("ChartDemoComponent") }}
+
+## Examples
+
+### Bar Chart
+
+{{ NgDocActions.demo("ChartBarDemoComponent") }}
+
+### Bar Chart with Grid
+
+{{ NgDocActions.demo("ChartBarDemoGridComponent") }}
+
+### Bar Chart with Axis
+
+{{ NgDocActions.demo("ChartBarDemoAxisComponent") }}
+
+### Bar Chart with Tooltip
+
+{{ NgDocActions.demo("ChartBarDemoTooltipComponent") }}
+
+### Bar Chart with Legend
+
+{{ NgDocActions.demo("ChartBarDemoLegendComponent") }}
+
+### Tooltip Modes
+
+{{ NgDocActions.demo("ChartTooltipDemoComponent") }}

@@ -7,3 +7,9 @@ A responsive native HTML table wrapper (`<lk-table>`) with horizontal overflow c
 ## Live Demo
 
 {{ NgDocActions.demo("TableDemoComponent") }}
+
+## Examples
+
+### Data Table
+
+{{ NgDocActions.demo("DataTableDemoComponent") }}

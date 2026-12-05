@@ -7,3 +7,21 @@ A date grid calendar (`<lk-calendar>`) supporting single, multiple, and range se
 ## Live Demo
 
 {{ NgDocActions.demo("CalendarDemoComponent") }}
+
+## Examples
+
+### Hijri / RTL Calendar
+
+{{ NgDocActions.demo("CalendarHijriComponent") }}
+
+### Date Picker
+
+{{ NgDocActions.demo("DatePickerDemoComponent") }}
+
+### Date Picker with Presets
+
+{{ NgDocActions.demo("DatePickerWithPresetsComponent") }}
+
+### Date Range Picker
+
+{{ NgDocActions.demo("DatePickerWithRangeComponent") }}

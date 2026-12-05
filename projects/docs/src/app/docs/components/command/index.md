@@ -7,3 +7,9 @@ Fast, composable command menu and `⌘K` / `Ctrl+K` palette (`<lk-command>`, `<l
 ## Live Demo
 
 {{ NgDocActions.demo("CommandDemoComponent") }}
+
+## Examples
+
+### Dialog
+
+{{ NgDocActions.demo("CommandDialogComponent") }}

@@ -7,3 +7,17 @@ Autocomplete input and filterable option list (`<lk-combobox>`) built on `@angul
 ## Live Demo
 
 {{ NgDocActions.demo("ComboboxDemoComponent") }}
+
+## Examples
+
+### Popover
+
+{{ NgDocActions.demo("ComboboxPopoverComponent") }}
+
+### Dropdown Menu
+
+{{ NgDocActions.demo("ComboboxDropdownMenuComponent") }}
+
+### Responsive
+
+{{ NgDocActions.demo("ComboboxResponsiveComponent") }}

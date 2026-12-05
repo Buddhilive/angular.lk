@@ -142,9 +142,9 @@
 ## Stage 7 — Blocks & NgDoc Showcase Examples
 **Goal**: Port Shadcn's pre-built page blocks and live examples into `projects/docs` (NgDoc) and `projects/lk` registry.
 
-- [ ] **7.1 Authentication Blocks** (`login-01`..`login-05`, `signup-01`..`signup-05` — 10 blocks)
-- [ ] **7.2 Sidebar & Dashboard Blocks** (`sidebar-01`..`sidebar-16`, `dashboard-01` — 17 blocks)
-- [ ] **7.3 NgDoc Live Examples** — Port the ~244 component examples from `.ref/ui/apps/v4/registry/new-york-v4/examples/` into NgDoc demo components.
+- [x] **7.1 Authentication Blocks** (`login-01`..`login-05`, `signup-01`..`signup-05` — 10 blocks)
+- [x] **7.2 Sidebar & Dashboard Blocks** (`sidebar-01`..`sidebar-16`, `dashboard-01` — 17 blocks)
+- [x] **7.3 NgDoc Live Examples** — Port the ~244 component examples from `.ref/ui/apps/v4/registry/new-york-v4/examples/` into NgDoc demo components.
 
 ---
 

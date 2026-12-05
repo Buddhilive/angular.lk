@@ -7,3 +7,15 @@ Accessible resizable panel groups (`horizontal` / `vertical`) with pointer drag 
 ## Live Demo
 
 {{ NgDocActions.demo("ResizableDemoComponent") }}
+
+## Nested with Handle
+
+{{ NgDocActions.demo("ResizableDemoWithHandleComponent") }}
+
+## Vertical
+
+{{ NgDocActions.demo("ResizableVerticalComponent") }}
+
+## Handle
+
+{{ NgDocActions.demo("ResizableHandleComponent") }}

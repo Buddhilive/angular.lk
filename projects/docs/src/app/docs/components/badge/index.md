@@ -7,3 +7,15 @@ Displays a status badge or pill using `<lk-badge>`, `<span lkBadge>`, or `<a lkB
 ## Live Demo
 
 {{ NgDocActions.demo("BadgeDemoComponent") }}
+
+## Secondary
+
+{{ NgDocActions.demo("BadgeSecondaryComponent") }}
+
+## Destructive
+
+{{ NgDocActions.demo("BadgeDestructiveComponent") }}
+
+## Outline
+
+{{ NgDocActions.demo("BadgeOutlineComponent") }}

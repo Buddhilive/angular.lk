@@ -7,3 +7,13 @@ Native-first `<lk-checkbox>` supporting `checked`, `indeterminate` (`mixed`), Si
 ## Live Demo
 
 {{ NgDocActions.demo("CheckboxDemoComponent") }}
+
+## Examples
+
+### With Text
+
+{{ NgDocActions.demo("CheckboxWithTextComponent") }}
+
+### Disabled
+
+{{ NgDocActions.demo("CheckboxDisabledComponent") }}

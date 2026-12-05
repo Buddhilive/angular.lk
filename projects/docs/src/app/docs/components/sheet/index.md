@@ -7,3 +7,9 @@ Edge-anchored slide-out panel (`top`, `right`, `bottom`, `left`) built on native
 ## Live Demo
 
 {{ NgDocActions.demo("SheetDemoComponent") }}
+
+## Examples
+
+### Side
+
+{{ NgDocActions.demo("SheetSideComponent") }}

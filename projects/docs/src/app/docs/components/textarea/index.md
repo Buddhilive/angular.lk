@@ -7,3 +7,21 @@ Native `<textarea lkTextarea>` directive with optional `autoResize` and full Sig
 ## Live Demo
 
 {{ NgDocActions.demo("TextareaDemoComponent") }}
+
+## Examples
+
+### Disabled
+
+{{ NgDocActions.demo("TextareaDisabledComponent") }}
+
+### With Label
+
+{{ NgDocActions.demo("TextareaWithLabelComponent") }}
+
+### With Text
+
+{{ NgDocActions.demo("TextareaWithTextComponent") }}
+
+### With Button
+
+{{ NgDocActions.demo("TextareaWithButtonComponent") }}

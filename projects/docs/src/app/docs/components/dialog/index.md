@@ -7,3 +7,9 @@ Top-layer modal dialog built on the native `<dialog>` element (`showModal()` / `
 ## Live Demo
 
 {{ NgDocActions.demo("DialogDemoComponent") }}
+
+## Examples
+
+### Custom Close Button
+
+{{ NgDocActions.demo("DialogCloseButtonComponent") }}

@@ -7,3 +7,9 @@ Displays a callout for user attention with `role="alert"` (`default` and `destru
 ## Live Demo
 
 {{ NgDocActions.demo("AlertDemoComponent") }}
+
+## Examples
+
+### Destructive
+
+{{ NgDocActions.demo("AlertDestructiveComponent") }}

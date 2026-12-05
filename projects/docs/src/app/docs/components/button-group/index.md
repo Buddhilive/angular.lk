@@ -7,3 +7,43 @@ Groups related buttons, text addons (`[lkButtonGroupText]`), and separators (`<l
 ## Live Demo
 
 {{ NgDocActions.demo("ButtonGroupDemoComponent") }}
+
+## Orientation
+
+{{ NgDocActions.demo("ButtonGroupOrientationComponent") }}
+
+## Size
+
+{{ NgDocActions.demo("ButtonGroupSizeComponent") }}
+
+## Nested
+
+{{ NgDocActions.demo("ButtonGroupNestedComponent") }}
+
+## Separator
+
+{{ NgDocActions.demo("ButtonGroupSeparatorComponent") }}
+
+## Split
+
+{{ NgDocActions.demo("ButtonGroupSplitComponent") }}
+
+## Input
+
+{{ NgDocActions.demo("ButtonGroupInputComponent") }}
+
+## Input Group
+
+{{ NgDocActions.demo("ButtonGroupInputGroupComponent") }}
+
+## Dropdown
+
+{{ NgDocActions.demo("ButtonGroupDropdownComponent") }}
+
+## Select
+
+{{ NgDocActions.demo("ButtonGroupSelectComponent") }}
+
+## Popover
+
+{{ NgDocActions.demo("ButtonGroupPopoverComponent") }}

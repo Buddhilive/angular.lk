@@ -8,6 +8,10 @@ keyword: ThemingPage
 
 {{ NgDocActions.demo("ThemeSwitcherDemoComponent") }}
 
+## Mode Toggle
+
+{{ NgDocActions.demo("ModeToggleComponent") }}
+
 ## Setup
 
 Import `lk/styles/index.css` in your global stylesheet and configure `provideLkTheme()` in `app.config.ts`:

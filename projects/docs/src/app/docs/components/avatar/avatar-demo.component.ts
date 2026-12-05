@@ -21,11 +21,11 @@ import {
   template: `
     <div class="flex flex-wrap items-center gap-6 rounded-lg border border-border bg-card p-6">
       <lk-avatar size="sm">
-        <img lkAvatarImage src="https://github.com/shadcn.png" alt="Shadcn" />
+        <img lkAvatarImage src="/avatars/shadcn.svg" alt="Shadcn" />
         <lk-avatar-fallback>CN</lk-avatar-fallback>
       </lk-avatar>
       <lk-avatar>
-        <img lkAvatarImage src="https://github.com/shadcn.png" alt="Shadcn" />
+        <img lkAvatarImage src="/avatars/shadcn.svg" alt="Shadcn" />
         <lk-avatar-fallback>CN</lk-avatar-fallback>
         <lk-avatar-badge />
       </lk-avatar>

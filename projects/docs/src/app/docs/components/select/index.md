@@ -7,3 +7,9 @@ Custom single-select dropdown (`lk-select`) powered by `@angular/cdk/overlay` wi
 ## Live Demo
 
 {{ NgDocActions.demo("SelectDemoComponent") }}
+
+## Examples
+
+### Scrollable
+
+{{ NgDocActions.demo("SelectScrollableComponent") }}

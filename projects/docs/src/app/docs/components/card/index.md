@@ -7,3 +7,9 @@ Displays a structured container with header, title, description, top-right actio
 ## Live Demo
 
 {{ NgDocActions.demo("CardDemoComponent") }}
+
+## Examples
+
+### Card with Form
+
+{{ NgDocActions.demo("CardWithFormComponent") }}
