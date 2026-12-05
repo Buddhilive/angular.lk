@@ -1,0 +1,13 @@
+import { NgDocPage } from '@ng-doc/core';
+import ComponentsCategory from '../ng-doc.category';
+import { CardDemoComponent } from './card-demo.component';
+
+const CardPage: NgDocPage = {
+  title: 'Card',
+  mdFile: './index.md',
+  category: ComponentsCategory,
+  order: 50,
+  demos: { CardDemoComponent },
+};
+
+export default CardPage;

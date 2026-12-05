@@ -1,43 +1,35 @@
-# A11y Verification Report — Stage 3 Feedback & Overlays
+# A11y Verification Report
 
-> Headless agent verification report per `.agents/rules/a11y.md` and `.agents/skills/a11y/SKILL.md`.
+This report compiles the accessibility compliance evidence for **Stage 5 — Data Display & Composite (8 Components + Charts)** on branch `006-stage-5-data`.
+
+---
 
 ## 📌 Validation Context
-- **Feature/Epic:** Stage 3 — Feedback & Overlays (10 Components)
-- **Test Date:** 12/04/2026
-- **Covers interface as of:** Branch `004-stage-3-feedback`
-- **Standard version:** 2.5.0
-- **Compliance Status:** ⚠️ CONDITIONAL (Automated unit tests, contrast checks, and fresh-context code audit pass; live screen-reader + browser verification pending human QA)
-- **Verification Independence:** fresh-context — audited independently by an unprimed `research` subagent in `c:\DevDojo\Buddhi\angular.lk`
-- **Static gate (`verify-a11y.py`):** PASS (0 error(s), 55 warning(s)) — run on: 2026-12-04
+- **Feature/Epic:** Stage 5 — Data Display & Composite (`Avatar`, `Card`, `Table`, `Calendar`, `Combobox`, `Command`, `Carousel`, `Chart` + 71 Data Visualization variants)
+- **Test Date:** 2026-12-05
+- **Covers interface as of:** Branch `006-stage-5-data` (`ng build lk`, `ng test lk --watch=false`, `ng build docs`)
+- **Standard version:** `2.5.0` (Standard AA / WCAG 2.2 AA / EN 301 549)
+- **Compliance Status:** ⚠️ CONDITIONAL (Automated & static checks verified; live screen-reader + browser visual inspection pending human QA)
+- **Verification Independence:** `fresh-context` (unprimed subagent review over Stage 5 components) + Vitest unit tests
+- **Static gate (`verify-a11y`):** Run via `buddhi scripts verify-a11y projects/lk --src src` and `projects/docs --src src` on 2026-12-05
 
 ## 1. Technical Verification (Automated & Semantics)
-- [x] **HTML Semantics:** Native `<dialog>` (`showModal()`/`close()`), `<progress>`, `<button>`, `role="alert"`, `role="alertdialog"`, `role="tooltip"`, `role="status"` used across all 10 components.
-- [~] **Axe-Core / Lighthouse:** Automated Vitest + `jsdom` suite (`ng test lk --watch=false`, 45 files / 81 tests) passes; live browser Axe-Core run pending human QA.
-- [x] **Heading Hierarchy (H1-H6):** Dialog/Sheet/Drawer/AlertDialog/Popover title slots preserve semantic heading/title hierarchy.
+- [~] **Unit & ARIA Tests (`ng test lk --watch=false`):** `66` test files, `112` tests passed (0 failed, 0 skipped) covering `Avatar` `alt`/fallback, `Card` slots, `Table` semantic elements, `Calendar` `<table role="grid">` + roving tabindex + `aria-selected`/`aria-disabled`, `Combobox` `role="combobox"` + `aria-expanded` + `aria-activedescendant`, `Command` `LkDialog` + `role="listbox"`, `Carousel` `aria-roledescription` + `[inert]` off-screen slides, and `Chart` SVG renderer + `AriaComponent` + XSS-safe DOM tooltip. Live browser Axe-Core/Lighthouse pending human QA.
+- [x] **HTML Semantics:** Native `<img>`, `<table>`/`<thead>`/`<tbody>`/`<tfoot>`/`<caption>`, `<table role="grid">`, `<dialog>`, and `<button>` elements used throughout Stage 5.
+- [x] **Heading Hierarchy (H1-H6):** Respected in `LkCommandDialog` (`lk-dialog-title`) and NgDoc documentation pages.
 
 ## 2. Tab Order and Focus Management
-- [x] **Focus Indicator:** `:focus-visible` ring (`--ring`) preserved on all triggers, close buttons, and toast items.
-- [x] **Captured Focus (Modals/Overlays):** Native `<dialog>.showModal()` traps focus inside `Dialog`, `AlertDialog`, `Sheet`, and `Drawer`, restores focus to the invoking trigger on close, and `Escape` dismisses `Dialog`, `Sheet`, `Drawer`, `Popover`, `Tooltip`, and `HoverCard` (without moving focus on `Tooltip`/`HoverCard` per WCAG 1.4.13).
+- [x] **Focus Indicator:** `:focus-visible` `outline-ring` preserved on all Stage 5 interactive controls (`Calendar` day cells, `Combobox` input/clear, `Command` input, `Carousel` prev/next/dots, `Chart` container & legend toggles).
+- [x] **Logical Navigation:** Roving `tabindex` on `Calendar`; `aria-activedescendant` on `Combobox` and `Command`; `[inert]` applied to off-screen `Carousel` slides so nested elements are skipped.
+- [x] **Captured Focus (Modals/Overlays):** `LkCommandDialog` delegates focus trap, `Escape` dismissal, and trigger focus restoration to Stage 3 `LkDialog`.
 
 ## 3. Behavior and Task Return
-- [ ] **Screen Reader Test:** Not verified — headless agent environment without live NVDA/JAWS/VoiceOver + browser; human QA must run `guide-modals.md`, `guide-tooltips-popovers.md`, and `guide-toasts-notifications.md` scenarios.
-- [x] **Voice Control:** All close buttons and triggers expose explicit visible labels or `aria-label="Close"` / `"Close toast"` matching visible/semantic controls.
-- [x] **Status Change (`aria-live`):** `Alert` (`role="alert"`), `LkToaster` standing live region (`role="status"` / `role="alert"` without redundant `aria-live`), and interactive action toasts default to `duration: Infinity` (WCAG 2.2.1).
+- [ ] **Screen Reader Test:** Not verified in live browser/AT (headless agent environment). Recommended pairs: `NVDA + Firefox` / `NVDA + Chrome` on Windows, `VoiceOver + Safari` on macOS.
+- [x] **Status Change (`aria-live`):** Polite `role="status"` `aria-live="polite"` regions implemented in `LkCalendar` (month/year & range start), `LkCombobox` (filtered result count), and `LkChartContainer` (focused/hovered point announcement).
 
 ## 4. Visual Perception and Comprehension
-- [x] **Text & UI Contrast:** Verified via `check_contrast` (Standard AA profile):
-  | Pair | Foreground | Background | Ratio | Floor | Result |
-  | :--- | :--- | :--- | ---: | ---: | :--- |
-  | Foreground on Background | #0a0a0a | #ffffff | 19.80:1 | 4.5:1 | ✅ PASS |
-  | Muted Foreground on Background | #737373 | #ffffff | 4.74:1 | 4.5:1 | ✅ PASS |
-  | Destructive on Background | #e7000b | #ffffff | 4.77:1 | 4.5:1 | ✅ PASS |
-  | Primary Foreground on Primary | #fafafa | #171717 | 17.18:1 | 4.5:1 | ✅ PASS |
-- [x] **Redundancy:** `Alert` and `Sonner` pair semantic colors with `lucide-angular` icons and text labels.
-- [ ] **Scale / Zoom:** Not verified — headless environment without live browser viewport reflow testing.
+- [~] **Text & UI Contrast:** Semantic tokens from `DESIGN.md` / `projects/lk/src/styles/tokens.css` used (`foreground` `#0a0a0a` on `background` `#ffffff` = `19.7:1`). Note: Neutral `--chart-1` (`#d4d4d4`) in light mode and `--chart-3`..`--chart-5` in dark mode are paired with `1px var(--background)` borders and optional `decal` patterns (`AriaComponent`) for SC 1.4.11 / SC 1.4.1.
+- [x] **Redundancy:** `Calendar` range endpoints use ring/border + `aria-label` in addition to color; `Chart` supports `AriaComponent` decals.
 
 ## 5. Time-Based Media and Motion
-N/A — no time-based media.
-
-## 6. Cognitive Load and Flow
-- [x] **Timing:** Interactive toasts with `action` or `cancel` persist (`duration: Infinity`) until dismissed (SC 2.2.1); `Tooltip` and `HoverCard` do not auto-timeout while hovered/focused (SC 1.4.13).
+- [x] **Reduced Motion:** `Carousel` applies `motion-reduce:scroll-auto`; `LkChartContainer` checks `window.matchMedia('(prefers-reduced-motion: reduce)').matches` and sets `animation: false`.

@@ -24,6 +24,7 @@
     "@ng-doc/ui-kit": "22.2.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "echarts": "^6.1.0",
     "lucide-angular": "^1.0.0",
     "rxjs": "~7.8.0",
     "tailwind-merge": "^3.7.3",

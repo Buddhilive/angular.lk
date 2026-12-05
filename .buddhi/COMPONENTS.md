@@ -113,14 +113,14 @@
 
 | # | Component | Primitive Strategy | Notes | Shadcn Reference |
 |---|-----------|--------------------|-------|------------------|
-| 49 | **Avatar** | Native `<img>` (`NgOptimizedImage` optional) + fallback | Status/loading signal | `ui/avatar.tsx` |
-| 50 | **Card** | Native semantic `<section>` / `<header>` / `<footer>` | Action slot + variants | `ui/card.tsx` |
-| 51 | **Table** | Native `<table>` | Responsive wrapper + caption | `ui/table.tsx` |
-| 52 | **Calendar** | Native `<table role="grid">` + date math signals | Single, range, multi-month | `ui/calendar.tsx` |
-| 53 | **Combobox** | `@angular/cdk/overlay` + `@angular/cdk/listbox` | Filterable select + multi-select | `ui/combobox.tsx` |
-| 54 | **Command** | `Dialog` (`<dialog>`) + `@angular/cdk/listbox` | Command palette (`⌘K`) | `ui/command.tsx` |
-| 55 | **Carousel** | Native CSS scroll-snap + `Embla` or signal controller | Prev/next + dot indicators | `ui/carousel.tsx` |
-| 56 | **Chart** | Chart container + legend + tooltip (`chart.js` / `d3` / SVG) | Port 71 chart examples (`charts/`) | `ui/chart.tsx` |
+| 49 | **Avatar** *(done)* | Native `<img>` + signal fallback | `sm`/`default`/`lg`, badge, group | `ui/avatar.tsx` |
+| 50 | **Card** *(done)* | Native semantic container | Header grid + `LkCardAction` slot | `ui/card.tsx` |
+| 51 | **Table** *(done)* | Native `<table>` | Responsive overflow wrapper + caption | `ui/table.tsx` |
+| 52 | **Calendar** *(done)* | Native `<table role="grid">` + signal date math | Single, multiple, range, multi-month | `ui/calendar.tsx` |
+| 53 | **Combobox** *(done)* | `@angular/cdk/overlay` + `role="listbox"` | Filterable single & multi-select | `ui/combobox.tsx` |
+| 54 | **Command** *(done)* | `LkDialog` (`<dialog>`) + `role="listbox"` | Command palette (`⌘K` / `Ctrl+K`) | `ui/command.tsx` |
+| 55 | **Carousel** *(done)* | Native CSS scroll-snap + signal controller | Prev/next, dots, `[inert]` slides | `ui/carousel.tsx` |
+| 56 | **Chart** *(done)* | Apache ECharts (`echarts/core`) + CSS-token theme | 71 variants in NgDoc Data Visualization | `ui/chart.tsx` |
 
 ---
 
