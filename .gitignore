@@ -2,6 +2,8 @@
 
 # Compiled output
 /dist
+/packages/cli/dist
+/packages/cli/node_modules
 /tmp
 /out-tsc
 /bazel-out

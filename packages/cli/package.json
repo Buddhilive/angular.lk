@@ -1,11 +1,68 @@
 {
   "name": "@angular-lk/cli",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Shadcn-style CLI and registry tooling for Angular Layout Kit (angular.lk)",
   "type": "module",
   "license": "MIT",
+  "bin": {
+    "lk": "./dist/index.js",
+    "angular-lk": "./dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./registry": {
+      "types": "./dist/registry/index.d.ts",
+      "default": "./dist/registry/index.js"
+    },
+    "./schema": {
+      "types": "./dist/schema/index.d.ts",
+      "default": "./dist/schema/index.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp/index.d.ts",
+      "default": "./dist/mcp/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.18.1"
+  },
   "scripts": {
-    "build": "echo \"CLI not implemented yet (Stage 8)\""
+    "dev": "tsup --watch",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "commander": "^14.0.0",
+    "dedent": "^1.6.0",
+    "deepmerge": "^4.3.1",
+    "diff": "^8.0.2",
+    "execa": "^9.6.0",
+    "fast-glob": "^3.3.3",
+    "fuzzysort": "^3.1.0",
+    "kleur": "^4.1.5",
+    "ora": "^8.2.0",
+    "postcss": "^8.5.34",
+    "prompts": "^2.4.2",
+    "ts-morph": "^25.0.1",
+    "validate-npm-package-name": "^7.0.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/diff": "^8.0.0",
+    "@types/node": "^22.15.0",
+    "@types/prompts": "^2.4.9",
+    "@types/validate-npm-package-name": "^4.0.2",
+    "tsup": "^8.5.0",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0"
   }
 }

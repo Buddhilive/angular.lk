@@ -151,10 +151,10 @@
 ## Stage 8 — Registry & Shadcn-Style CLI (`packages/cli`)
 **Goal**: Deliver the full copy-paste & registry experience mirroring `.ref/ui/packages/shadcn` and `.ref/ui/packages/registry`.
 
-- [ ] **8.1 Registry Schema & Builder** (`packages/registry` equivalent): Define `registry.json` & item schema for Angular components, styles, themes, blocks, and dependencies.
-- [ ] **8.2 CLI Commands** (`packages/cli`):
+- [x] **8.1 Registry Schema & Builder** (`packages/registry` equivalent): Define `registry.json` & item schema for Angular components, styles, themes, blocks, and dependencies.
+- [x] **8.2 CLI Commands** (`packages/cli`):
   - `init` — Detect Angular workspace, configure `components.json`, install Tailwind v4 tokens & `cn()` helper.
   - `add <component...>` — Fetch/copy component source into the user's Angular project, resolve `lk` & npm dependencies.
   - `diff` — Compare local components against upstream registry.
   - `build` — Compile custom component registries.
-- [ ] **8.3 MCP Server Integration** — Expose registry search/add tools for AI coding agents (mirroring `packages/shadcn/src/mcp/`).
+- [x] **8.3 MCP Server Integration** — Expose registry search/add tools for AI coding agents (mirroring `packages/shadcn/src/mcp/`).

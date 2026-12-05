@@ -6,7 +6,10 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "cli:build": "pnpm --filter @angular-lk/cli build",
+    "cli:test": "pnpm --filter @angular-lk/cli test",
+    "registry:build": "node scripts/generate-registry.mjs && node packages/cli/dist/index.js build --output projects/docs/public/r"
   },
   "private": true,
   "packageManager": "pnpm@12.26.0",
