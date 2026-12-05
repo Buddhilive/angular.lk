@@ -24,6 +24,7 @@ export interface LkThemeConfig {
   readonly defaultBodyFont?: FontName | string;
   readonly defaultHeadingFont?: FontName | string;
   readonly storageKey?: string;
+  readonly syncThemeAttribute?: boolean;
 }
 
 export const LK_THEME_CONFIG = new InjectionToken<LkThemeConfig>('LK_THEME_CONFIG');
@@ -55,6 +56,7 @@ export class ThemeService {
   private readonly config = inject(LK_THEME_CONFIG, { optional: true });
 
   private readonly storageKey = this.config?.storageKey ?? DEFAULT_STORAGE_KEY;
+  private readonly shouldSyncThemeAttribute = this.config?.syncThemeAttribute ?? true;
   private readonly defaultMode: ColorMode = this.config?.defaultMode ?? 'system';
   private readonly defaultTheme = this.sanitizeTheme(this.config?.defaultTheme ?? 'neutral');
   private readonly defaultStyle = this.sanitizeStyle(this.config?.defaultStyle ?? 'vega');
@@ -178,7 +180,9 @@ export class ThemeService {
     if (!root) return;
 
     root.classList.toggle('dark', resolvedMode === 'dark');
-    root.setAttribute('data-theme', theme);
+    if (this.shouldSyncThemeAttribute) {
+      root.setAttribute('data-theme', theme);
+    }
     root.setAttribute('data-style', style);
 
     const bodyDef = FONT_BY_NAME.get(bodyFont);

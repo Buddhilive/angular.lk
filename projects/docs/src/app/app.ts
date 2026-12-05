@@ -1,10 +1,21 @@
-import { NgDocRootComponent, NgDocNavbarComponent, NgDocSidebarComponent } from '@ng-doc/app';
+import {
+  NgDocRootComponent,
+  NgDocNavbarComponent,
+  NgDocSidebarComponent,
+  NgDocThemeToggleComponent,
+} from '@ng-doc/app';
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 
 @Component({
-  imports: [RouterOutlet, NgDocRootComponent, NgDocNavbarComponent, NgDocSidebarComponent],
+  imports: [
+    RouterOutlet,
+    NgDocRootComponent,
+    NgDocNavbarComponent,
+    NgDocSidebarComponent,
+    NgDocThemeToggleComponent,
+  ],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

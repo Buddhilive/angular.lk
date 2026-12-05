@@ -12,6 +12,7 @@ import { NG_DOC_ROUTING, provideNgDocContext } from '@ng-doc/generated';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideLkTheme } from 'lk';
+import { provideDocsThemeSync } from './docs-theme-sync';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -27,6 +28,12 @@ export const appConfig: ApplicationConfig = {
     provideSearchEngine(NgDocDefaultSearchEngine),
     providePageSkeleton(NG_DOC_DEFAULT_PAGE_SKELETON),
     provideMainPageProcessor(NG_DOC_DEFAULT_PAGE_PROCESSORS),
-    provideLkTheme({ defaultMode: 'system', defaultTheme: 'neutral', defaultStyle: 'vega' }),
+    provideLkTheme({
+      defaultMode: 'system',
+      defaultTheme: 'neutral',
+      defaultStyle: 'vega',
+      syncThemeAttribute: false,
+    }),
+    provideDocsThemeSync(),
   ],
 };
