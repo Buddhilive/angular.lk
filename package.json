@@ -1,17 +1,51 @@
 {
   "name": "angular-lk",
-  "type": "module",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "cli:build": "pnpm --filter @angular-lk/cli build",
+    "cli:test": "pnpm --filter @angular-lk/cli test",
+    "registry:build": "node scripts/generate-registry.mjs && node packages/cli/dist/index.js build --output projects/docs/public/r"
   },
+  "private": true,
+  "packageManager": "pnpm@12.26.0",
   "dependencies": {
-    "@astrojs/starlight": "0.12.0",
-    "astro": "3.2.3",
-    "sharp": "0.32.5"
+    "@angular/cdk": "^22.3.2",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@ng-doc/app": "22.2.1",
+    "@ng-doc/builder": "22.2.1",
+    "@ng-doc/core": "22.2.1",
+    "@ng-doc/ui-kit": "22.2.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "echarts": "^6.1.0",
+    "lucide-angular": "^1.0.0",
+    "rxjs": "~7.8.0",
+    "tailwind-merge": "^3.7.3",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@analogjs/vite-plugin-angular": "^2.8.0",
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "jsdom": "^31.0.0",
+    "postcss": "^8.5.34",
+    "prettier": "^3.8.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0",
+    "vitest": "^5.0.0"
   }
 }
+

@@ -1,0 +1,1867 @@
+{
+  "$schema": "https://angular.lk/schema/registry.json",
+  "name": "angular-lk",
+  "homepage": "https://angular.lk",
+  "items": [
+    {
+      "name": "cn",
+      "type": "registry:lib",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/utils/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dialog-controller",
+      "type": "registry:lib",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/utils/dialog-controller.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "field-context",
+      "type": "registry:lib",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/utils/field-context.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "form-control",
+      "type": "registry:lib",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/utils/form-control.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "overlay-positions",
+      "type": "registry:lib",
+      "dependencies": [
+        "@angular/cdk"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/utils/overlay-positions.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "mobile.service",
+      "type": "registry:service",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/services/mobile.service.ts",
+          "type": "registry:service"
+        }
+      ]
+    },
+    {
+      "name": "sidebar.service",
+      "type": "registry:service",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/services/sidebar.service.ts",
+          "type": "registry:service"
+        }
+      ]
+    },
+    {
+      "name": "theme.service",
+      "type": "registry:service",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/services/theme.service.ts",
+          "type": "registry:service"
+        }
+      ]
+    },
+    {
+      "name": "toast.service",
+      "type": "registry:service",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/services/toast.service.ts",
+          "type": "registry:service"
+        }
+      ]
+    },
+    {
+      "name": "tokens-fonts",
+      "type": "registry:theme",
+      "files": [
+        {
+          "path": "projects/lk/src/lib/tokens/fonts.ts",
+          "type": "registry:theme"
+        }
+      ]
+    },
+    {
+      "name": "tokens-styles",
+      "type": "registry:theme",
+      "files": [
+        {
+          "path": "projects/lk/src/lib/tokens/styles.ts",
+          "type": "registry:theme"
+        }
+      ]
+    },
+    {
+      "name": "tokens-themes",
+      "type": "registry:theme",
+      "files": [
+        {
+          "path": "projects/lk/src/lib/tokens/themes.ts",
+          "type": "registry:theme"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/accordion/accordion.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/accordion/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/alert/alert.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/alert/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "button",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/alert-dialog/alert-dialog.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/alert-dialog/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/aspect-ratio/aspect-ratio.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/aspect-ratio/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "button",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/attachment/attachment.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/attachment/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/avatar/avatar.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/avatar/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/badge/badge.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/badge/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/breadcrumb/breadcrumb.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/breadcrumb/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/bubble/bubble.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/bubble/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/button/button.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/button/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/button-group/button-group.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/button-group/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/calendar/calendar-math.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/calendar/calendar.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/calendar/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/card/card.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/card/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/carousel/carousel.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/carousel/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "dependencies": [
+        "echarts"
+      ],
+      "registryDependencies": [
+        "cn",
+        "theme.service"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/chart/chart-echarts.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/chart/chart-theme.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/chart/chart.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/chart/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/checkbox/checkbox.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/checkbox/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/collapsible/collapsible.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/collapsible/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "dependencies": [
+        "@angular/cdk",
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/combobox/combobox.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/combobox/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn",
+        "dialog"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/command/command.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/command/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "dependencies": [
+        "@angular/cdk",
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn",
+        "menu"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/context-menu/context-menu.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/context-menu/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/dialog/dialog.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/dialog/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "direction",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/direction/direction.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/direction/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/drawer/drawer.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/drawer/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "dependencies": [
+        "@angular/cdk",
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn",
+        "menu"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/dropdown-menu/dropdown-menu.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/dropdown-menu/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/empty/empty.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/empty/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/field/field.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/field/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/form/form.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/form/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "dependencies": [
+        "@angular/cdk"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/hover-card/hover-card.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/hover-card/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/icon/icon.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/input/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/input/input.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "button",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/input-group/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/input-group/input-group.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/input-otp/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/input-otp/input-otp.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/item/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/item/item.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/kbd/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/kbd/kbd.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/label/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/label/label.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/marker/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/marker/marker.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/menu/menu-variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "dependencies": [
+        "@angular/cdk",
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn",
+        "menu"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/menubar/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/menubar/menubar.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/message/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/message/message.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/message-scroller/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/message-scroller/message-scroller-geometry.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/message-scroller/message-scroller-types.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/message-scroller/message-scroller.service.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/message-scroller/message-scroller.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/native-select/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/native-select/native-select.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "dependencies": [
+        "@angular/cdk",
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/navigation-menu/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/navigation-menu/navigation-menu.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/pagination/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/pagination/pagination.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "dependencies": [
+        "@angular/cdk"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/popover/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/popover/popover.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/progress/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/progress/progress.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/radio-group/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/radio-group/radio-group.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/resizable/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/resizable/resizable.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/scroll-area/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/scroll-area/scroll-area.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "dependencies": [
+        "@angular/cdk",
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/select/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/select/select.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/separator/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/separator/separator.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/sheet/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/sheet/sheet.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn",
+        "input",
+        "separator",
+        "sheet",
+        "sidebar.service",
+        "skeleton",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/sidebar/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/sidebar/sidebar.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/skeleton/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/skeleton/skeleton.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/slider/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/slider/slider.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn",
+        "toast.service"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/sonner/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/sonner/sonner.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/spinner/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/spinner/spinner.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/switch/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/switch/switch.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/table/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/table/table.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/tabs/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/tabs/tabs.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/textarea/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/textarea/textarea.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/toggle/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/toggle/toggle.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "cn",
+        "toggle"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/toggle-group/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/toggle-group/toggle-group.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "dependencies": [
+        "@angular/cdk"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/tooltip/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/tooltip/tooltip.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-01",
+      "type": "registry:block",
+      "categories": [
+        "dashboard"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/dashboard-01/dashboard-01-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/dashboard-01/dashboard-01.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/dashboard-01/dashboard-01.data.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "login-01",
+      "type": "registry:block",
+      "categories": [
+        "login"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/login-01/login-01-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/login-01/login-01.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "login-02",
+      "type": "registry:block",
+      "categories": [
+        "login"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/login-02/login-02-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/login-02/login-02.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "login-03",
+      "type": "registry:block",
+      "categories": [
+        "login"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/login-03/login-03-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/login-03/login-03.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "login-04",
+      "type": "registry:block",
+      "categories": [
+        "login"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/login-04/login-04-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/login-04/login-04.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "login-05",
+      "type": "registry:block",
+      "categories": [
+        "login"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/login-05/login-05-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/login-05/login-05.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-01",
+      "type": "registry:block",
+      "categories": [
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-01/sidebar-01-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-01/sidebar-01.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-02",
+      "type": "registry:block",
+      "categories": [
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-02/sidebar-02-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-02/sidebar-02.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-03",
+      "type": "registry:block",
+      "categories": [
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-03/sidebar-03-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-03/sidebar-03.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-04",
+      "type": "registry:block",
+      "categories": [
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-04/sidebar-04-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-04/sidebar-04.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-05",
+      "type": "registry:block",
+      "categories": [
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-05/sidebar-05-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-05/sidebar-05.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-06",
+      "type": "registry:block",
+      "categories": [
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-06/sidebar-06-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-06/sidebar-06.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-07",
+      "type": "registry:block",
+      "categories": [
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-07/sidebar-07-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-07/sidebar-07.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-08",
+      "type": "registry:block",
+      "categories": [
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-08/sidebar-08-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-08/sidebar-08.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-09",
+      "type": "registry:block",
+      "categories": [
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-09/sidebar-09-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-09/sidebar-09.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-10",
+      "type": "registry:block",
+      "categories": [
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-10/sidebar-10-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-10/sidebar-10.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-11",
+      "type": "registry:block",
+      "categories": [
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-11/sidebar-11-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-11/sidebar-11.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-12",
+      "type": "registry:block",
+      "categories": [
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-12/sidebar-12-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-12/sidebar-12.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-13",
+      "type": "registry:block",
+      "categories": [
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-13/sidebar-13-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-13/sidebar-13.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-14",
+      "type": "registry:block",
+      "categories": [
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-14/sidebar-14-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-14/sidebar-14.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-15",
+      "type": "registry:block",
+      "categories": [
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-15/sidebar-15-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-15/sidebar-15.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-16",
+      "type": "registry:block",
+      "categories": [
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-16/sidebar-16-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-16/sidebar-16.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "signup-01",
+      "type": "registry:block",
+      "categories": [
+        "signup"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/signup-01/signup-01-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/signup-01/signup-01.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "signup-02",
+      "type": "registry:block",
+      "categories": [
+        "signup"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/signup-02/signup-02-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/signup-02/signup-02.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "signup-03",
+      "type": "registry:block",
+      "categories": [
+        "signup"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/signup-03/signup-03-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/signup-03/signup-03.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "signup-04",
+      "type": "registry:block",
+      "categories": [
+        "signup"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/signup-04/signup-04-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/signup-04/signup-04.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "signup-05",
+      "type": "registry:block",
+      "categories": [
+        "signup"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/signup-05/signup-05-preview.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/signup-05/signup-05.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    }
+  ]
+}
