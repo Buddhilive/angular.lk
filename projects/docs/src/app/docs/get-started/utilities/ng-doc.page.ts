@@ -1,11 +1,11 @@
 import { NgDocPage } from '@ng-doc/core';
-import Stage0Category from '../ng-doc.category';
+import GetStartedCategory from '../ng-doc.category';
 
 const UtilitiesPage: NgDocPage = {
-  title: 'Utilities (cn & cva)',
+  title: 'Utilities',
   mdFile: './index.md',
-  category: Stage0Category,
-  order: 1,
+  category: GetStartedCategory,
+  order: 2,
 };
 
 export default UtilitiesPage;

@@ -1,59 +1,150 @@
-# AngularLk
+# Angular Layout Kit (`angular.lk`)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+An accessible, Shadcn-inspired UI component library, block catalog, data-visualization suite, and CLI for **Angular 22** built with native HTML primitives, Angular Signals, and Tailwind CSS v4 `oklch` design tokens.
 
-## Development server
+- **Repository**: [github.com/angular-lk/angular.lk](https://github.com/angular-lk/angular.lk)
+- **Catalog**: 61 UI components across Stages 1–6, 27 fullscreen application blocks, 71 Apache ECharts visualization variants, 24 Shadcn v4 color themes, and 8 style presets.
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
+## Workspace Structure
+
+```text
+angular.lk/
+├── projects/
+│   ├── lk/                  # Core UI component library (`lk`)
+│   │   └── src/lib/
+│   │       ├── components/  # Standalone UI primitives, composites, charts, AI chat UI
+│   │       ├── services/    # ThemeService, MobileService, SidebarService, ToastService
+│   │       ├── tokens/      # Theme, style preset, and font definitions
+│   │       └── utils/       # cn(), CVA helpers, field context, form adapters
+│   └── docs/                # NgDoc documentation app & interactive block previews
+│       └── src/app/
+│           ├── home/        # Landing page (`/`)
+│           └── docs/        # NgDoc categories: components, blocks, data-visualization, ai-chat-ui
+├── packages/
+│   └── cli/                 # `@angular-lk/cli` (`lk` / `angular-lk`) & MCP server
+└── scripts/                 # Registry generation scripts
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## Getting Started
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Prerequisites
 
-```bash
-ng generate component component-name
-```
+- **Node.js** 20+ (22 LTS recommended)
+- **npm** (or `pnpm`)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### Install Dependencies
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### Development Commands
 
-## Running unit tests
+| Script / Command | Purpose |
+| --- | --- |
+| `npm run dev` | Build `lk` and serve the NgDoc site on `http://localhost:3000` |
+| `npm run start` | Serve the NgDoc site on `http://localhost:3000` |
+| `npm run build` | Production build for both `lk` library and `docs` site |
+| `npx ng build lk` | Build only the `lk` Angular library (`dist/lk`) |
+| `npx ng build docs` | Build only the NgDoc documentation app (`dist/docs`) |
+| `npx ng test lk --watch=false` | Run all `lk` Vitest unit test suites |
+| `npm run cli:build` | Compile `@angular-lk/cli` (`packages/cli/dist`) |
+| `npm run cli:test` | Run `@angular-lk/cli` tests |
+| `npm run registry:build` | Generate registry metadata and compile static registry JSON to `projects/docs/public/r` |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+---
 
-```bash
-ng test
+## Using `lk` in an Angular App
+
+### 1. Import Styles
+
+Import the Tailwind CSS v4 integration and `lk` design tokens (`tokens.css`, `themes.css`, `presets.css`) in your global stylesheet (e.g. `src/styles.css`):
+
+```css
+@import "tailwindcss";
+@import "lk/styles/index.css";
 ```
 
-## Running end-to-end tests
+You can also import granular stylesheets if needed:
 
-For end-to-end (e2e) testing, run:
+- `lk/styles/tokens.css` — Base `:root` and `.dark` `oklch` tokens plus `@theme inline` mappings
+- `lk/styles/themes.css` — 24 Shadcn v4 color themes (`neutral`, `stone`, `zinc`, `gray`, `slate`, `blue`, `emerald`, `violet`, `rose`, `amber`, etc.)
+- `lk/styles/presets.css` — 8 radius/motion style presets (`vega`, `nova`, `maia`, `lyra`, `luma`, `mira`, `rhea`, `sera`)
 
-```bash
-ng e2e
+### 2. Configure Runtime Theming
+
+Register `provideLkTheme()` in `app.config.ts` and inject `ThemeService` wherever you want to switch color mode (`'light' | 'dark' | 'system'`), theme palette, style preset, or typography:
+
+```ts
+import { ApplicationConfig } from '@angular/core';
+import { provideLkTheme } from 'lk';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideLkTheme({
+      defaultMode: 'system',
+      defaultTheme: 'neutral',
+      defaultStyle: 'vega',
+    }),
+  ],
+};
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+> **NgDoc Docs Integration**: In `projects/docs`, `syncThemeAttribute` is set to `false` so NgDoc controls `<html data-theme="auto | light | dark">`, while `provideDocsThemeSync()` keeps NgDoc's `NgDocThemeService` and `lk`'s `ThemeService` (`.dark` class & chart theme) synchronized.
 
-## Additional Resources
+### 3. Import Components
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+All `lk` components and directives are standalone and export directly from `lk`:
+
+```ts
+import { Component, signal } from '@angular/core';
+import { LkButton, LkCard, LkCardContent, LkCardHeader, LkCardTitle, LkSwitch } from 'lk';
+
+@Component({
+  selector: 'app-example',
+  imports: [LkButton, LkCard, LkCardContent, LkCardHeader, LkCardTitle, LkSwitch],
+  template: `
+    <lk-card>
+      <lk-card-header>
+        <lk-card-title>Notifications</lk-card-title>
+      </lk-card-header>
+      <lk-card-content class="flex items-center justify-between">
+        <lk-switch [(checked)]="enabled" />
+        <button lkButton type="button">Save</button>
+      </lk-card-content>
+    </lk-card>
+  `,
+})
+export class ExampleComponent {
+  readonly enabled = signal(true);
+}
+```
+
+---
+
+## `@angular-lk/cli`
+
+The workspace includes a Shadcn-compatible CLI (`lk` / `angular-lk`) in `packages/cli` for copying component sources directly into consumer Angular projects:
+
+- `lk init` — Detect Angular 19–22+ workspace, configure `components.json`, scaffold `cn()`, and inject Tailwind v4 `oklch` tokens.
+- `lk add <component...>` — Fetch/copy component or block sources, resolve transitive `registryDependencies` and npm dependencies, and rewrite imports to match `components.json` aliases.
+- `lk build` — Validate `registry.json` and compile static `<name>.json` + `index.json` artifacts.
+- `lk search [query]` — Search items across configured registries with pagination.
+- `lk view <item...>` — Inspect item metadata, dependencies, and files.
+- `lk diff <component>` — Compare local component files against upstream registry versions.
+- `lk mcp` — Start the `stdio` Model Context Protocol server for AI coding agents.
+
+---
+
+## Architecture & Conventions
+
+Contributors should follow the conventions defined in [`AGENTS.md`](./AGENTS.md) and [`DESIGN.md`](./DESIGN.md):
+
+1. **Native HTML Elements First**: Prefer `<dialog>`, `[popover]`, `<details>`, `<select>`, `<progress>`, `<button>`, and `<input>`; use `@angular/cdk` only when native elements lack positioning or keyboard ergonomics.
+2. **Angular 22 Idioms**: Standalone and `OnPush` are defaults (omit `standalone: true` and explicit `changeDetection`). Use signals (`input()`, `output()`, `model()`, `computed()`, `linkedSignal()`), `inject()`, `host` bindings, native control flow (`@if`, `@for`, `@switch`), and Signal Forms (`@angular/forms/signals`) alongside `ControlValueAccessor`.
+3. **Styling & Accessibility**: Use Tailwind CSS v4 `oklch` CSS variables, `class-variance-authority` (`cva`), `clsx`, `tailwind-merge`, and `lucide-angular` icons, maintaining WCAG 2.2 AA contrast across light and dark modes.
+4. **Documentation**: Add or update NgDoc guides under `projects/docs/src/app/docs/` (`ng-doc.page.ts` + `index.md` + interactive demo components).

@@ -2,6 +2,17 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
+    path: '',
+    pathMatch: 'full',
+    data: { landing: true },
+    loadComponent: () => import('./home/home.component').then((m) => m.HomeComponent),
+  },
+  {
+    path: 'guides',
+    pathMatch: 'full',
+    redirectTo: 'get-started',
+  },
+  {
     path: 'blocks/preview',
     data: { fullscreen: true },
     children: [
