@@ -2,7 +2,7 @@
 
 An accessible, Shadcn-inspired UI component library, block catalog, data-visualization suite, and CLI for **Angular 22** built with native HTML primitives, Angular Signals, and Tailwind CSS v4 `oklch` design tokens.
 
-- **Repository**: [github.com/angular-lk/angular.lk](https://github.com/angular-lk/angular.lk)
+- **Repository**: [github.com/buddhilive/angular.lk](https://github.com/buddhilive/angular.lk)
 - **Catalog**: 61 UI components across Stages 1–6, 27 fullscreen application blocks, 71 Apache ECharts visualization variants, 24 Shadcn v4 color themes, and 8 style presets.
 
 ---

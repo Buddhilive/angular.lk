@@ -522,7 +522,7 @@ interface ThemeSwatchOption {
               AI Chat UI
             </a>
             <a
-              href="https://github.com/angular-lk/angular.lk"
+              href="https://github.com/buddhilive/angular.lk"
               target="_blank"
               rel="noopener noreferrer"
               class="transition-colors hover:text-foreground"
