@@ -129,11 +129,11 @@
 
 | # | Component | Primitive Strategy | Shadcn Reference |
 |---|-----------|--------------------|------------------|
-| 57 | **Attachment** | Native `<button>` / file preview chip | `ui/attachment.tsx` |
-| 58 | **Bubble** | Native semantic message container | `ui/bubble.tsx` |
-| 59 | **Marker** | Native inline/status marker | `ui/marker.tsx` |
-| 60 | **Message** | Compound message + avatar + actions | `ui/message.tsx` |
-| 61 | **Message Scroller** | `ResizeObserver` / `MutationObserver` auto-scroll container | `ui/message-scroller.tsx` |
+| 57 | **Attachment** *(done)* | Native `<button>` / file preview chip | `ui/attachment.tsx` |
+| 58 | **Bubble** *(done)* | Native semantic message container | `ui/bubble.tsx` |
+| 59 | **Marker** *(done)* | Native inline/status marker | `ui/marker.tsx` |
+| 60 | **Message** *(done)* | Compound message + avatar + actions | `ui/message.tsx` |
+| 61 | **Message Scroller** *(done)* | `ResizeObserver` / `MutationObserver` auto-scroll container | `ui/message-scroller.tsx` |
 
 *(Total: 61 UI components + `chart` 71 variants = full parity with `.ref/ui/apps/v4/registry/new-york-v4/ui/`.)*
 

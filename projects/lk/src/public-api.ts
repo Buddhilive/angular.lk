@@ -72,3 +72,8 @@ export * from './lib/components/combobox';
 export * from './lib/components/command';
 export * from './lib/components/carousel';
 export * from './lib/components/chart';
+export * from './lib/components/attachment';
+export * from './lib/components/bubble';
+export * from './lib/components/marker';
+export * from './lib/components/message';
+export * from './lib/components/message-scroller';
