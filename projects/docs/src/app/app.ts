@@ -14,6 +14,13 @@ import {
   RouterLinkActive,
   RouterOutlet,
 } from '@angular/router';
+import { ChevronDown, LucideAngularModule, MessageSquare } from 'lucide-angular';
+import {
+  LkDropdownMenuContent,
+  LkDropdownMenuItem,
+  LkDropdownMenuLabel,
+  LkDropdownMenuTrigger,
+} from 'lk';
 import { filter } from 'rxjs';
 
 @Component({
@@ -21,12 +28,17 @@ import { filter } from 'rxjs';
     RouterOutlet,
     RouterLink,
     RouterLinkActive,
+    LucideAngularModule,
     NgDocRootComponent,
     NgDocNavbarComponent,
     NgDocSidebarComponent,
     NgDocThemeToggleComponent,
     NgDocButtonIconComponent,
     NgDocTooltipDirective,
+    LkDropdownMenuTrigger,
+    LkDropdownMenuContent,
+    LkDropdownMenuItem,
+    LkDropdownMenuLabel,
   ],
   selector: 'app-root',
   styleUrl: './app.css',
@@ -36,9 +48,13 @@ export class App {
   private readonly router = inject(Router);
   private readonly activatedRoute = inject(ActivatedRoute);
 
+  protected readonly ChevronDownIcon = ChevronDown;
+  protected readonly MessageSquareIcon = MessageSquare;
+
   protected readonly title = signal('angular.lk');
   protected readonly isFullscreen = signal(false);
   protected readonly isLanding = signal(false);
+  protected readonly isExamples = signal(false);
 
   constructor() {
     this.syncRouteFlags();
@@ -51,6 +67,7 @@ export class App {
     let route: ActivatedRoute | null = this.activatedRoute;
     let fullscreen = false;
     let landing = false;
+    let examples = false;
 
     while (route) {
       if (route.snapshot.data['fullscreen']) {
@@ -59,6 +76,9 @@ export class App {
       if (route.snapshot.data['landing']) {
         landing = true;
       }
+      if (route.snapshot.data['examples']) {
+        examples = true;
+      }
       route = route.firstChild;
     }
 
@@ -66,8 +86,12 @@ export class App {
     if (cleanPath === '/' || cleanPath === '') {
       landing = true;
     }
+    if (cleanPath.startsWith('/examples')) {
+      examples = true;
+    }
 
     this.isFullscreen.set(fullscreen);
     this.isLanding.set(landing);
+    this.isExamples.set(examples);
   }
 }

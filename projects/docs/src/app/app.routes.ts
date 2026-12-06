@@ -18,6 +18,24 @@ export const routes: Routes = [
     redirectTo: 'get-started/installation',
   },
   {
+    path: 'examples',
+    data: { examples: true },
+    loadComponent: () =>
+      import('./examples/examples-shell.component').then((m) => m.ExamplesShellComponent),
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        redirectTo: 'chat-ui',
+      },
+      {
+        path: 'chat-ui',
+        loadComponent: () =>
+          import('./examples/chat-ui/chat-ui.component').then((m) => m.ChatUiComponent),
+      },
+    ],
+  },
+  {
     path: 'blocks/preview',
     data: { fullscreen: true },
     children: [

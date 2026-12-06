@@ -1,8 +1,11 @@
 @if (isFullscreen()) {
   <router-outlet></router-outlet>
 } @else {
-  <ng-doc-root [sidebar]="!isLanding()" [noWidthLimit]="isLanding()">
-    <ng-doc-navbar [hamburger]="!isLanding()">
+  <ng-doc-root
+    [sidebar]="!isLanding() && !isExamples()"
+    [noWidthLimit]="isLanding() || isExamples()"
+  >
+    <ng-doc-navbar [hamburger]="!isLanding() && !isExamples()">
       <a ngDocNavbarLeft routerLink="/" class="lk-navbar-brand">
         <span class="lk-brand-mark" aria-hidden="true">lk</span>
         <span>angular.lk</span>
@@ -19,11 +22,36 @@
         </a>
         <a
           routerLink="/get-started/installation"
-          [class.is-active]="!isLanding()"
+          [class.is-active]="!isLanding() && !isExamples()"
           class="lk-nav-link"
         >
           Guides
         </a>
+        <button
+          type="button"
+          [lkDropdownMenuTrigger]="examplesMenu"
+          [class.is-active]="isExamples()"
+          class="lk-nav-link gap-1"
+        >
+          <span>Examples</span>
+          <lucide-icon [img]="ChevronDownIcon" class="size-3.5 opacity-70" aria-hidden="true" />
+        </button>
+        <ng-template #examplesMenu>
+          <lk-dropdown-menu-content class="w-56">
+            <lk-dropdown-menu-label>Examples</lk-dropdown-menu-label>
+            <a lkDropdownMenuItem routerLink="/examples/chat-ui" class="gap-2.5">
+              <lucide-icon
+                [img]="MessageSquareIcon"
+                class="size-4 text-muted-foreground"
+                aria-hidden="true"
+              />
+              <div class="flex flex-col">
+                <span class="font-medium leading-tight">Chat UI</span>
+                <span class="text-xs text-muted-foreground">AI chatbot workspace</span>
+              </div>
+            </a>
+          </lk-dropdown-menu-content>
+        </ng-template>
       </nav>
 
       <a

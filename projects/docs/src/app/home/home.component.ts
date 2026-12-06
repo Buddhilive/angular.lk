@@ -114,6 +114,13 @@ interface ThemeSwatchOption {
             >
               AI Chat UI
             </a>
+            <span aria-hidden="true">/</span>
+            <a
+              routerLink="/examples/chat-ui"
+              class="underline-offset-4 hover:text-foreground hover:underline"
+            >
+              Examples
+            </a>
           </div>
 
           <p
