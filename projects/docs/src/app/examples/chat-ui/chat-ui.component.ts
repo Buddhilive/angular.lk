@@ -1,5 +1,6 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Component, computed, inject, PLATFORM_ID, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import {
   CheckIcon,
   ChevronDownIcon,
@@ -21,6 +22,12 @@ import {
   LkAttachmentGroup,
   LkAttachmentMedia,
   LkAttachmentTitle,
+  LkBreadcrumb,
+  LkBreadcrumbItem,
+  LkBreadcrumbLink,
+  LkBreadcrumbList,
+  LkBreadcrumbPage,
+  LkBreadcrumbSeparator,
   LkBubble,
   LkBubbleContent,
   LkButton,
@@ -92,6 +99,7 @@ import { ExamplesChatStore } from './chat-ui.store';
 @Component({
   selector: 'app-chat-ui',
   imports: [
+    RouterLink,
     LucideAngularModule,
     LkAttachment,
     LkAttachmentContent,
@@ -99,6 +107,12 @@ import { ExamplesChatStore } from './chat-ui.store';
     LkAttachmentGroup,
     LkAttachmentMedia,
     LkAttachmentTitle,
+    LkBreadcrumb,
+    LkBreadcrumbItem,
+    LkBreadcrumbLink,
+    LkBreadcrumbList,
+    LkBreadcrumbPage,
+    LkBreadcrumbSeparator,
     LkBubble,
     LkBubbleContent,
     LkButton,
@@ -165,18 +179,30 @@ import { ExamplesChatStore } from './chat-ui.store';
     class: 'flex h-full min-h-0 flex-1 flex-col bg-background text-foreground',
   },
   template: `
-    <!-- Dashboard 01 Inset Top Header -->
-    <header class="flex h-12 shrink-0 items-center gap-2 border-b border-border px-4 lg:px-6">
-      <lk-sidebar-trigger class="-ml-1" />
-      <lk-separator orientation="vertical" class="mx-2 h-4" />
-      <div class="flex min-w-0 items-center gap-2 text-sm">
-        <span class="font-medium text-muted-foreground whitespace-nowrap">Examples</span>
-        <span aria-hidden="true" class="text-muted-foreground">/</span>
-        <h1 class="font-semibold text-foreground whitespace-nowrap">Chat UI</h1>
-        <span aria-hidden="true" class="hidden text-muted-foreground sm:inline">·</span>
-        <span class="hidden max-w-xs truncate text-muted-foreground sm:inline">
-          {{ store.activeThread().title }}
-        </span>
+    <!-- Sidebar 07 Inset Top Header -->
+    <header
+      class="flex h-16 shrink-0 items-center gap-2 border-b border-border px-4 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
+    >
+      <div class="flex min-w-0 flex-1 items-center gap-2">
+        <lk-sidebar-trigger class="-ml-1" />
+        <lk-separator orientation="vertical" class="mr-2 h-4" />
+        <lk-breadcrumb class="min-w-0">
+          <ol lkBreadcrumbList class="flex-nowrap">
+            <li lkBreadcrumbItem class="hidden md:inline-flex">
+              <a lkBreadcrumbLink routerLink="/examples/chat-ui">Examples</a>
+            </li>
+            <li lkBreadcrumbSeparator class="hidden md:inline-flex"></li>
+            <li lkBreadcrumbItem class="hidden sm:inline-flex">
+              <a lkBreadcrumbLink routerLink="/examples/chat-ui">Chat UI</a>
+            </li>
+            <li lkBreadcrumbSeparator class="hidden sm:inline-flex"></li>
+            <li lkBreadcrumbItem class="min-w-0">
+              <span lkBreadcrumbPage class="block max-w-44 truncate font-medium sm:max-w-xs">
+                {{ store.activeThread().title }}
+              </span>
+            </li>
+          </ol>
+        </lk-breadcrumb>
       </div>
       <div class="ml-auto flex shrink-0 items-center gap-1.5">
         <button
@@ -440,36 +466,38 @@ import { ExamplesChatStore } from './chat-ui.store';
           <lk-prompt-input-body>
             <textarea
               lkPromptInputTextarea
-              placeholder="Ask anything, drop files, or press Enter to send..."
+              [placeholder]="
+                micListening()
+                  ? 'Listening for voice input... (click microphone to stop)'
+                  : 'Ask anything, drop files, or press Enter to send...'
+              "
             ></textarea>
           </lk-prompt-input-body>
 
           <lk-prompt-input-footer>
             <lk-prompt-input-tools>
               <lk-prompt-input-action-menu>
-                <button [lkPromptInputActionMenuTrigger]="plusMenuTpl"></button>
+                <button
+                  [lkPromptInputActionMenuTrigger]="plusMenuTpl"
+                  aria-label="Attach photos or files"
+                ></button>
                 <ng-template #plusMenuTpl>
                   <lk-prompt-input-action-menu-content>
-                    <button lkPromptInputActionAddAttachments></button>
+                    <button lkPromptInputActionAddAttachments label="Add photos or files"></button>
                   </lk-prompt-input-action-menu-content>
                 </ng-template>
               </lk-prompt-input-action-menu>
 
               <button
                 lkPromptInputButton
-                [attr.aria-pressed]="store.webSearchEnabled()"
-                [class]="
-                  store.webSearchEnabled()
-                    ? 'bg-accent text-accent-foreground'
-                    : ''
-                "
+                [pressed]="store.webSearchEnabled()"
                 (click)="store.toggleWebSearch()"
               >
                 <lucide-icon [img]="GlobeIcon" class="size-3.5" aria-hidden="true" />
                 <span>Search</span>
               </button>
 
-              <button lkPromptInputSpeechButton></button>
+              <button lkPromptInputSpeechButton [(listening)]="micListening"></button>
 
               <lk-model-selector [(open)]="modelSelectorOpen">
                 <button
@@ -553,6 +581,7 @@ export class ChatUiComponent {
   protected readonly ThumbsUpIcon = ThumbsUpIcon;
 
   protected readonly modelSelectorOpen = signal(false);
+  protected readonly micListening = signal(false);
   protected readonly promptError = signal<string | null>(null);
 
   protected readonly groupedModels = computed(() => {

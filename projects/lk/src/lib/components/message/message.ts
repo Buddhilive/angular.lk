@@ -351,6 +351,7 @@ export class LkMessageBranch {
   host: {
     'data-slot': 'message-branch-item',
     '[attr.hidden]': 'isActive() ? null : ""',
+    '[class.hidden]': '!isActive()',
   },
 })
 export class LkMessageBranchItem {
@@ -406,6 +407,7 @@ export class LkMessageBranchSelector {
     cn(
       'inline-flex items-center gap-0.5 text-xs text-muted-foreground',
       this.from() === 'end' ? 'justify-end' : 'justify-start',
+      this.ctx.totalBranches() <= 1 && 'hidden',
       this.class(),
     ),
   );

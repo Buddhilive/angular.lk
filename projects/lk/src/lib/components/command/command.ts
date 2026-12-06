@@ -176,6 +176,7 @@ export class LkCommandItem implements OnDestroy {
   protected readonly hostClass = computed(() =>
     cn(
       "relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+      !this.matchesQuery() && 'hidden',
       this.class(),
     ),
   );
@@ -232,7 +233,7 @@ export class LkCommandGroup {
   );
 
   protected readonly hostClass = computed(() =>
-    cn('block overflow-hidden p-1 text-foreground', this.class()),
+    cn('block overflow-hidden p-1 text-foreground', !this.hasVisibleItems() && 'hidden', this.class()),
   );
 }
 
@@ -249,7 +250,9 @@ export class LkCommandEmpty {
   protected readonly ctx = inject(LK_COMMAND_CONTEXT);
   readonly class = input<string>('');
 
-  protected readonly hostClass = computed(() => cn('block py-6 text-center text-sm', this.class()));
+  protected readonly hostClass = computed(() =>
+    cn('block py-6 text-center text-sm', this.ctx.visibleCount() > 0 && 'hidden', this.class()),
+  );
 }
 
 @Directive({
@@ -320,7 +323,7 @@ export class LkCommandShortcut {
       [attr.aria-label]="ariaLabel()"
       [value]="ctx.query()"
       [disabled]="disabled()"
-      class="flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+      class="flex h-9 w-full rounded-md bg-transparent py-2 text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
       (input)="onInput($event)"
       (keydown)="onKeydown($event)"
     />
@@ -337,7 +340,7 @@ export class LkCommandInput {
 
   protected readonly wrapperClass = computed(() =>
     cn(
-      'flex h-9 items-center gap-2 border-b px-3 focus-within:ring-2 focus-within:ring-ring focus-within:ring-inset',
+      'flex h-11 items-center gap-2 border-b px-3 focus-within:ring-2 focus-within:ring-ring focus-within:ring-inset',
       this.class(),
     ),
   );

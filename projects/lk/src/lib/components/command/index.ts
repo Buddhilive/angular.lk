@@ -1,6 +1,7 @@
 export {
   createCommandState,
   LK_COMMAND_CONTEXT,
+  LK_COMMAND_GROUP_CONTEXT,
   LkCommand,
   LkCommandDialog,
   LkCommandEmpty,
@@ -11,4 +12,5 @@ export {
   LkCommandSeparator,
   LkCommandShortcut,
   type LkCommandContext,
+  type LkCommandGroupContext,
 } from './command';

@@ -4,7 +4,7 @@ import {
   computed,
   Directive,
   effect,
-  type ElementRef,
+  ElementRef,
   inject,
   InjectionToken,
   input,
@@ -78,11 +78,15 @@ export class LkDialog {
     'data-slot': 'dialog-trigger',
     'aria-haspopup': 'dialog',
     '[attr.aria-expanded]': 'ctx.open()',
+    '[attr.type]': 'isNativeButton ? (type() ?? "button") : null',
     '(click)': 'onClick($event)',
   },
 })
 export class LkDialogTrigger {
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly ctx = inject(LK_DIALOG_CONTEXT);
+  protected readonly isNativeButton = this.el.nativeElement.tagName === 'BUTTON';
+  readonly type = input<'button' | 'submit' | 'reset' | undefined>(undefined);
 
   protected onClick(event: MouseEvent): void {
     this.ctx.registerTrigger(event.currentTarget as HTMLElement);
@@ -97,11 +101,15 @@ export class LkDialogTrigger {
   selector: '[lkDialogClose]',
   host: {
     'data-slot': 'dialog-close',
+    '[attr.type]': 'isNativeButton ? (type() ?? "button") : null',
     '(click)': 'ctx.setOpen(false)',
   },
 })
 export class LkDialogClose {
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly ctx = inject(LK_DIALOG_CONTEXT);
+  protected readonly isNativeButton = this.el.nativeElement.tagName === 'BUTTON';
+  readonly type = input<'button' | 'submit' | 'reset' | undefined>(undefined);
 }
 
 /**

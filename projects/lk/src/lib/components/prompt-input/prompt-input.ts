@@ -1,4 +1,4 @@
-import { CdkMenuTrigger } from '@angular/cdk/menu';
+import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
 import { isPlatformBrowser } from '@angular/common';
 import {
   booleanAttribute,
@@ -18,6 +18,7 @@ import {
   type TemplateRef,
   viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   CornerDownLeftIcon,
   FileIcon,
@@ -29,17 +30,20 @@ import {
   XIcon,
 } from 'lucide-angular';
 import { cn } from '../../utils/cn';
+import {
+  buildConnectedPositions,
+  type OverlayAlign,
+  type OverlaySide,
+} from '../../utils/overlay-positions';
 import { buttonVariants, type ButtonSize, type ButtonVariant } from '../button';
+import { LkDropdownMenuItem } from '../dropdown-menu';
 import {
-  LkDropdownMenuContent,
-  LkDropdownMenuItem,
-} from '../dropdown-menu';
-import {
+  inputGroupButtonVariants,
   LkInputGroup,
-  LkInputGroupButton,
   LkInputGroupTextarea,
   type InputGroupButtonSize,
 } from '../input-group';
+import { menuContentVariants } from '../menu/menu-variants';
 import { LkSpinner } from '../spinner';
 
 export type ChatSubmitStatus = 'ready' | 'submitted' | 'streaming' | 'error';
@@ -390,7 +394,7 @@ export class LkPromptInputHeader {
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
     cn(
-      'order-first flex w-full cursor-text flex-wrap items-center justify-start gap-2 px-3 pt-3 pb-0 text-sm font-medium text-muted-foreground select-none',
+      'order-first flex w-full cursor-text flex-wrap items-center justify-start gap-2 px-3 pt-3 pb-0 text-sm font-medium text-muted-foreground select-none has-[>[data-slot=prompt-input-attachments].hidden:only-child]:hidden',
       this.class(),
     ),
   );
@@ -539,30 +543,39 @@ export class LkPromptInputTools {
 }
 
 /**
- * Compact toolbar button inside `LkPromptInputTools`.
+ * Compact toolbar button inside `LkPromptInputTools` with optional `pressed` toggle state.
  */
 @Directive({
   selector: 'button[lkPromptInputButton], lk-prompt-input-button',
-  hostDirectives: [
-    {
-      directive: LkInputGroupButton,
-      inputs: ['variant', 'size'],
-    },
-  ],
   host: {
     'data-slot': 'prompt-input-button',
     type: 'button',
+    '[attr.data-size]': 'size()',
+    '[attr.aria-pressed]': 'pressed() === undefined ? null : pressed()',
+    '[attr.data-state]': 'pressed() === undefined ? null : pressed() ? "on" : "off"',
     '[class]': 'hostClass()',
   },
 })
 export class LkPromptInputButton {
   readonly variant = input<ButtonVariant>('ghost');
   readonly size = input<InputGroupButtonSize>('sm');
+  readonly pressed = input<boolean | undefined>(undefined);
   readonly class = input<string>('');
 
-  protected readonly hostClass = computed(() =>
-    cn('text-muted-foreground hover:text-foreground', this.class()),
-  );
+  protected readonly hostClass = computed(() => {
+    const isOn = this.pressed() === true;
+    const resolvedVariant: ButtonVariant =
+      isOn && this.variant() === 'ghost' ? 'default' : this.variant();
+
+    return cn(
+      buttonVariants({ variant: resolvedVariant, size: 'default' }),
+      inputGroupButtonVariants({ size: this.size() }),
+      isOn
+        ? 'bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground'
+        : 'text-muted-foreground hover:text-foreground',
+      this.class(),
+    );
+  });
 }
 
 /**
@@ -686,7 +699,11 @@ export class LkPromptInputAttachments {
 
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
-    cn('flex w-full flex-wrap items-center gap-2', this.class()),
+    cn(
+      'flex w-full flex-wrap items-center gap-2',
+      this.controller.files().length === 0 && 'hidden',
+      this.class(),
+    ),
   );
 }
 
@@ -714,6 +731,7 @@ export class LkPromptInputActionMenu {}
     'data-slot': 'prompt-input-action-menu-trigger',
     type: 'button',
     'aria-label': 'More actions',
+    '[attr.data-state]': 'isOpen() ? "open" : "closed"',
     '[class]': 'hostClass()',
   },
   template: `
@@ -723,26 +741,44 @@ export class LkPromptInputActionMenu {}
   `,
 })
 export class LkPromptInputActionMenuTrigger {
+  private readonly cdkTrigger = inject(CdkMenuTrigger, { self: true });
   protected readonly PlusIcon = PlusIcon;
   readonly lkPromptInputActionMenuTrigger = input.required<TemplateRef<unknown>>();
+  readonly side = input<OverlaySide>('top');
+  readonly align = input<OverlayAlign>('start');
+  readonly sideOffset = input<number>(6);
   readonly class = input<string>('');
+  readonly isOpen = signal(false);
 
   protected readonly hostClass = computed(() =>
     cn(buttonVariants({ variant: 'ghost', size: 'icon-sm' }), this.class()),
   );
+
+  constructor() {
+    this.cdkTrigger.menuPosition = buildConnectedPositions(
+      this.side(),
+      this.align(),
+      this.sideOffset(),
+    );
+    this.cdkTrigger.opened.pipe(takeUntilDestroyed()).subscribe(() => this.isOpen.set(true));
+    this.cdkTrigger.closed.pipe(takeUntilDestroyed()).subscribe(() => this.isOpen.set(false));
+  }
 }
 
 @Component({
   selector: 'lk-prompt-input-action-menu-content',
-  imports: [LkDropdownMenuContent],
-  template: `
-    <lk-dropdown-menu-content [class]="class()">
-      <ng-content />
-    </lk-dropdown-menu-content>
-  `,
+  hostDirectives: [CdkMenu],
+  host: {
+    'data-slot': 'prompt-input-action-menu-content',
+    '[class]': 'hostClass()',
+  },
+  template: `<ng-content />`,
 })
 export class LkPromptInputActionMenuContent {
   readonly class = input<string>('');
+  protected readonly hostClass = computed(() =>
+    cn(menuContentVariants(), 'min-w-44', this.class()),
+  );
 }
 
 @Directive({
@@ -750,9 +786,13 @@ export class LkPromptInputActionMenuContent {
   hostDirectives: [LkDropdownMenuItem],
   host: {
     'data-slot': 'prompt-input-action-menu-item',
+    '[attr.type]': 'isNativeButton ? "button" : null',
   },
 })
-export class LkPromptInputActionMenuItem {}
+export class LkPromptInputActionMenuItem {
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
+  protected readonly isNativeButton = this.el.nativeElement.tagName === 'BUTTON';
+}
 
 /**
  * Pre-wired menu item that opens the native file picker for `LkPromptInput`.
@@ -763,7 +803,7 @@ export class LkPromptInputActionMenuItem {}
   hostDirectives: [LkDropdownMenuItem],
   host: {
     'data-slot': 'prompt-input-action-add-attachments',
-    '(click)': 'controller.openFileDialog()',
+    '[attr.type]': 'isNativeButton ? "button" : null',
   },
   template: `
     <lucide-icon [img]="ImageIcon" class="size-4" aria-hidden="true" />
@@ -771,9 +811,18 @@ export class LkPromptInputActionMenuItem {}
   `,
 })
 export class LkPromptInputActionAddAttachments {
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly cdkMenuItem = inject(CdkMenuItem, { self: true });
   protected readonly controller = inject(LkPromptInputController);
   protected readonly ImageIcon = ImageIcon;
+  protected readonly isNativeButton = this.el.nativeElement.tagName === 'BUTTON';
   readonly label = input<string>('Add photos or files');
+
+  constructor() {
+    this.cdkMenuItem.triggered
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.controller.openFileDialog());
+  }
 }
 
 /**
@@ -787,6 +836,7 @@ export class LkPromptInputActionAddAttachments {
     type: 'button',
     '[attr.aria-label]': 'listening() ? "Stop dictation" : "Start voice dictation"',
     '[attr.aria-pressed]': 'listening()',
+    '[attr.data-state]': 'listening() ? "on" : "off"',
     '[class]': 'hostClass()',
     '(click)': 'toggleListening()',
   },
@@ -811,22 +861,36 @@ export class LkPromptInputSpeechButton {
     cn(
       buttonVariants({ variant: this.listening() ? 'destructive' : 'ghost', size: 'icon-sm' }),
       'rounded-md',
+      this.listening()
+        ? 'ring-2 ring-destructive/30'
+        : 'text-muted-foreground hover:text-foreground',
       this.class(),
     ),
   );
 
   constructor() {
     this.destroyRef.onDestroy(() => {
-      this.recognition?.stop();
+      try {
+        this.recognition?.stop();
+      } catch {
+        // Ignore cleanup errors if speech recognition never started
+      }
     });
   }
 
   protected toggleListening(): void {
     if (this.listening()) {
-      this.recognition?.stop();
+      try {
+        this.recognition?.stop();
+      } catch {
+        // Ignore stop errors
+      }
+      this.recognition = null;
       this.listening.set(false);
       return;
     }
+
+    this.listening.set(true);
     if (!this.isBrowser) return;
 
     const win = window as unknown as {
@@ -853,23 +917,35 @@ export class LkPromptInputSpeechButton {
     const Ctor = win.SpeechRecognition ?? win.webkitSpeechRecognition;
     if (!Ctor) return;
 
-    const rec = new Ctor();
-    rec.lang = this.lang();
-    rec.interimResults = false;
-    rec.onresult = (event) => {
-      const parts: string[] = [];
-      for (let i = 0; i < event.results.length; i += 1) {
-        const res = event.results[i]?.[0]?.transcript;
-        if (res) parts.push(res);
-      }
-      if (parts.length > 0) {
-        this.controller.appendText(parts.join(' '));
-      }
-    };
-    rec.onerror = () => this.listening.set(false);
-    rec.onend = () => this.listening.set(false);
-    this.recognition = rec;
-    this.listening.set(true);
-    rec.start();
+    try {
+      let hadError = false;
+      const rec = new Ctor();
+      rec.lang = this.lang();
+      rec.interimResults = false;
+      rec.onresult = (event) => {
+        const parts: string[] = [];
+        for (let i = 0; i < event.results.length; i += 1) {
+          const res = event.results[i]?.[0]?.transcript;
+          if (res) parts.push(res);
+        }
+        if (parts.length > 0) {
+          this.controller.appendText(parts.join(' '));
+        }
+      };
+      rec.onerror = () => {
+        hadError = true;
+        this.recognition = null;
+      };
+      rec.onend = () => {
+        this.recognition = null;
+        if (!hadError) {
+          this.listening.set(false);
+        }
+      };
+      this.recognition = rec;
+      rec.start();
+    } catch {
+      this.recognition = null;
+    }
   }
 }
