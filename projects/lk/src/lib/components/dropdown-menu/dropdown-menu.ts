@@ -16,10 +16,16 @@ import {
   InjectionToken,
   input,
   model,
+  signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Check, ChevronRight, Circle, LucideAngularModule } from 'lucide-angular';
 import { cn } from '../../utils/cn';
+import {
+  buildConnectedPositions,
+  type OverlayAlign,
+  type OverlaySide,
+} from '../../utils/overlay-positions';
 import {
   MENU_INDICATOR_ITEM_CLASSES,
   MENU_SEPARATOR_CLASSES,
@@ -48,9 +54,33 @@ export const LK_DROPDOWN_MENU_RADIO_GROUP = new InjectionToken<LkDropdownMenuRad
   ],
   host: {
     'data-slot': 'dropdown-menu-trigger',
+    '[attr.data-state]': 'isOpen() ? "open" : "closed"',
   },
 })
-export class LkDropdownMenuTrigger {}
+export class LkDropdownMenuTrigger {
+  private readonly cdkTrigger = inject(CdkMenuTrigger, { self: true });
+  readonly side = input<OverlaySide | undefined>(undefined);
+  readonly align = input<OverlayAlign | undefined>(undefined);
+  readonly sideOffset = input<number>(4);
+  readonly isOpen = signal(false);
+
+  constructor() {
+    this.cdkTrigger.opened.pipe(takeUntilDestroyed()).subscribe(() => this.isOpen.set(true));
+    this.cdkTrigger.closed.pipe(takeUntilDestroyed()).subscribe(() => this.isOpen.set(false));
+
+    effect(() => {
+      const s = this.side();
+      const a = this.align();
+      if (s !== undefined || a !== undefined) {
+        this.cdkTrigger.menuPosition = buildConnectedPositions(
+          s ?? 'bottom',
+          a ?? 'start',
+          this.sideOffset(),
+        );
+      }
+    });
+  }
+}
 
 /**
  * Dropdown menu overlay panel (`role="menu"`).

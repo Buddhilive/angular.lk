@@ -1,11 +1,14 @@
 import { Component, signal } from '@angular/core';
 import {
   AudioWaveform,
+  BadgeCheck,
+  Bell,
   BookOpen,
   Bot,
   ChevronRight,
   ChevronsUpDown,
   Command,
+  CreditCard,
   Folder,
   Forward,
   Frame,
@@ -21,6 +24,7 @@ import {
   Trash2,
 } from 'lucide-angular';
 import {
+  injectIsMobile,
   LkAvatar,
   LkAvatarFallback,
   LkAvatarImage,
@@ -38,6 +42,7 @@ import {
   LkDropdownMenuItem,
   LkDropdownMenuLabel,
   LkDropdownMenuSeparator,
+  LkDropdownMenuShortcut,
   LkDropdownMenuTrigger,
   LkIcon,
   LkSeparator,
@@ -81,6 +86,7 @@ import { SIDEBAR_USER } from '../shared/sidebar-data';
     LkDropdownMenuItem,
     LkDropdownMenuLabel,
     LkDropdownMenuSeparator,
+    LkDropdownMenuShortcut,
     LkDropdownMenuTrigger,
     LkIcon,
     LkSeparator,
@@ -108,7 +114,16 @@ import { SIDEBAR_USER } from '../shared/sidebar-data';
         <lk-sidebar-header>
           <ul lkSidebarMenu>
             <li lkSidebarMenuItem>
-              <button lkSidebarMenuButton size="lg" type="button" [lkDropdownMenuTrigger]="teamMenu">
+              <button
+                lkSidebarMenuButton
+                size="lg"
+                type="button"
+                [lkDropdownMenuTrigger]="teamMenu"
+                [side]="isMobile() ? 'bottom' : 'right'"
+                align="start"
+                [sideOffset]="4"
+                class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+              >
                 <div class="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                   <lk-icon [icon]="activeTeam().logo" class="size-4" />
                 </div>
@@ -121,16 +136,21 @@ import { SIDEBAR_USER } from '../shared/sidebar-data';
               <ng-template #teamMenu>
                 <lk-dropdown-menu-content class="min-w-56 rounded-lg">
                   <lk-dropdown-menu-label class="text-xs text-muted-foreground">Teams</lk-dropdown-menu-label>
-                  @for (team of teams; track team.name) {
-                    <button type="button" lkDropdownMenuItem (click)="activeTeam.set(team)">
-                      <lk-icon [icon]="team.logo" class="size-4" />
+                  @for (team of teams; track team.name; let idx = $index) {
+                    <button type="button" lkDropdownMenuItem (click)="activeTeam.set(team)" class="gap-2 p-2">
+                      <div class="flex size-6 items-center justify-center rounded-md border">
+                        <lk-icon [icon]="team.logo" class="size-3.5 shrink-0" />
+                      </div>
                       <span>{{ team.name }}</span>
+                      <span lkDropdownMenuShortcut>⌘{{ idx + 1 }}</span>
                     </button>
                   }
                   <lk-dropdown-menu-separator />
-                  <button type="button" lkDropdownMenuItem>
-                    <lk-icon [icon]="PlusIcon" class="size-4" />
-                    <span>Add team</span>
+                  <button type="button" lkDropdownMenuItem class="gap-2 p-2">
+                    <div class="flex size-6 items-center justify-center rounded-md border bg-transparent">
+                      <lk-icon [icon]="PlusIcon" class="size-4" />
+                    </div>
+                    <span class="font-medium text-muted-foreground">Add team</span>
                   </button>
                 </lk-dropdown-menu-content>
               </ng-template>
@@ -143,26 +163,24 @@ import { SIDEBAR_USER } from '../shared/sidebar-data';
             <lk-sidebar-group-label>Platform</lk-sidebar-group-label>
             <ul lkSidebarMenu>
               @for (item of navMain; track item.title) {
-                <lk-collapsible [open]="item.isActive" class="group/collapsible">
-                  <li lkSidebarMenuItem>
-                    <button lkSidebarMenuButton lkCollapsibleTrigger type="button" [tooltip]="item.title">
-                      <lk-icon [icon]="item.icon" class="size-4" />
-                      <span>{{ item.title }}</span>
-                      <lk-icon [icon]="ChevronRightIcon" class="ml-auto size-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
-                    </button>
-                    <lk-collapsible-content>
-                      <ul lkSidebarMenuSub>
-                        @for (sub of item.items; track sub.title) {
-                          <li lkSidebarMenuSubItem>
-                            <a lkSidebarMenuSubButton [href]="sub.url" (click)="$event.preventDefault()">
-                              <span>{{ sub.title }}</span>
-                            </a>
-                          </li>
-                        }
-                      </ul>
-                    </lk-collapsible-content>
-                  </li>
-                </lk-collapsible>
+                <li lkSidebarMenuItem lkCollapsible [open]="item.isActive" class="group/collapsible">
+                  <button lkSidebarMenuButton lkCollapsibleTrigger type="button" [tooltip]="item.title">
+                    <lk-icon [icon]="item.icon" class="size-4" />
+                    <span>{{ item.title }}</span>
+                    <lk-icon [icon]="ChevronRightIcon" class="ml-auto size-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                  </button>
+                  <lk-collapsible-content>
+                    <ul lkSidebarMenuSub>
+                      @for (sub of item.items; track sub.title) {
+                        <li lkSidebarMenuSubItem>
+                          <a lkSidebarMenuSubButton [href]="sub.url" (click)="$event.preventDefault()">
+                            <span>{{ sub.title }}</span>
+                          </a>
+                        </li>
+                      }
+                    </ul>
+                  </lk-collapsible-content>
+                </li>
               }
             </ul>
           </lk-sidebar-group>
@@ -176,19 +194,34 @@ import { SIDEBAR_USER } from '../shared/sidebar-data';
                     <lk-icon [icon]="project.icon" class="size-4" />
                     <span>{{ project.name }}</span>
                   </a>
-                  <button lkSidebarMenuAction type="button" [lkDropdownMenuTrigger]="projMenu" aria-label="Project actions">
+                  <button
+                    lkSidebarMenuAction
+                    [showOnHover]="true"
+                    type="button"
+                    [lkDropdownMenuTrigger]="projMenu"
+                    [side]="isMobile() ? 'bottom' : 'right'"
+                    [align]="isMobile() ? 'end' : 'start'"
+                    aria-label="More"
+                  >
                     <lk-icon [icon]="MoreIcon" class="size-4" />
+                    <span class="sr-only">More</span>
                   </button>
                   <ng-template #projMenu>
                     <lk-dropdown-menu-content class="w-48 rounded-lg">
-                      <button type="button" lkDropdownMenuItem><lk-icon [icon]="FolderIcon" class="size-4" /><span>View Project</span></button>
-                      <button type="button" lkDropdownMenuItem><lk-icon [icon]="ForwardIcon" class="size-4" /><span>Share Project</span></button>
+                      <button type="button" lkDropdownMenuItem><lk-icon [icon]="FolderIcon" class="size-4 text-muted-foreground" /><span>View Project</span></button>
+                      <button type="button" lkDropdownMenuItem><lk-icon [icon]="ForwardIcon" class="size-4 text-muted-foreground" /><span>Share Project</span></button>
                       <lk-dropdown-menu-separator />
                       <button type="button" lkDropdownMenuItem variant="destructive"><lk-icon [icon]="TrashIcon" class="size-4" /><span>Delete Project</span></button>
                     </lk-dropdown-menu-content>
                   </ng-template>
                 </li>
               }
+              <li lkSidebarMenuItem>
+                <button lkSidebarMenuButton type="button" class="text-sidebar-foreground/70">
+                  <lk-icon [icon]="MoreIcon" class="size-4 text-sidebar-foreground/70" />
+                  <span>More</span>
+                </button>
+              </li>
             </ul>
           </lk-sidebar-group>
         </lk-sidebar-content>
@@ -196,7 +229,16 @@ import { SIDEBAR_USER } from '../shared/sidebar-data';
         <lk-sidebar-footer>
           <ul lkSidebarMenu>
             <li lkSidebarMenuItem>
-              <button lkSidebarMenuButton size="lg" type="button" [lkDropdownMenuTrigger]="userMenu">
+              <button
+                lkSidebarMenuButton
+                size="lg"
+                type="button"
+                [lkDropdownMenuTrigger]="userMenu"
+                [side]="isMobile() ? 'bottom' : 'right'"
+                align="end"
+                [sideOffset]="4"
+                class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+              >
                 <lk-avatar class="size-8 rounded-lg">
                   <img lkAvatarImage [src]="user.avatar" [alt]="user.name" />
                   <lk-avatar-fallback class="rounded-lg">CN</lk-avatar-fallback>
@@ -209,8 +251,27 @@ import { SIDEBAR_USER } from '../shared/sidebar-data';
               </button>
               <ng-template #userMenu>
                 <lk-dropdown-menu-content class="min-w-56 rounded-lg">
+                  <lk-dropdown-menu-label class="p-0 font-normal">
+                    <div class="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                      <lk-avatar class="size-8 rounded-lg">
+                        <img lkAvatarImage [src]="user.avatar" [alt]="user.name" />
+                        <lk-avatar-fallback class="rounded-lg">CN</lk-avatar-fallback>
+                      </lk-avatar>
+                      <div class="grid flex-1 text-left text-sm leading-tight">
+                        <span class="truncate font-medium">{{ user.name }}</span>
+                        <span class="truncate text-xs text-muted-foreground">{{ user.email }}</span>
+                      </div>
+                    </div>
+                  </lk-dropdown-menu-label>
+                  <lk-dropdown-menu-separator />
                   <lk-dropdown-menu-group>
                     <button type="button" lkDropdownMenuItem><lk-icon [icon]="SparklesIcon" class="size-4" /><span>Upgrade to Pro</span></button>
+                  </lk-dropdown-menu-group>
+                  <lk-dropdown-menu-separator />
+                  <lk-dropdown-menu-group>
+                    <button type="button" lkDropdownMenuItem><lk-icon [icon]="BadgeCheckIcon" class="size-4" /><span>Account</span></button>
+                    <button type="button" lkDropdownMenuItem><lk-icon [icon]="CreditCardIcon" class="size-4" /><span>Billing</span></button>
+                    <button type="button" lkDropdownMenuItem><lk-icon [icon]="BellIcon" class="size-4" /><span>Notifications</span></button>
                   </lk-dropdown-menu-group>
                   <lk-dropdown-menu-separator />
                   <button type="button" lkDropdownMenuItem><lk-icon [icon]="LogOutIcon" class="size-4" /><span>Log out</span></button>
@@ -253,6 +314,8 @@ import { SIDEBAR_USER } from '../shared/sidebar-data';
   `,
 })
 export class Sidebar07Component {
+  protected readonly isMobile = injectIsMobile();
+
   protected readonly ChevronsIcon = ChevronsUpDown;
   protected readonly ChevronRightIcon = ChevronRight;
   protected readonly PlusIcon = Plus;
@@ -261,6 +324,9 @@ export class Sidebar07Component {
   protected readonly ForwardIcon = Forward;
   protected readonly TrashIcon = Trash2;
   protected readonly SparklesIcon = Sparkles;
+  protected readonly BadgeCheckIcon = BadgeCheck;
+  protected readonly CreditCardIcon = CreditCard;
+  protected readonly BellIcon = Bell;
   protected readonly LogOutIcon = LogOut;
 
   protected readonly user = SIDEBAR_USER;
@@ -300,6 +366,7 @@ export class Sidebar07Component {
         { title: 'Introduction', url: '#intro' },
         { title: 'Get Started', url: '#start' },
         { title: 'Tutorials', url: '#tutorials' },
+        { title: 'Changelog', url: '#changelog' },
       ],
     },
     {
@@ -310,6 +377,7 @@ export class Sidebar07Component {
         { title: 'General', url: '#general' },
         { title: 'Team', url: '#team' },
         { title: 'Billing', url: '#billing' },
+        { title: 'Limits', url: '#limits' },
       ],
     },
   ];
