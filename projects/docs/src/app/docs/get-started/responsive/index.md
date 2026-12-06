@@ -12,7 +12,7 @@ keyword: ResponsivePage
 
 ```ts
 import { Component } from '@angular/core';
-import { injectIsMobile } from 'lk';
+import { injectIsMobile } from '@buddhilive/lk';
 
 @Component({
   selector: 'app-adaptive-panel',

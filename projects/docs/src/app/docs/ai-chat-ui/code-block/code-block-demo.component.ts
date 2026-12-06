@@ -30,7 +30,7 @@ const SAMPLES: Record<string, { file: string; code: string }> = {
   },
   bash: {
     file: 'terminal.sh',
-    code: 'npx @angular-lk/cli add code-block message prompt-input\nng build lk',
+    code: 'npx @buddhilive/cli add code-block message prompt-input\nng build lk',
   },
 };
 

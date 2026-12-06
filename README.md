@@ -2,8 +2,8 @@
 
 An accessible, Shadcn-inspired UI component library, block catalog, data-visualization suite, and CLI for **Angular 22** built with native HTML primitives, Angular Signals, and Tailwind CSS v4 `oklch` design tokens.
 
-- **Repository**: [github.com/buddhilive/angular.lk](https://github.com/buddhilive/angular.lk)
-- **Catalog**: 61 UI components across Stages 1–6, 27 fullscreen application blocks, 71 Apache ECharts visualization variants, 24 Shadcn v4 color themes, and 8 style presets.
+- **Repository**: [github.com/Buddhilive/angular.lk](https://github.com/Buddhilive/angular.lk)
+- **Catalog**: 104 UI components & primitives (56 UI & Data Visualization components + `LkIcon`, 47 AI Chat UI components), 27 fullscreen application blocks, 71 Apache ECharts visualization variants, 24 Shadcn v4 color themes, and 8 style presets.
 
 ---
 
@@ -12,7 +12,7 @@ An accessible, Shadcn-inspired UI component library, block catalog, data-visuali
 ```text
 angular.lk/
 ├── projects/
-│   ├── lk/                  # Core UI component library (`lk`)
+│   ├── lk/                  # `@buddhilive/lk` core UI component library
 │   │   └── src/lib/
 │   │       ├── components/  # Standalone UI primitives, composites, charts, AI chat UI
 │   │       ├── services/    # ThemeService, MobileService, SidebarService, ToastService
@@ -23,7 +23,7 @@ angular.lk/
 │           ├── home/        # Landing page (`/`)
 │           └── docs/        # NgDoc categories: components, blocks, data-visualization, ai-chat-ui
 ├── packages/
-│   └── cli/                 # `@angular-lk/cli` (`lk` / `angular-lk`) & MCP server
+│   └── cli/                 # `@buddhilive/cli` (`lk` / `angular-lk`) & MCP server
 └── scripts/                 # Registry generation scripts
 ```
 
@@ -52,28 +52,28 @@ npm install
 | `npx ng build lk` | Build only the `lk` Angular library (`dist/lk`) |
 | `npx ng build docs` | Build only the NgDoc documentation app (`dist/docs`) |
 | `npx ng test lk --watch=false` | Run all `lk` Vitest unit test suites |
-| `npm run cli:build` | Compile `@angular-lk/cli` (`packages/cli/dist`) |
-| `npm run cli:test` | Run `@angular-lk/cli` tests |
+| `npm run cli:build` | Compile `@buddhilive/cli` (`packages/cli/dist`) |
+| `npm run cli:test` | Run `@buddhilive/cli` tests |
 | `npm run registry:build` | Generate registry metadata and compile static registry JSON to `projects/docs/public/r` |
 
 ---
 
-## Using `lk` in an Angular App
+## Using `@buddhilive/lk` in an Angular App
 
 ### 1. Import Styles
 
-Import the Tailwind CSS v4 integration and `lk` design tokens (`tokens.css`, `themes.css`, `presets.css`) in your global stylesheet (e.g. `src/styles.css`):
+Import the Tailwind CSS v4 integration and `@buddhilive/lk` design tokens (`tokens.css`, `themes.css`, `presets.css`) in your global stylesheet (e.g. `src/styles.css`):
 
 ```css
 @import "tailwindcss";
-@import "lk/styles/index.css";
+@import "@buddhilive/lk/styles/index.css";
 ```
 
 You can also import granular stylesheets if needed:
 
-- `lk/styles/tokens.css` — Base `:root` and `.dark` `oklch` tokens plus `@theme inline` mappings
-- `lk/styles/themes.css` — 24 Shadcn v4 color themes (`neutral`, `stone`, `zinc`, `gray`, `slate`, `blue`, `emerald`, `violet`, `rose`, `amber`, etc.)
-- `lk/styles/presets.css` — 8 radius/motion style presets (`vega`, `nova`, `maia`, `lyra`, `luma`, `mira`, `rhea`, `sera`)
+- `@buddhilive/lk/styles/tokens.css` — Base `:root` and `.dark` `oklch` tokens plus `@theme inline` mappings
+- `@buddhilive/lk/styles/themes.css` — 24 Shadcn v4 color themes (`neutral`, `stone`, `zinc`, `gray`, `slate`, `blue`, `emerald`, `violet`, `rose`, `amber`, etc.)
+- `@buddhilive/lk/styles/presets.css` — 8 radius/motion style presets (`vega`, `nova`, `maia`, `lyra`, `luma`, `mira`, `rhea`, `sera`)
 
 ### 2. Configure Runtime Theming
 
@@ -81,7 +81,7 @@ Register `provideLkTheme()` in `app.config.ts` and inject `ThemeService` whereve
 
 ```ts
 import { ApplicationConfig } from '@angular/core';
-import { provideLkTheme } from 'lk';
+import { provideLkTheme } from '@buddhilive/lk';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -98,11 +98,11 @@ export const appConfig: ApplicationConfig = {
 
 ### 3. Import Components
 
-All `lk` components and directives are standalone and export directly from `lk`:
+All `@buddhilive/lk` components and directives are standalone and export directly from `@buddhilive/lk`:
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { LkButton, LkCard, LkCardContent, LkCardHeader, LkCardTitle, LkSwitch } from 'lk';
+import { LkButton, LkCard, LkCardContent, LkCardHeader, LkCardTitle, LkSwitch } from '@buddhilive/lk';
 
 @Component({
   selector: 'app-example',
@@ -126,9 +126,9 @@ export class ExampleComponent {
 
 ---
 
-## `@angular-lk/cli`
+## `@buddhilive/cli`
 
-The workspace includes a Shadcn-compatible CLI (`lk` / `angular-lk`) in `packages/cli` for copying component sources directly into consumer Angular projects:
+The workspace includes a Shadcn-compatible CLI (`npx @buddhilive/cli` / `lk` / `angular-lk`) in `packages/cli` for copying component and block sources directly into consumer Angular projects:
 
 - `lk init` — Detect Angular 19–22+ workspace, configure `components.json`, scaffold `cn()`, and inject Tailwind v4 `oklch` tokens.
 - `lk add <component...>` — Fetch/copy component or block sources, resolve transitive `registryDependencies` and npm dependencies, and rewrite imports to match `components.json` aliases.
@@ -148,3 +148,9 @@ Contributors should follow the conventions defined in [`AGENTS.md`](./AGENTS.md)
 2. **Angular 22 Idioms**: Standalone and `OnPush` are defaults (omit `standalone: true` and explicit `changeDetection`). Use signals (`input()`, `output()`, `model()`, `computed()`, `linkedSignal()`), `inject()`, `host` bindings, native control flow (`@if`, `@for`, `@switch`), and Signal Forms (`@angular/forms/signals`) alongside `ControlValueAccessor`.
 3. **Styling & Accessibility**: Use Tailwind CSS v4 `oklch` CSS variables, `class-variance-authority` (`cva`), `clsx`, `tailwind-merge`, and `lucide-angular` icons, maintaining WCAG 2.2 AA contrast across light and dark modes.
 4. **Documentation**: Add or update NgDoc guides under `projects/docs/src/app/docs/` (`ng-doc.page.ts` + `index.md` + interactive demo components).
+
+---
+
+## Acknowledgments & License
+
+MIT License. See [`LICENSE`](./LICENSE) and [`ACKNOWLEDGMENT.md`](./ACKNOWLEDGMENT.md) for credits and inspiration from the [shadcn/ui](https://ui.shadcn.com) project.

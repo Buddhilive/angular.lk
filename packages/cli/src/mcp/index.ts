@@ -1,4 +1,5 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import pkg from '../../package.json' with { type: 'json' };
 import fuzzysort from 'fuzzysort';
 import { z } from 'zod';
 import { fetchRegistryIndex, fetchRegistryItem, getDefaultRegistryUrl } from '../registry/api.js';
@@ -36,7 +37,7 @@ export function createServer(defaultCwd: string = process.cwd()): McpServer {
   const server = new McpServer(
     {
       name: 'angular-lk',
-      version: '0.1.0',
+      version: pkg.version,
     },
     {
       capabilities: {
@@ -54,7 +55,7 @@ export function createServer(defaultCwd: string = process.cwd()): McpServer {
         const targetCwd = cwd ?? defaultCwd;
         const config = getConfig(targetCwd);
         const registries: Record<string, string> = {
-          '@angular-lk': `${getDefaultRegistryUrl().replace(/\/$/, '')}/{name}.json`,
+          '@buddhilive': `${getDefaultRegistryUrl().replace(/\/$/, '')}/{name}.json`,
         };
         if (config?.registries) {
           for (const [key, val] of Object.entries(config.registries)) {
@@ -83,7 +84,7 @@ export function createServer(defaultCwd: string = process.cwd()): McpServer {
         const config = getConfig(targetCwd) ?? undefined;
         const targets = registries?.length
           ? registries
-          : ['@angular-lk', ...Object.keys(config?.registries ?? {})];
+          : ['@buddhilive', ...Object.keys(config?.registries ?? {})];
 
         const all: Array<RegistryIndexItem & { registry: string }> = [];
         for (const reg of [...new Set(targets)]) {
@@ -124,7 +125,7 @@ export function createServer(defaultCwd: string = process.cwd()): McpServer {
         const config = getConfig(targetCwd) ?? undefined;
         const targets = registries?.length
           ? registries
-          : ['@angular-lk', ...Object.keys(config?.registries ?? {})];
+          : ['@buddhilive', ...Object.keys(config?.registries ?? {})];
 
         const all: Array<RegistryIndexItem & { registry: string }> = [];
         for (const reg of [...new Set(targets)]) {
@@ -191,7 +192,7 @@ export function createServer(defaultCwd: string = process.cwd()): McpServer {
       try {
         const targetCwd = cwd ?? defaultCwd;
         const config = getConfig(targetCwd) ?? undefined;
-        const targets = registries?.length ? registries : ['@angular-lk'];
+        const targets = registries?.length ? registries : ['@buddhilive'];
 
         const matches: Array<RegistryIndexItem & { registry: string }> = [];
         for (const reg of targets) {

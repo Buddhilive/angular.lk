@@ -1,18 +1,63 @@
 {
-  "name": "lk",
-  "version": "0.0.1",
+  "name": "@buddhilive/lk",
+  "version": "1.0.0",
+  "description": "Accessible, Shadcn-inspired Angular 22 UI component library, charts, and AI chat elements for angular.lk",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Buddhilive/angular.lk.git",
+    "directory": "projects/lk"
+  },
+  "homepage": "https://angular.lk",
+  "bugs": {
+    "url": "https://github.com/Buddhilive/angular.lk/issues"
+  },
+  "keywords": [
+    "angular",
+    "angular-22",
+    "components",
+    "ui",
+    "tailwind",
+    "tailwindcss",
+    "shadcn",
+    "design-system",
+    "a11y",
+    "lk"
+  ],
   "peerDependencies": {
     "@angular/cdk": "^22.3.0",
     "@angular/common": "^22.3.0",
     "@angular/core": "^22.3.0",
-    "@angular/forms": "^22.3.0"
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "echarts": "^6.1.0",
+    "lucide-angular": "^1.0.0",
+    "marked": "^18.4.0",
+    "shiki": "^4.6.0",
+    "tailwind-merge": "^3.7.3"
+  },
+  "peerDependenciesMeta": {
+    "echarts": {
+      "optional": true
+    },
+    "marked": {
+      "optional": true
+    },
+    "shiki": {
+      "optional": true
+    }
   },
   "sideEffects": false,
   "exports": {
     ".": "./src/public-api.ts",
-    "./styles/tokens.css": "./src/styles/tokens.css",
-    "./styles/themes.css": "./src/styles/themes.css",
-    "./styles/presets.css": "./src/styles/presets.css",
-    "./styles/index.css": "./src/styles/index.css"
+    "./styles/tokens.css": "./styles/tokens.css",
+    "./styles/themes.css": "./styles/themes.css",
+    "./styles/presets.css": "./styles/presets.css",
+    "./styles/index.css": "./styles/index.css"
   }
 }

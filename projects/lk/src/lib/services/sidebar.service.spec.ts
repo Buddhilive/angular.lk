@@ -38,7 +38,7 @@ describe('LkSidebarService', () => {
   it('hydrates persisted state from cookie or localStorage', () => {
     localStorage.setItem(SIDEBAR_STORAGE_KEY, 'false');
     const service = TestBed.inject(LkSidebarService);
-    service.configure({ defaultOpen: true, persistence: 'localStorage' });
+    service.configure({ defaultOpen: true, persistence: 'storage' });
 
     expect(service.open()).toBe(false);
     expect(service.state()).toBe('collapsed');

@@ -3,7 +3,7 @@ import { buildConnectedPositions } from './overlay-positions';
 describe('overlay-positions', () => {
   it('builds bottom-center primary and top-center fallback positions', () => {
     const positions = buildConnectedPositions('bottom', 'center', 6);
-    expect(positions).toHaveLength(2);
+    expect(positions).toHaveLength(4);
     expect(positions[0]).toEqual({
       originX: 'center',
       originY: 'bottom',

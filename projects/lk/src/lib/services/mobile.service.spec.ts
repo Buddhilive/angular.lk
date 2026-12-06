@@ -90,6 +90,7 @@ describe('MobileService', () => {
     expect(fixture.componentInstance.isTablet()).toBe(false);
 
     fixture.destroy();
+    TestBed.resetTestingModule();
     expect(lists.get(customQuery)?.removeEventListener).toHaveBeenCalledTimes(1);
   });
 

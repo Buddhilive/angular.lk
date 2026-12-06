@@ -1,10 +1,5 @@
 import { signal } from '@angular/core';
-import {
-  closeNativeDialog,
-  isDialogBackdropClick,
-  openNativeDialog,
-  syncDialogOpenState,
-} from './dialog-controller';
+import { isDialogBackdropClick, syncDialogOpenState } from './dialog-controller';
 
 describe('dialog-controller', () => {
   it('uses showModal and close when available on HTMLDialogElement', () => {
@@ -24,11 +19,17 @@ describe('dialog-controller', () => {
       openProp = false;
     });
 
-    openNativeDialog(dialog);
-    expect(dialog.showModal).toHaveBeenCalledTimes(1);
+    const wasOpen = signal(false);
+    const restoreFocus = vi.fn();
 
-    closeNativeDialog(dialog);
+    syncDialogOpenState(dialog, true, restoreFocus, wasOpen);
+    expect(dialog.showModal).toHaveBeenCalledTimes(1);
+    expect(wasOpen()).toBe(true);
+
+    syncDialogOpenState(dialog, false, restoreFocus, wasOpen);
     expect(dialog.close).toHaveBeenCalledTimes(1);
+    expect(wasOpen()).toBe(false);
+    expect(restoreFocus).toHaveBeenCalledTimes(1);
   });
 
   it('falls back to open attribute when showModal/close are missing', () => {
@@ -36,11 +37,17 @@ describe('dialog-controller', () => {
     Object.defineProperty(dialog, 'showModal', { value: undefined, configurable: true });
     Object.defineProperty(dialog, 'close', { value: undefined, configurable: true });
 
-    openNativeDialog(dialog);
-    expect(dialog.hasAttribute('open')).toBe(true);
+    const wasOpen = signal(false);
+    const restoreFocus = vi.fn();
 
-    closeNativeDialog(dialog);
+    syncDialogOpenState(dialog, true, restoreFocus, wasOpen);
+    expect(dialog.hasAttribute('open')).toBe(true);
+    expect(wasOpen()).toBe(true);
+
+    syncDialogOpenState(dialog, false, restoreFocus, wasOpen);
     expect(dialog.hasAttribute('open')).toBe(false);
+    expect(wasOpen()).toBe(false);
+    expect(restoreFocus).toHaveBeenCalledTimes(1);
   });
 
   it('detects backdrop clicks only when event.target === dialog', () => {
@@ -50,23 +57,5 @@ describe('dialog-controller', () => {
 
     expect(isDialogBackdropClick(dialog, { target: dialog } as unknown as MouseEvent)).toBe(true);
     expect(isDialogBackdropClick(dialog, { target: inner } as unknown as MouseEvent)).toBe(false);
-  });
-
-  it('syncs open state and restores focus on close', () => {
-    const dialog = document.createElement('dialog');
-    Object.defineProperty(dialog, 'showModal', { value: undefined, configurable: true });
-    Object.defineProperty(dialog, 'close', { value: undefined, configurable: true });
-    const wasOpen = signal(false);
-    const restoreFocus = vi.fn();
-
-    syncDialogOpenState(dialog, true, restoreFocus, wasOpen);
-    expect(wasOpen()).toBe(true);
-    expect(dialog.hasAttribute('open')).toBe(true);
-    expect(restoreFocus).not.toHaveBeenCalled();
-
-    syncDialogOpenState(dialog, false, restoreFocus, wasOpen);
-    expect(wasOpen()).toBe(false);
-    expect(dialog.hasAttribute('open')).toBe(false);
-    expect(restoreFocus).toHaveBeenCalledTimes(1);
   });
 });

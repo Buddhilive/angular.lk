@@ -16,7 +16,15 @@
         "build": {
           "builder": "@angular/build:library",
           "options": {
-            "tsConfig": "projects/lk/tsconfig.lib.json"
+            "tsConfig": "projects/lk/tsconfig.lib.json",
+            "assets": [
+              {
+                "glob": "*.css",
+                "input": "projects/lk/src/styles",
+                "output": "styles"
+              },
+              "LICENSE"
+            ]
           },
           "configurations": {
             "production": {},

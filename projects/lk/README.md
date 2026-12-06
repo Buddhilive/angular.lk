@@ -1,64 +1,65 @@
-# Lk
+# `@buddhilive/lk`
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+An accessible, Shadcn-inspired UI component library, data-visualization suite, and AI chat UI kit for **Angular 22** built with native HTML primitives, Angular Signals, and Tailwind CSS v4 `oklch` design tokens.
 
-## Code scaffolding
+- **Documentation**: [angular.lk](https://angular.lk)
+- **Repository**: [github.com/Buddhilive/angular.lk](https://github.com/Buddhilive/angular.lk)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Installation
 
-```bash
-ng generate component component-name
-```
+### Option 1: Copy-Paste CLI (Recommended)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the library, run:
+Use [`@buddhilive/cli`](https://www.npmjs.com/package/@buddhilive/cli) to copy component and block sources directly into your Angular workspace:
 
 ```bash
-ng build lk
+npx @buddhilive/cli init
+npx @buddhilive/cli add button card dialog tabs switch
 ```
 
-This command will compile your project, and the build artifacts will be placed in the `dist/` directory.
-
-### Publishing the Library
-
-Once the project is built, you can publish your library by following these steps:
-
-1. Navigate to the `dist` directory:
-
-   ```bash
-   cd dist/lk
-   ```
-
-2. Run the `npm publish` command to publish your library to the npm registry:
-   ```bash
-   npm publish
-   ```
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Option 2: Library Package
 
 ```bash
-ng test
+npm install @buddhilive/lk @angular/cdk lucide-angular class-variance-authority clsx tailwind-merge
 ```
 
-## Running end-to-end tests
+Import Tailwind CSS v4 and `@buddhilive/lk` tokens in your global stylesheet (`src/styles.css`):
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+```css
+@import "tailwindcss";
+@import "@buddhilive/lk/styles/index.css";
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Register `provideLkTheme()` in `src/app/app.config.ts`:
 
-## Additional Resources
+```ts
+import { ApplicationConfig } from '@angular/core';
+import { provideLkTheme } from '@buddhilive/lk';
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideLkTheme({
+      defaultMode: 'system',
+      defaultTheme: 'neutral',
+      defaultStyle: 'vega',
+    }),
+  ],
+};
+```
+
+Import standalone components directly:
+
+```ts
+import { Component } from '@angular/core';
+import { LkButton } from '@buddhilive/lk';
+
+@Component({
+  selector: 'app-example',
+  imports: [LkButton],
+  template: `<button lkButton type="button">Get Started</button>`,
+})
+export class ExampleComponent {}
+```
+
+## License & Acknowledgments
+
+MIT License. See [ACKNOWLEDGMENT.md](https://github.com/Buddhilive/angular.lk/blob/main/ACKNOWLEDGMENT.md) for credits—especially the [shadcn/ui](https://ui.shadcn.com) project for design and architecture inspiration.

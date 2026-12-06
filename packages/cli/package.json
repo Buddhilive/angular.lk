@@ -1,10 +1,32 @@
 {
-  "name": "@angular-lk/cli",
-  "version": "0.1.0",
-  "private": true,
+  "name": "@buddhilive/cli",
+  "version": "1.0.0",
   "description": "Shadcn-style CLI and registry tooling for Angular Layout Kit (angular.lk)",
   "type": "module",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Buddhilive/angular.lk.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://angular.lk",
+  "bugs": {
+    "url": "https://github.com/Buddhilive/angular.lk/issues"
+  },
+  "keywords": [
+    "angular",
+    "cli",
+    "shadcn",
+    "ui",
+    "components",
+    "registry",
+    "mcp",
+    "tailwindcss",
+    "lk"
+  ],
   "bin": {
     "lk": "./dist/index.js",
     "angular-lk": "./dist/index.js"
@@ -61,6 +83,7 @@
     "@types/node": "^22.15.0",
     "@types/prompts": "^2.4.9",
     "@types/validate-npm-package-name": "^4.0.2",
+    "esbuild": "^0.27.2",
     "tsup": "^8.5.0",
     "typescript": "~6.0.2",
     "vitest": "^5.0.0"

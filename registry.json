@@ -814,7 +814,7 @@
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "Interactive disclosure component wrapping native `<details>` / `<summary>` with controlled `open` `model()` synchronization.",
+      "description": "Interactive disclosure container synchronizing `open` `model()` state, `data-state` attributes, and descendant `LkCollapsibleTrigger` / `LkCollapsibleContent`. Can be used as `<lk-collapsible>` or as an attribute directive (`[lkCollapsible]`).",
       "categories": [
         "ui"
       ],
@@ -1102,7 +1102,8 @@
       ],
       "registryDependencies": [
         "cn",
-        "menu"
+        "menu",
+        "util-overlay-positions"
       ],
       "files": [
         {
@@ -1912,7 +1913,9 @@
         "cn",
         "dropdown-menu",
         "input-group",
-        "spinner"
+        "menu",
+        "spinner",
+        "util-overlay-positions"
       ],
       "files": [
         {
@@ -2871,6 +2874,789 @@
         {
           "path": "projects/lk/src/lib/components/web-preview/web-preview.ts",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shared-sidebar-data",
+      "type": "registry:block",
+      "title": "Shared Sidebar Data",
+      "description": "Shared navigation data model and sample items used by dashboard and sidebar blocks.",
+      "categories": [
+        "blocks"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/shared/sidebar-data.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-01",
+      "type": "registry:block",
+      "title": "Dashboard 01",
+      "description": "Dashboard 01 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "dashboard"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "chart",
+        "checkbox",
+        "icon",
+        "separator",
+        "shared-sidebar-data",
+        "sidebar",
+        "table",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/dashboard-01/dashboard-01.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/docs/blocks/dashboard-01/dashboard-01.data.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "login-01",
+      "type": "registry:block",
+      "title": "Login 01",
+      "description": "Login 01 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "login"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "field",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/login-01/login-01.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "login-02",
+      "type": "registry:block",
+      "title": "Login 02",
+      "description": "Login 02 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "login"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "field",
+        "icon",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/login-02/login-02.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "login-03",
+      "type": "registry:block",
+      "title": "Login 03",
+      "description": "Login 03 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "login"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "field",
+        "icon",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/login-03/login-03.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "login-04",
+      "type": "registry:block",
+      "title": "Login 04",
+      "description": "Login 04 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "login"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "field",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/login-04/login-04.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "login-05",
+      "type": "registry:block",
+      "title": "Login 05",
+      "description": "Login 05 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "login"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "field",
+        "icon",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/login-05/login-05.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-01",
+      "type": "registry:block",
+      "title": "Sidebar 01",
+      "description": "Sidebar 01 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "dropdown-menu",
+        "icon",
+        "label",
+        "separator",
+        "shared-sidebar-data",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-01/sidebar-01.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-02",
+      "type": "registry:block",
+      "title": "Sidebar 02",
+      "description": "Sidebar 02 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "collapsible",
+        "dropdown-menu",
+        "icon",
+        "label",
+        "separator",
+        "shared-sidebar-data",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-02/sidebar-02.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-03",
+      "type": "registry:block",
+      "title": "Sidebar 03",
+      "description": "Sidebar 03 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "icon",
+        "separator",
+        "shared-sidebar-data",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-03/sidebar-03.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-04",
+      "type": "registry:block",
+      "title": "Sidebar 04",
+      "description": "Sidebar 04 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "icon",
+        "separator",
+        "shared-sidebar-data",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-04/sidebar-04.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-05",
+      "type": "registry:block",
+      "title": "Sidebar 05",
+      "description": "Sidebar 05 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "collapsible",
+        "icon",
+        "label",
+        "separator",
+        "shared-sidebar-data",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-05/sidebar-05.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-06",
+      "type": "registry:block",
+      "title": "Sidebar 06",
+      "description": "Sidebar 06 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "button",
+        "card",
+        "dropdown-menu",
+        "icon",
+        "input",
+        "separator",
+        "shared-sidebar-data",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-06/sidebar-06.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-07",
+      "type": "registry:block",
+      "title": "Sidebar 07",
+      "description": "Sidebar 07 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "breadcrumb",
+        "collapsible",
+        "dropdown-menu",
+        "icon",
+        "separator",
+        "service-mobile",
+        "shared-sidebar-data",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-07/sidebar-07.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-08",
+      "type": "registry:block",
+      "title": "Sidebar 08",
+      "description": "Sidebar 08 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "breadcrumb",
+        "collapsible",
+        "dropdown-menu",
+        "icon",
+        "separator",
+        "shared-sidebar-data",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-08/sidebar-08.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-09",
+      "type": "registry:block",
+      "title": "Sidebar 09",
+      "description": "Sidebar 09 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "breadcrumb",
+        "icon",
+        "label",
+        "separator",
+        "shared-sidebar-data",
+        "sidebar",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-09/sidebar-09.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-10",
+      "type": "registry:block",
+      "title": "Sidebar 10",
+      "description": "Sidebar 10 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "button",
+        "collapsible",
+        "dropdown-menu",
+        "icon",
+        "popover",
+        "separator",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-10/sidebar-10.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-11",
+      "type": "registry:block",
+      "title": "Sidebar 11",
+      "description": "Sidebar 11 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "collapsible",
+        "icon",
+        "separator",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-11/sidebar-11.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-12",
+      "type": "registry:block",
+      "title": "Sidebar 12",
+      "description": "Sidebar 12 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "breadcrumb",
+        "calendar",
+        "collapsible",
+        "dropdown-menu",
+        "icon",
+        "separator",
+        "shared-sidebar-data",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-12/sidebar-12.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-13",
+      "type": "registry:block",
+      "title": "Sidebar 13",
+      "description": "Sidebar 13 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "button",
+        "dialog",
+        "icon",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-13/sidebar-13.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-14",
+      "type": "registry:block",
+      "title": "Sidebar 14",
+      "description": "Sidebar 14 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "shared-sidebar-data",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-14/sidebar-14.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-15",
+      "type": "registry:block",
+      "title": "Sidebar 15",
+      "description": "Sidebar 15 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "breadcrumb",
+        "calendar",
+        "icon",
+        "separator",
+        "shared-sidebar-data",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-15/sidebar-15.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-16",
+      "type": "registry:block",
+      "title": "Sidebar 16",
+      "description": "Sidebar 16 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "sidebar"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "breadcrumb",
+        "icon",
+        "input",
+        "label",
+        "separator",
+        "shared-sidebar-data",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/sidebar-16/sidebar-16.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "signup-01",
+      "type": "registry:block",
+      "title": "Signup 01",
+      "description": "Signup 01 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "signup"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "field",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/signup-01/signup-01.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "signup-02",
+      "type": "registry:block",
+      "title": "Signup 02",
+      "description": "Signup 02 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "signup"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "field",
+        "icon",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/signup-02/signup-02.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "signup-03",
+      "type": "registry:block",
+      "title": "Signup 03",
+      "description": "Signup 03 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "signup"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "field",
+        "icon",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/signup-03/signup-03.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "signup-04",
+      "type": "registry:block",
+      "title": "Signup 04",
+      "description": "Signup 04 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "signup"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "field",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/signup-04/signup-04.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "signup-05",
+      "type": "registry:block",
+      "title": "Signup 05",
+      "description": "Signup 05 application block for angular.lk.",
+      "categories": [
+        "blocks",
+        "signup"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "field",
+        "icon",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/docs/blocks/signup-05/signup-05.component.ts",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "example-chat-ui",
+      "type": "registry:block",
+      "title": "Chat UI Example",
+      "description": "Full-featured AI Chat UI application block built with angular.lk AI elements.",
+      "categories": [
+        "blocks",
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "attachment",
+        "breadcrumb",
+        "bubble",
+        "button",
+        "conversation",
+        "icon",
+        "message",
+        "model-selector",
+        "prompt-input",
+        "reasoning",
+        "separator",
+        "sidebar",
+        "sources",
+        "suggestion"
+      ],
+      "files": [
+        {
+          "path": "projects/docs/src/app/examples/chat-ui/chat-ui.component.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/examples/chat-ui/chat-ui.data.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/examples/chat-ui/chat-ui.models.ts",
+          "type": "registry:block"
+        },
+        {
+          "path": "projects/docs/src/app/examples/chat-ui/chat-ui.store.ts",
+          "type": "registry:block"
         }
       ]
     }

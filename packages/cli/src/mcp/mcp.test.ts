@@ -81,7 +81,7 @@ describe('lk mcp', () => {
 
     const regRes = await client.callTool({ name: 'get_project_registries', arguments: {} });
     expect(regRes.isError).toBeFalsy();
-    expect(JSON.stringify(regRes.content)).toContain('@angular-lk');
+    expect(JSON.stringify(regRes.content)).toContain('@buddhilive');
 
     const listRes = await client.callTool({ name: 'list_items_in_registries', arguments: {} });
     expect(JSON.stringify(listRes.content)).toContain('button');
@@ -108,7 +108,7 @@ describe('lk mcp', () => {
       name: 'get_add_command_for_items',
       arguments: { items: ['button', 'dialog'] },
     });
-    expect(JSON.stringify(addCmdRes.content)).toContain('pnpm dlx angular-lk add button dialog');
+    expect(JSON.stringify(addCmdRes.content)).toContain('pnpm dlx @buddhilive/cli add button dialog');
 
     const auditRes = await client.callTool({ name: 'get_audit_checklist', arguments: {} });
     expect(JSON.stringify(auditRes.content)).toContain('Post-Install Audit Checklist');
