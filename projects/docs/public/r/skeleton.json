@@ -1,0 +1,25 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "Placeholder loading block hidden from the accessibility tree (`aria-hidden=\"true\"`).",
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/skeleton/index.ts",
+      "type": "registry:ui",
+      "content": "export { LkSkeleton } from './skeleton';\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/skeleton/skeleton.ts",
+      "type": "registry:ui",
+      "content": "import { Component, computed, input } from '@angular/core';\nimport { cn } from '../../utils/cn';\n\n/**\n * Placeholder loading block hidden from the accessibility tree (`aria-hidden=\"true\"`).\n */\n@Component({\n  selector: 'lk-skeleton',\n  host: {\n    '[class]': 'hostClasses()',\n    'data-slot': 'skeleton',\n    'aria-hidden': 'true',\n  },\n  template: '',\n})\nexport class LkSkeleton {\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn('block motion-safe:animate-pulse rounded-md bg-accent', this.class()),\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "ui"
+  ]
+}

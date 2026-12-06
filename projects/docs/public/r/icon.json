@@ -1,0 +1,23 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "icon",
+  "type": "registry:ui",
+  "title": "Icon",
+  "description": "Accessible wrapper around `lucide-angular` icons. Defaults to decorative (`aria-hidden=\"true\"`) unless a non-empty `label` is provided.",
+  "dependencies": [
+    "lucide-angular"
+  ],
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/icon/icon.ts",
+      "type": "registry:ui",
+      "content": "import { Component, computed, input } from '@angular/core';\nimport { LucideAngularModule, type LucideIconData } from 'lucide-angular';\nimport { cn, cva, type VariantProps } from '../../utils/cn';\n\nexport const iconVariants = cva('inline-flex shrink-0 items-center justify-center', {\n  variants: {\n    size: {\n      xs: 'size-3.5',\n      sm: 'size-4',\n      md: 'size-5',\n      lg: 'size-6',\n      xl: 'size-8',\n    },\n  },\n  defaultVariants: {\n    size: 'sm',\n  },\n});\n\nexport type IconSize = NonNullable<VariantProps<typeof iconVariants>['size']>;\n\nconst ICON_PIXEL_SIZE: Record<IconSize, number> = {\n  xs: 14,\n  sm: 16,\n  md: 20,\n  lg: 24,\n  xl: 32,\n};\n\n/**\n * Accessible wrapper around `lucide-angular` icons.\n * Defaults to decorative (`aria-hidden=\"true\"`) unless a non-empty `label` is provided.\n */\n@Component({\n  selector: 'lk-icon',\n  imports: [LucideAngularModule],\n  host: {\n    '[class]': 'hostClasses()',\n    '[attr.role]': 'hasLabel() ? \"img\" : null',\n    '[attr.aria-label]': 'hasLabel() ? trimmedLabel() : null',\n    '[attr.aria-hidden]': 'hasLabel() ? null : \"true\"',\n  },\n  template: `\n    <lucide-icon\n      [img]=\"icon()\"\n      [size]=\"pixelSize()\"\n      [strokeWidth]=\"strokeWidth()\"\n      [absoluteStrokeWidth]=\"absoluteStrokeWidth()\"\n      aria-hidden=\"true\"\n      focusable=\"false\"\n    />\n  `,\n})\nexport class LkIcon {\n  readonly icon = input.required<LucideIconData>();\n  readonly size = input<IconSize>('sm');\n  readonly strokeWidth = input<number>(2);\n  readonly absoluteStrokeWidth = input<boolean>(false);\n  readonly label = input<string | null>(null);\n  readonly class = input<string>('');\n\n  protected readonly trimmedLabel = computed(() => this.label()?.trim() ?? '');\n  protected readonly hasLabel = computed(() => this.trimmedLabel().length > 0);\n  protected readonly pixelSize = computed(() => ICON_PIXEL_SIZE[this.size()]);\n  protected readonly hostClasses = computed(() =>\n    cn(iconVariants({ size: this.size() }), this.class()),\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "ui"
+  ]
+}

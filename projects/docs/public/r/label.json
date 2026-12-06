@@ -1,0 +1,25 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "label",
+  "type": "registry:ui",
+  "title": "Label",
+  "description": "Accessible label directive for native `<label lkLabel>` elements.",
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/label/index.ts",
+      "type": "registry:ui",
+      "content": "export { LkLabel } from './label';\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/label/label.ts",
+      "type": "registry:ui",
+      "content": "import { computed, Directive, input } from '@angular/core';\nimport { cn } from '../../utils/cn';\n\n/**\n * Accessible label directive for native `<label lkLabel>` elements.\n */\n@Directive({\n  selector: 'label[lkLabel]',\n  host: {\n    '[class]': 'hostClasses()',\n    'data-slot': 'label',\n  },\n})\nexport class LkLabel {\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn(\n      'flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50',\n      this.class(),\n    ),\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "ui"
+  ]
+}

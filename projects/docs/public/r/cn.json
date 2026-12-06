@@ -1,0 +1,22 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "cn",
+  "type": "registry:lib",
+  "title": "Cn",
+  "description": "Merges class names using `clsx` and resolves Tailwind utility conflicts via `tailwind-merge`.",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/utils/cn.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from 'clsx';\nimport { twMerge } from 'tailwind-merge';\n\nexport { cva, type VariantProps } from 'class-variance-authority';\n\n/**\n * Merges class names using `clsx` and resolves Tailwind utility conflicts via `tailwind-merge`.\n */\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n"
+    }
+  ],
+  "categories": [
+    "lib"
+  ]
+}

@@ -122,21 +122,19 @@ export class LkDialogClose {
       (cancel)="onCancel($event)"
     >
       @if (ctx.open()) {
-        <div class="relative grid gap-4 p-6">
-          <ng-content />
-          @if (showCloseButton()) {
-            <button
-              type="button"
-              data-slot="dialog-close"
-              aria-label="Close"
-              (click)="ctx.setOpen(false)"
-              class="absolute top-4 right-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
-            >
-              <lucide-icon [img]="XIcon" class="size-4" aria-hidden="true" />
-              <span class="sr-only">Close</span>
-            </button>
-          }
-        </div>
+        <ng-content />
+        @if (showCloseButton()) {
+          <button
+            type="button"
+            data-slot="dialog-close"
+            aria-label="Close"
+            (click)="ctx.setOpen(false)"
+            class="absolute top-4 right-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+          >
+            <lucide-icon [img]="XIcon" class="size-4" aria-hidden="true" />
+            <span class="sr-only">Close</span>
+          </button>
+        }
       }
     </dialog>
   `,
@@ -157,7 +155,7 @@ export class LkDialogContent implements OnDestroy {
 
   protected readonly dialogClasses = computed(() =>
     cn(
-      'fixed top-1/2 left-1/2 m-0 w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 rounded-lg border border-border bg-background p-0 text-foreground shadow-lg outline-none backdrop:bg-black/50 sm:max-w-lg',
+      'fixed top-1/2 left-1/2 m-0 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-lg border border-border bg-background p-6 text-foreground shadow-lg outline-none duration-200 backdrop:bg-black/50 sm:max-w-lg [&:not([open])]:hidden open:animate-in open:fade-in-0 open:zoom-in-95',
       this.class(),
     ),
   );

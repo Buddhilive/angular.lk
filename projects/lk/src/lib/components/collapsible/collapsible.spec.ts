@@ -46,4 +46,31 @@ describe('LkCollapsible', () => {
     expect(fixture.componentInstance.open()).toBe(true);
     expect(details.open).toBe(true);
   });
+
+  it('toggles when clicking a native <button> trigger inside <summary>', () => {
+    @Component({
+      imports: [LkCollapsible, LkCollapsibleTrigger, LkCollapsibleContent],
+      template: `
+        <lk-collapsible [(open)]="open">
+          <button type="button" lkCollapsibleTrigger>Toggle Button</button>
+          <lk-collapsible-content>Body</lk-collapsible-content>
+        </lk-collapsible>
+      `,
+    })
+    class Host {
+      readonly open = signal(false);
+    }
+
+    const fixture = TestBed.configureTestingModule({ imports: [Host] }).createComponent(Host);
+    fixture.detectChanges();
+
+    const btn = fixture.nativeElement.querySelector('button[lkCollapsibleTrigger]') as HTMLButtonElement;
+    btn.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.open()).toBe(true);
+
+    btn.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.open()).toBe(false);
+  });
 });

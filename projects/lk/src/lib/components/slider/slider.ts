@@ -3,6 +3,7 @@ import {
   booleanAttribute,
   Component,
   computed,
+  DestroyRef,
   ElementRef,
   inject,
   input,
@@ -75,7 +76,15 @@ export class LkSlider implements FormValueControl<number[]>, ControlValueAccesso
   private readonly fieldCtx = inject(LK_FIELD_CONTEXT, { optional: true });
   private readonly cva = createCvaAdapter<number[]>();
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly trackEl = viewChild.required<ElementRef<HTMLElement>>('trackEl');
+  private activeDragCleanup: (() => void) | null = null;
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      this.activeDragCleanup?.();
+    });
+  }
 
   readonly value = model<number[]>([0]);
   readonly minValue = input<number>(0);
@@ -204,19 +213,27 @@ export class LkSlider implements FormValueControl<number[]>, ControlValueAccesso
   }
 
   private startPointerDrag(index: number): void {
+    this.activeDragCleanup?.();
     this.draggingIndex.set(index);
     const onMove = (e: PointerEvent) => {
       if (this.draggingIndex() === null) return;
       this.updateThumb(index, this.valueFromPointer(e));
     };
-    const onUp = () => {
+    const cleanup = () => {
       this.draggingIndex.set(null);
-      this.cva.onTouched();
       window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointerup', onEnd);
+      window.removeEventListener('pointercancel', onEnd);
+      this.activeDragCleanup = null;
     };
+    const onEnd = () => {
+      cleanup();
+      this.cva.onTouched();
+    };
+    this.activeDragCleanup = cleanup;
     window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointerup', onEnd);
+    window.addEventListener('pointercancel', onEnd);
   }
 
   private valueFromPointer(event: PointerEvent): number {

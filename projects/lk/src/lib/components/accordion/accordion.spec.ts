@@ -95,4 +95,32 @@ describe('LkAccordion', () => {
     expect(details[0].open).toBe(true);
     expect(details[1].open).toBe(true);
   });
+
+  it('places <summary> as direct child of <details> and respects collapsible=false', () => {
+    @Component({
+      imports: [LkAccordion, LkAccordionItem, LkAccordionTrigger, LkAccordionContent],
+      template: `
+        <lk-accordion type="single" [collapsible]="false" [value]="'first'">
+          <lk-accordion-item value="first">
+            <lk-accordion-trigger>First Header</lk-accordion-trigger>
+            <lk-accordion-content>First Body</lk-accordion-content>
+          </lk-accordion-item>
+        </lk-accordion>
+      `,
+    })
+    class Host {}
+
+    const fixture = TestBed.configureTestingModule({ imports: [Host] }).createComponent(Host);
+    fixture.detectChanges();
+
+    const details = fixture.nativeElement.querySelector('details') as HTMLDetailsElement;
+    expect(details.firstElementChild?.tagName).toBe('SUMMARY');
+
+    const summary = details.firstElementChild as HTMLElement;
+    const clickEvent = new MouseEvent('click', { bubbles: true, cancelable: true });
+    summary.dispatchEvent(clickEvent);
+    fixture.detectChanges();
+    expect(clickEvent.defaultPrevented).toBe(true);
+    expect(details.open).toBe(true);
+  });
 });

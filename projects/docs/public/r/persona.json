@@ -1,0 +1,25 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "persona",
+  "type": "registry:ui",
+  "title": "Persona",
+  "description": "Animated conversational voice presence orb across idle, listening, thinking, speaking, and asleep states.",
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/persona/index.ts",
+      "type": "registry:ui",
+      "content": "export {\n  LkPersona,\n  type PersonaState,\n  type PersonaVariant,\n} from './persona';\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/persona/persona.ts",
+      "type": "registry:ui",
+      "content": "import { Component, computed, input } from '@angular/core';\nimport { cn } from '../../utils/cn';\n\nexport type PersonaState = 'idle' | 'listening' | 'thinking' | 'speaking' | 'asleep';\nexport type PersonaVariant = 'obsidian' | 'opal' | 'halo';\n\nconst VARIANT_COLORS: Record<\n  PersonaVariant,\n  { core: string; ring: string; glow: string }\n> = {\n  obsidian: {\n    core: 'from-zinc-700 via-zinc-900 to-black dark:from-zinc-200 dark:via-zinc-500 dark:to-zinc-900',\n    ring: 'border-zinc-500/40',\n    glow: 'bg-zinc-500/20',\n  },\n  opal: {\n    core: 'from-sky-400 via-indigo-500 to-violet-600',\n    ring: 'border-sky-400/50',\n    glow: 'bg-indigo-500/25',\n  },\n  halo: {\n    core: 'from-emerald-400 via-teal-500 to-cyan-600',\n    ring: 'border-emerald-400/50',\n    glow: 'bg-teal-500/25',\n  },\n};\n\n/**\n * Reactive visual presence orb representing conversational voice agent state.\n */\n@Component({\n  selector: 'lk-persona',\n  host: {\n    'data-slot': 'persona',\n    role: 'img',\n    '[attr.aria-label]': '\"AI persona state: \" + state()',\n    '[attr.data-state]': 'state()',\n    '[attr.data-variant]': 'variant()',\n    '[class]': 'hostClass()',\n  },\n  template: `\n    <div class=\"relative flex size-full items-center justify-center\">\n      <!-- Outer reactive halo -->\n      <span\n        aria-hidden=\"true\"\n        [class]=\"haloClass()\"\n      ></span>\n      <!-- Thinking rotating ring -->\n      <span\n        aria-hidden=\"true\"\n        [class]=\"ringClass()\"\n      ></span>\n      <!-- Inner core orb -->\n      <span\n        aria-hidden=\"true\"\n        [class]=\"coreClass()\"\n      ></span>\n    </div>\n  `,\n})\nexport class LkPersona {\n  readonly state = input<PersonaState>('idle');\n  readonly variant = input<PersonaVariant>('opal');\n  readonly size = input<'sm' | 'md' | 'lg'>('md');\n  readonly class = input<string>('');\n\n  protected readonly hostClass = computed(() =>\n    cn(\n      'relative inline-flex items-center justify-center select-none',\n      this.size() === 'sm' && 'size-10',\n      this.size() === 'md' && 'size-16',\n      this.size() === 'lg' && 'size-24',\n      this.class(),\n    ),\n  );\n\n  protected readonly haloClass = computed(() => {\n    const v = VARIANT_COLORS[this.variant()];\n    const s = this.state();\n    return cn(\n      'absolute inset-0 rounded-full blur-md transition-all duration-500 motion-reduce:animate-none',\n      v.glow,\n      s === 'asleep' && 'scale-75 opacity-25',\n      s === 'idle' && 'scale-95 opacity-60',\n      s === 'listening' && 'scale-110 opacity-90 animate-pulse',\n      s === 'thinking' && 'scale-105 opacity-80 animate-pulse',\n      s === 'speaking' && 'scale-125 opacity-100 animate-ping',\n    );\n  });\n\n  protected readonly ringClass = computed(() => {\n    const v = VARIANT_COLORS[this.variant()];\n    const s = this.state();\n    return cn(\n      'absolute inset-1 rounded-full border-2 border-dashed transition-all duration-500 motion-reduce:animate-none',\n      v.ring,\n      s === 'asleep' && 'opacity-20',\n      s === 'thinking' && 'animate-spin',\n      s === 'speaking' && 'scale-110',\n      s === 'listening' && 'scale-105',\n    );\n  });\n\n  protected readonly coreClass = computed(() => {\n    const v = VARIANT_COLORS[this.variant()];\n    const s = this.state();\n    return cn(\n      'relative size-3/5 rounded-full bg-gradient-to-br shadow-inner transition-transform duration-300 motion-reduce:animate-none',\n      v.core,\n      s === 'asleep' && 'scale-75 opacity-50',\n      s === 'listening' && 'scale-105',\n      s === 'speaking' && 'scale-110 animate-pulse',\n    );\n  });\n}\n"
+    }
+  ],
+  "categories": [
+    "ai-elements"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "input",
+  "type": "registry:ui",
+  "title": "Input",
+  "description": "Native-first input directive for `<input lkInput>`. Inherits Angular Signal Forms (`[formField]`) and Reactive Forms (`formControl`) directly.",
+  "registryDependencies": [
+    "cn",
+    "util-field-context"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/input/index.ts",
+      "type": "registry:ui",
+      "content": "export { LkInput } from './input';\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/input/input.ts",
+      "type": "registry:ui",
+      "content": "import { booleanAttribute, computed, Directive, inject, input } from '@angular/core';\nimport { cn } from '../../utils/cn';\nimport { LK_FIELD_CONTEXT } from '../../utils/field-context';\n\n/**\n * Native-first input directive for `<input lkInput>`.\n * Inherits Angular Signal Forms (`[formField]`) and Reactive Forms (`formControl`) directly.\n */\n@Directive({\n  selector: 'input[lkInput]',\n  host: {\n    'data-slot': 'input',\n    '[class]': 'hostClasses()',\n    '[attr.id]': 'resolvedId()',\n    '[attr.aria-describedby]': 'resolvedDescribedBy()',\n    '[attr.aria-invalid]': 'resolvedInvalid() ? \"true\" : null',\n  },\n})\nexport class LkInput {\n  private readonly fieldCtx = inject(LK_FIELD_CONTEXT, { optional: true });\n\n  readonly id = input<string | undefined>(undefined);\n  readonly ariaDescribedBy = input<string | undefined>(undefined, { alias: 'aria-describedby' });\n  readonly invalid = input(false, { transform: booleanAttribute });\n  readonly class = input<string>('');\n\n  protected readonly resolvedId = computed(() => this.id() ?? this.fieldCtx?.controlId() ?? null);\n  protected readonly resolvedDescribedBy = computed(\n    () => this.ariaDescribedBy() ?? this.fieldCtx?.describedBy() ?? null,\n  );\n  protected readonly resolvedInvalid = computed(\n    () => this.invalid() || (this.fieldCtx?.invalid() ?? false),\n  );\n\n  protected readonly hostClasses = computed(() =>\n    cn(\n      'h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm dark:bg-input/30',\n      'focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',\n      'aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40',\n      this.class(),\n    ),\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "ui"
+  ]
+}

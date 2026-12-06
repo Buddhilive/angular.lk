@@ -1,2 +1,53 @@
 @import "tailwindcss";
 @import "../../lk/src/styles/index.css";
+
+/* Prevent NgDoc's global `pre.shiki` / `code` styling from distorting angular.lk components */
+:is(
+  [data-slot="code-block"],
+  [data-slot="message-response"],
+  [data-slot="reasoning"],
+  [data-slot="terminal"],
+  [data-slot="jsx-preview"],
+  [data-slot="schema-display"],
+  [data-slot="tool"],
+  [data-slot="agent"],
+  [data-slot="artifact"]
+) pre.shiki {
+  margin: 0;
+  background-color: transparent !important;
+}
+
+:is(
+  [data-slot="code-block"],
+  [data-slot="message-response"],
+  [data-slot="reasoning"],
+  [data-slot="terminal"],
+  [data-slot="jsx-preview"],
+  [data-slot="schema-display"],
+  [data-slot="tool"],
+  [data-slot="agent"],
+  [data-slot="artifact"]
+) pre.shiki code {
+  border: 0;
+  box-shadow: none;
+  white-space: pre;
+  background-color: transparent !important;
+  font-family: var(--font-mono);
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+}
+
+:is(
+  [data-slot="code-block"],
+  [data-slot="message-response"],
+  [data-slot="reasoning"],
+  [data-slot="terminal"],
+  [data-slot="jsx-preview"],
+  [data-slot="schema-display"],
+  [data-slot="tool"],
+  [data-slot="agent"],
+  [data-slot="artifact"]
+) pre.shiki code span {
+  background-color: transparent !important;
+}

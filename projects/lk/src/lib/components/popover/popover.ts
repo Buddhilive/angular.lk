@@ -30,6 +30,7 @@ import {
 export interface LkPopoverContext {
   readonly open: Signal<boolean>;
   readonly anchorEl: Signal<HTMLElement | null>;
+  readonly triggerEl?: Signal<HTMLElement | null>;
   readonly setOpen: (value: boolean) => void;
   readonly toggle: () => void;
   readonly registerTrigger: (el: HTMLElement | null) => void;
@@ -64,6 +65,7 @@ export class LkPopover {
   readonly context: LkPopoverContext = {
     open: this.open.asReadonly(),
     anchorEl: computed(() => this.customAnchorEl() ?? this.triggerEl()),
+    triggerEl: this.triggerEl.asReadonly(),
     setOpen: (value: boolean) => this.open.set(value),
     toggle: () => this.open.update((v) => !v),
     registerTrigger: (el: HTMLElement | null) => this.triggerEl.set(el),
@@ -162,7 +164,7 @@ export class LkPopoverContent implements OnDestroy {
 
   protected readonly contentClasses = computed(() =>
     cn(
-      'z-50 w-72 rounded-md border border-border bg-popover p-4 text-popover-foreground shadow-md outline-hidden',
+      'z-50 w-72 rounded-md border border-border bg-popover p-4 text-popover-foreground shadow-md outline-hidden animate-in fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
       this.class(),
     ),
   );
@@ -204,7 +206,8 @@ export class LkPopoverContent implements OnDestroy {
 
       this.overlayRef.outsidePointerEvents().subscribe((event) => {
         const target = event.target as Node | null;
-        if (target && anchor.contains(target)) return;
+        const trigger = this.ctx.triggerEl?.();
+        if (target && (anchor.contains(target) || trigger?.contains(target))) return;
         this.ctx.setOpen(false);
       });
 

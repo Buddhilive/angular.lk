@@ -85,10 +85,20 @@ export class LkCollapsible {
     '[attr.data-state]': 'collapsible.open() ? "open" : "closed"',
     '[attr.aria-expanded]': 'collapsible.open()',
     '[attr.aria-disabled]': 'collapsible.disabled() ? "true" : null',
+    '(click)': 'onClick($event)',
   },
 })
 export class LkCollapsibleTrigger {
   protected readonly collapsible = inject(LK_COLLAPSIBLE);
+
+  protected onClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement | null;
+    const interactive = target?.closest('button, a[href], input, select, textarea');
+    if (interactive && target?.closest('summary')?.contains(interactive)) {
+      event.preventDefault();
+      this.collapsible.toggle();
+    }
+  }
 }
 
 /**

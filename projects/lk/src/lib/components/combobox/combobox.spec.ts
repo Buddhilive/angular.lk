@@ -70,6 +70,13 @@ describe('LkCombobox', () => {
     expect(input.getAttribute('aria-expanded')).toBe('false');
     expect(focusSpy).toHaveBeenCalled();
 
+    // Reopening shows all options rather than filtering by the selected label
+    const triggerBtn = fixture.nativeElement.querySelector('[data-slot="combobox-trigger"]') as HTMLButtonElement;
+    triggerBtn.click();
+    await fixture.whenStable();
+    const reopenedItems = Array.from(document.querySelectorAll('[data-slot="combobox-item"]')) as HTMLElement[];
+    expect(reopenedItems.filter((el) => !el.hidden).length).toBe(3);
+
     // Clear button resets value
     const clearBtn = fixture.nativeElement.querySelector(
       '[data-slot="combobox-clear"]',

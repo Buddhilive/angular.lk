@@ -1,0 +1,25 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "marker",
+  "type": "registry:ui",
+  "title": "Marker",
+  "description": "Semantic timestamp or status divider marker inside conversation streams.",
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/marker/index.ts",
+      "type": "registry:ui",
+      "content": "export {\n  LkMarker,\n  LkMarkerContent,\n  LkMarkerIcon,\n  markerVariants,\n  type MarkerVariant,\n} from './marker';\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/marker/marker.ts",
+      "type": "registry:ui",
+      "content": "import { computed, Directive, input } from '@angular/core';\nimport { cn, cva, type VariantProps } from '../../utils/cn';\n\nexport const markerVariants = cva(\n  \"group/marker relative flex min-h-4 w-full items-center gap-2 text-left text-sm text-muted-foreground [&_svg:not([class*='size-'])]:size-4 [a]:underline [a]:underline-offset-3 [a]:hover:text-foreground\",\n  {\n    variants: {\n      variant: {\n        default: '',\n        separator:\n          'before:mr-1 before:h-px before:min-w-0 before:flex-1 before:bg-border after:ml-1 after:h-px after:min-w-0 after:flex-1 after:bg-border',\n        border: 'border-b border-border pb-2',\n      },\n    },\n    defaultVariants: {\n      variant: 'default',\n    },\n  },\n);\n\nexport type MarkerVariant = NonNullable<VariantProps<typeof markerVariants>['variant']>;\n\n/**\n * Inline or separator timeline marker for chat status notices and day dividers.\n */\n@Directive({\n  selector: 'lk-marker, [lkMarker]',\n  host: {\n    'data-slot': 'marker',\n    '[attr.data-variant]': 'variant()',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkMarker {\n  readonly variant = input<MarkerVariant>('default');\n  readonly class = input<string>('');\n\n  protected readonly hostClass = computed(() =>\n    cn(markerVariants({ variant: this.variant(), className: this.class() })),\n  );\n}\n\n/**\n * Decorative icon slot inside `LkMarker` hidden from screen readers.\n */\n@Directive({\n  selector: 'lk-marker-icon, [lkMarkerIcon]',\n  host: {\n    'data-slot': 'marker-icon',\n    'aria-hidden': 'true',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkMarkerIcon {\n  readonly class = input<string>('');\n\n  protected readonly hostClass = computed(() =>\n    cn(\"size-4 shrink-0 [&_svg:not([class*='size-'])]:size-4\", this.class()),\n  );\n}\n\n/**\n * Text and inline link content slot inside `LkMarker`.\n */\n@Directive({\n  selector: 'lk-marker-content, [lkMarkerContent]',\n  host: {\n    'data-slot': 'marker-content',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkMarkerContent {\n  readonly class = input<string>('');\n\n  protected readonly hostClass = computed(() =>\n    cn(\n      'min-w-0 wrap-break-word group-data-[variant=separator]/marker:flex-none group-data-[variant=separator]/marker:text-center *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground',\n      this.class(),\n    ),\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "ai-elements"
+  ]
+}

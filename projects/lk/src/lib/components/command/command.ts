@@ -2,14 +2,15 @@ import { DOCUMENT } from '@angular/common';
 import {
   Component,
   computed,
-  contentChildren,
   DestroyRef,
   Directive,
+  effect,
   ElementRef,
   inject,
   InjectionToken,
   input,
   model,
+  type OnDestroy,
   output,
   signal,
 } from '@angular/core';
@@ -33,9 +34,89 @@ export interface LkCommandContext {
   moveActive: (delta: 1 | -1 | 'first' | 'last') => void;
   selectActive: () => void;
   notifyItemSelect: (item: LkCommandItem) => void;
+  registerItem?: (item: LkCommandItem) => void;
+  unregisterItem?: (item: LkCommandItem) => void;
 }
 
 export const LK_COMMAND_CONTEXT = new InjectionToken<LkCommandContext>('LK_COMMAND_CONTEXT');
+
+export interface LkCommandGroupContext {
+  registerItem: (item: LkCommandItem) => void;
+  unregisterItem: (item: LkCommandItem) => void;
+}
+
+export const LK_COMMAND_GROUP_CONTEXT = new InjectionToken<LkCommandGroupContext>(
+  'LK_COMMAND_GROUP_CONTEXT',
+);
+
+export function createCommandState(
+  prefix: string,
+  onSelect?: (value: string) => void,
+): LkCommandContext {
+  const query = signal<string>('');
+  const activeId = signal<string | null>(null);
+  const activeValue = signal<string | null>(null);
+  const registeredItems = signal<readonly LkCommandItem[]>([]);
+
+  const visibleItems = computed(() => registeredItems().filter((i) => i.matchesQuery()));
+  const visibleCount = computed(() => visibleItems().length);
+
+  const moveActive = (delta: 1 | -1 | 'first' | 'last'): void => {
+    const enabled = visibleItems().filter((i) => !i.disabled());
+    if (!enabled.length) {
+      activeId.set(null);
+      activeValue.set(null);
+      return;
+    }
+    let nextIdx = 0;
+    if (delta === 'first') {
+      nextIdx = 0;
+    } else if (delta === 'last') {
+      nextIdx = enabled.length - 1;
+    } else {
+      const idx = enabled.findIndex((i) => i.itemId === activeId());
+      nextIdx =
+        idx === -1
+          ? delta === 1
+            ? 0
+            : enabled.length - 1
+          : (idx + delta + enabled.length) % enabled.length;
+    }
+    activeId.set(enabled[nextIdx].itemId);
+    activeValue.set(enabled[nextIdx].resolvedValue());
+  };
+
+  const context: LkCommandContext = {
+    listboxId: nextLkId(prefix),
+    query,
+    activeId,
+    activeValue,
+    visibleCount: () => visibleCount(),
+    moveActive,
+    selectActive: () => {
+      const id = activeId();
+      const item =
+        visibleItems().find((i) => i.itemId === id && !i.disabled()) ??
+        visibleItems().find((i) => !i.disabled());
+      if (item) {
+        context.notifyItemSelect(item);
+      }
+    },
+    notifyItemSelect: (item) => {
+      const val = item.resolvedValue();
+      item.select.emit(val);
+      onSelect?.(val);
+    },
+    registerItem: (item) => {
+      registeredItems.update((list) => (list.includes(item) ? list : [...list, item]));
+    },
+    unregisterItem: (item) => {
+      registeredItems.update((list) => list.filter((x) => x !== item));
+    },
+  };
+
+  return context;
+}
 
 @Component({
   selector: 'lk-command-item',
@@ -54,8 +135,9 @@ export const LK_COMMAND_CONTEXT = new InjectionToken<LkCommandContext>('LK_COMMA
   },
   template: `<ng-content />`,
 })
-export class LkCommandItem {
+export class LkCommandItem implements OnDestroy {
   protected readonly ctx = inject(LK_COMMAND_CONTEXT);
+  private readonly groupCtx = inject(LK_COMMAND_GROUP_CONTEXT, { optional: true });
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly value = input<string | undefined>(undefined);
@@ -65,6 +147,16 @@ export class LkCommandItem {
   readonly select = output<string>();
 
   readonly itemId = nextLkId('lk-cmd-item');
+
+  constructor() {
+    this.ctx.registerItem?.(this);
+    this.groupCtx?.registerItem(this);
+  }
+
+  ngOnDestroy(): void {
+    this.ctx.unregisterItem?.(this);
+    this.groupCtx?.unregisterItem(this);
+  }
 
   readonly resolvedValue = computed(
     () => this.value() ?? this.el.nativeElement.textContent?.trim() ?? '',
@@ -102,6 +194,12 @@ export class LkCommandItem {
 
 @Component({
   selector: 'lk-command-group',
+  providers: [
+    {
+      provide: LK_COMMAND_GROUP_CONTEXT,
+      useFactory: () => inject(LkCommandGroup).groupContext,
+    },
+  ],
   host: {
     'data-slot': 'command-group',
     role: 'group',
@@ -118,10 +216,19 @@ export class LkCommandItem {
 export class LkCommandGroup {
   readonly heading = input<string>('');
   readonly class = input<string>('');
-  private readonly items = contentChildren(LkCommandItem, { descendants: true });
+  private readonly registeredItems = signal<readonly LkCommandItem[]>([]);
+
+  readonly groupContext: LkCommandGroupContext = {
+    registerItem: (item) => {
+      this.registeredItems.update((list) => (list.includes(item) ? list : [...list, item]));
+    },
+    unregisterItem: (item) => {
+      this.registeredItems.update((list) => list.filter((x) => x !== item));
+    },
+  };
 
   protected readonly hasVisibleItems = computed(() =>
-    this.items().some((item) => item.matchesQuery()),
+    this.registeredItems().some((item) => item.matchesQuery()),
   );
 
   protected readonly hostClass = computed(() =>
@@ -288,8 +395,8 @@ export class LkCommand {
   readonly activeId = signal<string | null>(null);
   readonly activeValue = signal<string | null>(null);
 
-  private readonly items = contentChildren(LkCommandItem, { descendants: true });
-  readonly visibleItems = computed(() => this.items().filter((i) => i.matchesQuery()));
+  private readonly registeredItems = signal<readonly LkCommandItem[]>([]);
+  readonly visibleItems = computed(() => this.registeredItems().filter((i) => i.matchesQuery()));
   readonly visibleCount = computed(() => this.visibleItems().length);
 
   protected readonly hostClass = computed(() =>
@@ -311,6 +418,12 @@ export class LkCommand {
       const val = item.resolvedValue();
       item.select.emit(val);
       this.valueChange.emit(val);
+    },
+    registerItem: (item) => {
+      this.registeredItems.update((list) => (list.includes(item) ? list : [...list, item]));
+    },
+    unregisterItem: (item) => {
+      this.registeredItems.update((list) => list.filter((x) => x !== item));
     },
   };
 
@@ -383,6 +496,7 @@ export class LkCommand {
   `,
 })
 export class LkCommandDialog {
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly doc = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -398,8 +512,8 @@ export class LkCommandDialog {
   readonly activeId = signal<string | null>(null);
   readonly activeValue = signal<string | null>(null);
 
-  private readonly items = contentChildren(LkCommandItem, { descendants: true });
-  readonly visibleItems = computed(() => this.items().filter((i) => i.matchesQuery()));
+  private readonly registeredItems = signal<readonly LkCommandItem[]>([]);
+  readonly visibleItems = computed(() => this.registeredItems().filter((i) => i.matchesQuery()));
   readonly visibleCount = computed(() => this.visibleItems().length);
 
   private lastFocused: HTMLElement | null = null;
@@ -421,9 +535,26 @@ export class LkCommandDialog {
       item.select.emit(val);
       this.valueChange.emit(val);
     },
+    registerItem: (item) => {
+      this.registeredItems.update((list) => (list.includes(item) ? list : [...list, item]));
+    },
+    unregisterItem: (item) => {
+      this.registeredItems.update((list) => list.filter((x) => x !== item));
+    },
   };
 
   constructor() {
+    effect(() => {
+      if (this.open()) {
+        queueMicrotask(() => {
+          const input = this.el.nativeElement.querySelector<HTMLInputElement>(
+            'input[data-slot="command-input"]',
+          );
+          input?.focus();
+        });
+      }
+    });
+
     const onKeydown = (event: KeyboardEvent) => {
       if (!this.shortcut()) return;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {

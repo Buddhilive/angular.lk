@@ -107,9 +107,7 @@ export class LkAlertDialogTrigger {
       (cancel)="onCancel($event)"
     >
       @if (ctx.open()) {
-        <div class="grid gap-4 p-6">
-          <ng-content />
-        </div>
+        <ng-content />
       }
     </dialog>
   `,
@@ -128,7 +126,7 @@ export class LkAlertDialogContent implements OnDestroy {
 
   protected readonly dialogClasses = computed(() =>
     cn(
-      'group/alert-dialog-content fixed top-1/2 left-1/2 m-0 w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 rounded-lg border border-border bg-background p-0 text-foreground shadow-lg outline-none backdrop:bg-black/50 data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-lg',
+      'group/alert-dialog-content fixed top-1/2 left-1/2 m-0 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-lg border border-border bg-background p-6 text-foreground shadow-lg outline-none duration-200 backdrop:bg-black/50 data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-lg [&:not([open])]:hidden open:animate-in open:fade-in-0 open:zoom-in-95',
       this.class(),
     ),
   );

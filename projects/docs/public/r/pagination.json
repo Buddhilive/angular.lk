@@ -1,0 +1,29 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "pagination",
+  "type": "registry:ui",
+  "title": "Pagination",
+  "description": "Semantic `<nav role=\"navigation\" aria-label=\"pagination\">` container.",
+  "dependencies": [
+    "lucide-angular"
+  ],
+  "registryDependencies": [
+    "button",
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/pagination/index.ts",
+      "type": "registry:ui",
+      "content": "export * from './pagination';"
+    },
+    {
+      "path": "projects/lk/src/lib/components/pagination/pagination.ts",
+      "type": "registry:ui",
+      "content": "import { booleanAttribute, Component, computed, Directive, input } from '@angular/core';\nimport {\n  ChevronLeft,\n  ChevronRight,\n  LucideAngularModule,\n  MoreHorizontal,\n} from 'lucide-angular';\nimport { cn } from '../../utils/cn';\nimport { buttonVariants, type ButtonSize } from '../button/button';\n\n/**\n * Semantic `<nav role=\"navigation\" aria-label=\"pagination\">` container.\n */\n@Component({\n  selector: 'lk-pagination',\n  template: `\n    <nav\n      [attr.aria-label]=\"ariaLabel()\"\n      data-slot=\"pagination\"\n      [class]=\"navClasses()\"\n    >\n      <ng-content />\n    </nav>\n  `,\n  host: {\n    class: 'block',\n  },\n})\nexport class LkPagination {\n  readonly ariaLabel = input<string>('pagination');\n  readonly class = input<string>('');\n  protected readonly navClasses = computed(() =>\n    cn('mx-auto flex w-full justify-center', this.class()),\n  );\n}\n\n/**\n * Unordered list (`<ul>`) containing pagination items.\n */\n@Directive({\n  selector: 'ul[lkPaginationContent], lk-pagination-content',\n  host: {\n    'data-slot': 'pagination-content',\n    '[class]': 'hostClasses()',\n  },\n})\nexport class LkPaginationContent {\n  readonly class = input<string>('');\n  protected readonly hostClasses = computed(() =>\n    cn('flex flex-row items-center gap-1', this.class()),\n  );\n}\n\n/**\n * Individual pagination item (`<li>`).\n */\n@Directive({\n  selector: 'li[lkPaginationItem], lk-pagination-item',\n  host: {\n    'data-slot': 'pagination-item',\n  },\n})\nexport class LkPaginationItem {}\n\n/**\n * Page link or button styled with `buttonVariants` and `aria-current=\"page\"` when active.\n */\n@Directive({\n  selector: 'a[lkPaginationLink], button[lkPaginationLink]',\n  host: {\n    'data-slot': 'pagination-link',\n    '[attr.aria-current]': 'isActive() ? \"page\" : null',\n    '[attr.data-active]': 'isActive() ? \"true\" : null',\n    '[class]': 'hostClasses()',\n  },\n})\nexport class LkPaginationLink {\n  readonly isActive = input(false, { transform: booleanAttribute });\n  readonly size = input<ButtonSize>('icon');\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn(\n      buttonVariants({\n        variant: this.isActive() ? 'outline' : 'ghost',\n        size: this.size(),\n      }),\n      this.class(),\n    ),\n  );\n}\n\n/**\n * Previous-page control with `ChevronLeft` icon and accessible label.\n */\n@Component({\n  selector: 'a[lkPaginationPrevious], button[lkPaginationPrevious]',\n  imports: [LucideAngularModule],\n  template: `\n    <lucide-icon [img]=\"ChevronLeft\" aria-hidden=\"true\" class=\"size-4\" />\n    <span class=\"hidden sm:block\"><ng-content>Previous</ng-content></span>\n  `,\n  host: {\n    'aria-label': 'Go to previous page',\n    'data-slot': 'pagination-previous',\n    '[class]': 'hostClasses()',\n  },\n})\nexport class LkPaginationPrevious {\n  protected readonly ChevronLeft = ChevronLeft;\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn(\n      buttonVariants({ variant: 'ghost', size: 'default' }),\n      'gap-1 px-2.5 sm:pl-2.5',\n      this.class(),\n    ),\n  );\n}\n\n/**\n * Next-page control with `ChevronRight` icon and accessible label.\n */\n@Component({\n  selector: 'a[lkPaginationNext], button[lkPaginationNext]',\n  imports: [LucideAngularModule],\n  template: `\n    <span class=\"hidden sm:block\"><ng-content>Next</ng-content></span>\n    <lucide-icon [img]=\"ChevronRight\" aria-hidden=\"true\" class=\"size-4\" />\n  `,\n  host: {\n    'aria-label': 'Go to next page',\n    'data-slot': 'pagination-next',\n    '[class]': 'hostClasses()',\n  },\n})\nexport class LkPaginationNext {\n  protected readonly ChevronRight = ChevronRight;\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn(\n      buttonVariants({ variant: 'ghost', size: 'default' }),\n      'gap-1 px-2.5 sm:pr-2.5',\n      this.class(),\n    ),\n  );\n}\n\n/**\n * Ellipsis indicator for skipped page ranges.\n */\n@Component({\n  selector: 'span[lkPaginationEllipsis], lk-pagination-ellipsis',\n  imports: [LucideAngularModule],\n  template: `\n    <lucide-icon [img]=\"MoreHorizontal\" aria-hidden=\"true\" class=\"size-4\" />\n    <span class=\"sr-only\">More pages</span>\n  `,\n  host: {\n    'aria-hidden': 'true',\n    'data-slot': 'pagination-ellipsis',\n    '[class]': 'hostClasses()',\n  },\n})\nexport class LkPaginationEllipsis {\n  protected readonly MoreHorizontal = MoreHorizontal;\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn('flex size-9 items-center justify-center', this.class()),\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "ui"
+  ]
+}

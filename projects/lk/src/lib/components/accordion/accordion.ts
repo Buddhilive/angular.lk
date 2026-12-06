@@ -82,12 +82,19 @@ export class LkAccordion {
   template: `
     <details
       class="group/accordion-item"
-      [attr.name]="accordion.type() === 'single' ? accordion.groupName() : null"
       [open]="isOpen()"
       [attr.data-state]="isOpen() ? 'open' : 'closed'"
       [attr.data-disabled]="isDisabled() ? '' : null"
       (toggle)="onToggle($event)"
     >
+      <summary
+        [class]="summaryClasses()"
+        [attr.aria-disabled]="isDisabled() ? 'true' : null"
+        [attr.tabindex]="isDisabled() ? -1 : null"
+        (click)="onSummaryClick($event)"
+      >
+        <ng-content select="lk-accordion-trigger, [lkAccordionTrigger]" />
+      </summary>
       <ng-content />
     </details>
   `,
@@ -112,6 +119,28 @@ export class LkAccordionItem {
   protected readonly hostClasses = computed(() =>
     cn('block border-b last:border-b-0', this.class()),
   );
+
+  protected readonly summaryClasses = computed(() =>
+    cn(
+      'focus-visible:border-ring focus-visible:ring-ring/50 flex w-full cursor-pointer list-none items-start justify-between gap-4 rounded-md outline-none transition-all focus-visible:ring-[3px] [&::-webkit-details-marker]:hidden',
+      this.isDisabled() && 'pointer-events-none opacity-50',
+    ),
+  );
+
+  protected onSummaryClick(event: MouseEvent): void {
+    if (this.isDisabled()) {
+      event.preventDefault();
+      return;
+    }
+
+    if (
+      this.accordion.type() === 'single' &&
+      !this.accordion.collapsible() &&
+      this.isOpen()
+    ) {
+      event.preventDefault();
+    }
+  }
 
   protected onToggle(event: Event): void {
     const details = event.target as HTMLDetailsElement | null;
@@ -138,60 +167,38 @@ export class LkAccordionItem {
 }
 
 /**
- * Interactive `<summary>` trigger for an accordion item with a rotating chevron indicator.
+ * Interactive header content projected directly inside the parent accordion `<summary>`.
  */
 @Component({
-  selector: 'lk-accordion-trigger',
+  selector: 'lk-accordion-trigger, [lkAccordionTrigger]',
   imports: [LucideAngularModule],
   template: `
-    <summary
-      [class]="summaryClasses()"
-      [attr.aria-disabled]="item.isDisabled() ? 'true' : null"
-      [attr.tabindex]="item.isDisabled() ? -1 : null"
-      (click)="onSummaryClick($event)"
-    >
-      <span class="flex-1"><ng-content /></span>
-      <lucide-icon
-        [img]="ChevronDown"
-        aria-hidden="true"
-        class="text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200 group-open/accordion-item:rotate-180"
-      />
-    </summary>
+    <span class="flex-1"><ng-content /></span>
+    <lucide-icon
+      [img]="ChevronDown"
+      aria-hidden="true"
+      class="text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200 group-open/accordion-item:rotate-180"
+    />
   `,
   host: {
-    class: 'block',
+    '[class]': 'hostClasses()',
     'data-slot': 'accordion-trigger',
+    '[attr.aria-expanded]': 'item.isOpen()',
+    '[attr.data-state]': 'item.isOpen() ? "open" : "closed"',
   },
 })
 export class LkAccordionTrigger {
-  protected readonly accordion = inject(LK_ACCORDION);
   protected readonly item = inject(LK_ACCORDION_ITEM);
   protected readonly ChevronDown = ChevronDown;
 
   readonly class = input<string>('');
 
-  protected readonly summaryClasses = computed(() =>
+  protected readonly hostClasses = computed(() =>
     cn(
-      'focus-visible:border-ring focus-visible:ring-ring/50 flex flex-1 cursor-pointer list-none items-start justify-between gap-4 rounded-md py-4 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:ring-[3px] [&::-webkit-details-marker]:hidden',
-      this.item.isDisabled() && 'pointer-events-none opacity-50',
+      'flex flex-1 items-start justify-between gap-4 py-4 text-left text-sm font-medium transition-all hover:underline',
       this.class(),
     ),
   );
-
-  protected onSummaryClick(event: MouseEvent): void {
-    if (this.item.isDisabled()) {
-      event.preventDefault();
-      return;
-    }
-
-    if (
-      this.accordion.type() === 'single' &&
-      !this.accordion.collapsible() &&
-      this.item.isOpen()
-    ) {
-      event.preventDefault();
-    }
-  }
 }
 
 /**

@@ -4,8 +4,28 @@
   "homepage": "https://angular.lk",
   "items": [
     {
+      "name": "util-ansi",
+      "type": "registry:lib",
+      "title": "Ansi",
+      "description": "Parses ANSI SGR escape sequences into safe text/class segments without raw HTML injection.",
+      "categories": [
+        "lib"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/utils/ansi.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "cn",
       "type": "registry:lib",
+      "title": "Cn",
+      "description": "Merges class names using `clsx` and resolves Tailwind utility conflicts via `tailwind-merge`.",
+      "categories": [
+        "lib"
+      ],
       "dependencies": [
         "class-variance-authority",
         "clsx",
@@ -19,9 +39,13 @@
       ]
     },
     {
-      "name": "dialog-controller",
+      "name": "util-dialog-controller",
       "type": "registry:lib",
-      "dependencies": [],
+      "title": "Dialog Controller",
+      "description": "Synchronizes a native `<dialog>` element's top-layer modal state with a boolean signal, with feature-detection guards for SSR and jsdom.",
+      "categories": [
+        "lib"
+      ],
       "files": [
         {
           "path": "projects/lk/src/lib/utils/dialog-controller.ts",
@@ -30,9 +54,13 @@
       ]
     },
     {
-      "name": "field-context",
+      "name": "util-field-context",
       "type": "registry:lib",
-      "dependencies": [],
+      "title": "Field Context",
+      "description": "Field Context utility helper for angular.lk.",
+      "categories": [
+        "lib"
+      ],
       "files": [
         {
           "path": "projects/lk/src/lib/utils/field-context.ts",
@@ -41,9 +69,13 @@
       ]
     },
     {
-      "name": "form-control",
+      "name": "util-form-control",
       "type": "registry:lib",
-      "dependencies": [],
+      "title": "Form Control",
+      "description": "Generates a deterministic unique DOM id with the given prefix.",
+      "categories": [
+        "lib"
+      ],
       "files": [
         {
           "path": "projects/lk/src/lib/utils/form-control.ts",
@@ -52,8 +84,13 @@
       ]
     },
     {
-      "name": "overlay-positions",
+      "name": "util-overlay-positions",
       "type": "registry:lib",
+      "title": "Overlay Positions",
+      "description": "Builds CDK `ConnectedPosition[]` ordered by preferred `side`, `align`, and `sideOffset` with automatic collision flip fallbacks.",
+      "categories": [
+        "lib"
+      ],
       "dependencies": [
         "@angular/cdk"
       ],
@@ -65,9 +102,32 @@
       ]
     },
     {
-      "name": "mobile.service",
+      "name": "service-ai-markdown",
       "type": "registry:service",
-      "dependencies": [],
+      "title": "AI Markdown Service",
+      "description": "Closes incomplete fenced code blocks during token-by-token AI streaming so partial code blocks render cleanly instead of flickering raw backticks.",
+      "categories": [
+        "services"
+      ],
+      "dependencies": [
+        "marked",
+        "shiki"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/services/ai-markdown.service.ts",
+          "type": "registry:service"
+        }
+      ]
+    },
+    {
+      "name": "service-mobile",
+      "type": "registry:service",
+      "title": "Mobile Service",
+      "description": "SSR-safe, signal-based responsive viewport service defaulting to `< 768px`.",
+      "categories": [
+        "services"
+      ],
       "files": [
         {
           "path": "projects/lk/src/lib/services/mobile.service.ts",
@@ -76,9 +136,16 @@
       ]
     },
     {
-      "name": "sidebar.service",
+      "name": "service-sidebar",
       "type": "registry:service",
-      "dependencies": [],
+      "title": "Sidebar Service",
+      "description": "Sidebar reactive Angular service.",
+      "categories": [
+        "services"
+      ],
+      "registryDependencies": [
+        "service-mobile"
+      ],
       "files": [
         {
           "path": "projects/lk/src/lib/services/sidebar.service.ts",
@@ -87,9 +154,16 @@
       ]
     },
     {
-      "name": "theme.service",
+      "name": "service-theme",
       "type": "registry:service",
-      "dependencies": [],
+      "title": "Theme Service",
+      "description": "Signal-based runtime theme, color-mode, style-preset, and font manager.",
+      "categories": [
+        "services"
+      ],
+      "registryDependencies": [
+        "tokens"
+      ],
       "files": [
         {
           "path": "projects/lk/src/lib/services/theme.service.ts",
@@ -98,9 +172,13 @@
       ]
     },
     {
-      "name": "toast.service",
+      "name": "service-toast",
       "type": "registry:service",
-      "dependencies": [],
+      "title": "Toast Service",
+      "description": "Toast reactive Angular service.",
+      "categories": [
+        "services"
+      ],
       "files": [
         {
           "path": "projects/lk/src/lib/services/toast.service.ts",
@@ -109,29 +187,22 @@
       ]
     },
     {
-      "name": "tokens-fonts",
+      "name": "tokens",
       "type": "registry:theme",
+      "title": "Design Tokens",
+      "description": "Theme, style preset, and typography token definitions for angular.lk.",
+      "categories": [
+        "theme"
+      ],
       "files": [
         {
           "path": "projects/lk/src/lib/tokens/fonts.ts",
           "type": "registry:theme"
-        }
-      ]
-    },
-    {
-      "name": "tokens-styles",
-      "type": "registry:theme",
-      "files": [
+        },
         {
           "path": "projects/lk/src/lib/tokens/styles.ts",
           "type": "registry:theme"
-        }
-      ]
-    },
-    {
-      "name": "tokens-themes",
-      "type": "registry:theme",
-      "files": [
+        },
         {
           "path": "projects/lk/src/lib/tokens/themes.ts",
           "type": "registry:theme"
@@ -141,6 +212,11 @@
     {
       "name": "accordion",
       "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Vertically stacked disclosure headings built on native `<details>` / `<summary>`. Supports `single` (coordinated + native `[name]`) and `multiple` open modes.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
@@ -159,8 +235,64 @@
       ]
     },
     {
+      "name": "agent",
+      "type": "registry:ui",
+      "title": "Agent",
+      "description": "Structured AI agent definition card showing model assignment, instructions, tools, and output schema.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "badge",
+        "cn",
+        "code-block",
+        "collapsible"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/agent/agent.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/agent/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-image",
+      "type": "registry:ui",
+      "title": "AI Image",
+      "description": "AI-generated image frame supporting base64 payloads, captions, and hover actions.",
+      "categories": [
+        "ai-elements"
+      ],
+      "registryDependencies": [
+        "cn",
+        "service-ai-markdown"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/ai-image/ai-image.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/ai-image/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
+      "title": "Alert",
+      "description": "Displays a callout for user attention with `role=\"alert\"`.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -178,9 +310,15 @@
     {
       "name": "alert-dialog",
       "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Root state coordinator for a non-backdrop-dismissible `LkAlertDialog`.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "button",
-        "cn"
+        "cn",
+        "util-dialog-controller"
       ],
       "files": [
         {
@@ -194,8 +332,39 @@
       ]
     },
     {
+      "name": "artifact",
+      "type": "registry:ui",
+      "title": "Artifact",
+      "description": "Structured container for generated code, documents, or visualizations with action controls.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/artifact/artifact.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/artifact/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "aspect-ratio",
       "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "Displays content within a desired CSS aspect ratio (defaults to `1` if omitted or invalid).",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -213,6 +382,11 @@
     {
       "name": "attachment",
       "type": "registry:ui",
+      "title": "Attachment",
+      "description": "Compact attachment preview chip and list for files, images, and code context.",
+      "categories": [
+        "ai-elements"
+      ],
       "registryDependencies": [
         "button",
         "cn"
@@ -229,8 +403,40 @@
       ]
     },
     {
+      "name": "audio-player",
+      "type": "registry:ui",
+      "title": "Audio Player",
+      "description": "Composable audio player with play/pause, seek, progress slider, timecodes, and mute controls.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn",
+        "service-ai-markdown"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/audio-player/audio-player.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/audio-player/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Avatar component for angular.lk.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -248,6 +454,11 @@
     {
       "name": "badge",
       "type": "registry:ui",
+      "title": "Badge",
+      "description": "Displays a badge or status pill on `<lk-badge>`, `<span lkBadge>`, or `<a lkBadge>`.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -265,6 +476,11 @@
     {
       "name": "breadcrumb",
       "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Semantic `<nav aria-label=\"breadcrumb\">` landmark container.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
@@ -285,6 +501,11 @@
     {
       "name": "bubble",
       "type": "registry:ui",
+      "title": "Bubble",
+      "description": "Conversational chat bubble surface supporting tonal variants and compact alignment.",
+      "categories": [
+        "ai-elements"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -302,6 +523,11 @@
     {
       "name": "button",
       "type": "registry:ui",
+      "title": "Button",
+      "description": "Native-first button directive supporting `<button lkButton>` and `<a lkButton>`. Handles disabled states accessibly on both native buttons and anchor elements.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -319,6 +545,11 @@
     {
       "name": "button-group",
       "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Groups related buttons or controls with collapsed inner borders and `role=\"group\"`.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn",
         "separator"
@@ -337,11 +568,17 @@
     {
       "name": "calendar",
       "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Calendar component for angular.lk.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
       "registryDependencies": [
-        "cn"
+        "cn",
+        "util-form-control"
       ],
       "files": [
         {
@@ -359,8 +596,40 @@
       ]
     },
     {
+      "name": "canvas",
+      "type": "registry:ui",
+      "title": "Canvas",
+      "description": "Native Angular node-based agent workflow canvas with pan/zoom, draggable nodes, and SVG Bezier edges.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/canvas/canvas.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/canvas/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
+      "title": "Card",
+      "description": "Card component for angular.lk.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -378,6 +647,11 @@
     {
       "name": "carousel",
       "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Carousel component for angular.lk.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
@@ -396,14 +670,45 @@
       ]
     },
     {
+      "name": "chain-of-thought",
+      "type": "registry:ui",
+      "title": "Chain Of Thought",
+      "description": "Visualizes multi-step reasoning traces with connector lines and grounded search badges.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn",
+        "collapsible"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/chain-of-thought/chain-of-thought.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/chain-of-thought/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart",
       "type": "registry:ui",
+      "title": "Chart",
+      "description": "Builds an XSS-safe DOM element for ECharts HTML tooltips using `textContent` rather than unescaped string interpolation.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "echarts"
       ],
       "registryDependencies": [
         "cn",
-        "theme.service"
+        "service-theme"
       ],
       "files": [
         {
@@ -427,11 +732,18 @@
     {
       "name": "checkbox",
       "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Accessible native-first checkbox component supporting `checked`, `indeterminate`, Signal Forms (`FormCheckboxControl`), and Reactive Forms (`ControlValueAccessor`).",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
       "registryDependencies": [
-        "cn"
+        "cn",
+        "util-field-context",
+        "util-form-control"
       ],
       "files": [
         {
@@ -445,8 +757,67 @@
       ]
     },
     {
+      "name": "checkpoint",
+      "type": "registry:ui",
+      "title": "Checkpoint",
+      "description": "Conversation divider marking restorable workspace and thread snapshots.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/checkpoint/checkpoint.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/checkpoint/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Shiki syntax-highlighted code block with line numbers, language selector, and copy button.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn",
+        "service-ai-markdown",
+        "service-theme"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/code-block/code-block.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/code-block/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "collapsible",
       "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Interactive disclosure component wrapping native `<details>` / `<summary>` with controlled `open` `model()` synchronization.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -464,12 +835,20 @@
     {
       "name": "combobox",
       "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Combobox component for angular.lk.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "@angular/cdk",
         "lucide-angular"
       ],
       "registryDependencies": [
-        "cn"
+        "cn",
+        "util-field-context",
+        "util-form-control",
+        "util-overlay-positions"
       ],
       "files": [
         {
@@ -485,12 +864,18 @@
     {
       "name": "command",
       "type": "registry:ui",
+      "title": "Command",
+      "description": "Command component for angular.lk.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
       "registryDependencies": [
         "cn",
-        "dialog"
+        "dialog",
+        "util-form-control"
       ],
       "files": [
         {
@@ -504,8 +889,90 @@
       ]
     },
     {
+      "name": "commit",
+      "type": "registry:ui",
+      "title": "Commit",
+      "description": "Collapsible git commit summary displaying SHA hash, author metadata, and +/- file diffs.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn",
+        "collapsible"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/commit/commit.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/commit/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "confirmation",
+      "type": "registry:ui",
+      "title": "Confirmation",
+      "description": "Human-in-the-loop tool execution approval banner with accept/reject states.",
+      "categories": [
+        "ai-elements"
+      ],
+      "registryDependencies": [
+        "alert",
+        "button",
+        "cn",
+        "tool"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/confirmation/confirmation.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/confirmation/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context",
+      "type": "registry:ui",
+      "title": "Context",
+      "description": "Context window ring gauge and hover breakdown of input, output, reasoning, and cached tokens.",
+      "categories": [
+        "ai-elements"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn",
+        "hover-card",
+        "progress"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/context/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/context/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "context-menu",
       "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Right-click (`contextmenu`) trigger directive opening a `LkContextMenuContent` template.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "@angular/cdk",
         "lucide-angular"
@@ -526,14 +993,47 @@
       ]
     },
     {
-      "name": "dialog",
+      "name": "conversation",
       "type": "registry:ui",
+      "title": "Conversation",
+      "description": "Auto-scrolling conversation viewport with empty state, scroll-to-bottom button, and Markdown export.",
+      "categories": [
+        "ai-elements"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
       "registryDependencies": [
         "button",
-        "cn"
+        "cn",
+        "message-scroller"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/conversation/conversation.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/conversation/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Root state coordinator for a modal `LkDialog`.",
+      "categories": [
+        "ui"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn",
+        "util-dialog-controller"
       ],
       "files": [
         {
@@ -549,6 +1049,11 @@
     {
       "name": "direction",
       "type": "registry:ui",
+      "title": "Direction",
+      "description": "Injection token providing the active `TextDirection` signal for a subtree.",
+      "categories": [
+        "ui"
+      ],
       "files": [
         {
           "path": "projects/lk/src/lib/components/direction/direction.ts",
@@ -563,8 +1068,14 @@
     {
       "name": "drawer",
       "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Root state coordinator for a pointer-draggable `LkDrawer`.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
-        "cn"
+        "cn",
+        "util-dialog-controller"
       ],
       "files": [
         {
@@ -580,6 +1091,11 @@
     {
       "name": "dropdown-menu",
       "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Trigger directive opening a `LkDropdownMenuContent` template via `@angular/cdk/menu`.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "@angular/cdk",
         "lucide-angular"
@@ -602,6 +1118,11 @@
     {
       "name": "empty",
       "type": "registry:ui",
+      "title": "Empty",
+      "description": "Root container for empty-state layouts.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -617,10 +1138,43 @@
       ]
     },
     {
+      "name": "environment-variables",
+      "type": "registry:ui",
+      "title": "Environment Variables",
+      "description": "Masked environment variable inspector with global visibility toggle and copy actions.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/environment-variables/environment-variables.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/environment-variables/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "field",
       "type": "registry:ui",
+      "title": "Field",
+      "description": "Semantic field wrapper providing `LK_FIELD_CONTEXT` to coordinate `id`, `aria-describedby`, and `aria-invalid` across label, control, description, and error.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
-        "cn"
+        "cn",
+        "util-field-context",
+        "util-form-control"
       ],
       "files": [
         {
@@ -634,10 +1188,42 @@
       ]
     },
     {
-      "name": "form",
+      "name": "file-tree",
       "type": "registry:ui",
+      "title": "File Tree",
+      "description": "Accessible tree explorer with expand/collapse folders and git change status indicators.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
       "registryDependencies": [
         "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/file-tree/file-tree.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/file-tree/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Form field bridge supporting both Angular Reactive Forms (`AbstractControl` / `NgControl`) and Angular 22 Signal Forms (`FieldTree`). Provides `LK_FIELD_CONTEXT` and `LK_FORM_FIELD_CONTEXT`.",
+      "categories": [
+        "ui"
+      ],
+      "registryDependencies": [
+        "cn",
+        "util-field-context",
+        "util-form-control"
       ],
       "files": [
         {
@@ -653,11 +1239,17 @@
     {
       "name": "hover-card",
       "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Root state coordinator for a delayed preview `LkHoverCard`.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "@angular/cdk"
       ],
       "registryDependencies": [
-        "cn"
+        "cn",
+        "util-overlay-positions"
       ],
       "files": [
         {
@@ -673,6 +1265,11 @@
     {
       "name": "icon",
       "type": "registry:ui",
+      "title": "Icon",
+      "description": "Accessible wrapper around `lucide-angular` icons. Defaults to decorative (`aria-hidden=\"true\"`) unless a non-empty `label` is provided.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
@@ -687,10 +1284,45 @@
       ]
     },
     {
+      "name": "inline-citation",
+      "type": "registry:ui",
+      "title": "Inline Citation",
+      "description": "Hover-card inline citation badge with multi-source quote carousel.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "badge",
+        "carousel",
+        "cn",
+        "hover-card",
+        "service-ai-markdown"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/inline-citation/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/inline-citation/inline-citation.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
+      "title": "Input",
+      "description": "Native-first input directive for `<input lkInput>`. Inherits Angular Signal Forms (`[formField]`) and Reactive Forms (`formControl`) directly.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
-        "cn"
+        "cn",
+        "util-field-context"
       ],
       "files": [
         {
@@ -706,9 +1338,15 @@
     {
       "name": "input-group",
       "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Input Group component for angular.lk.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "button",
-        "cn"
+        "cn",
+        "util-field-context"
       ],
       "files": [
         {
@@ -724,11 +1362,18 @@
     {
       "name": "input-otp",
       "type": "registry:ui",
+      "title": "Input Otp",
+      "description": "Multi-slot OTP input backed by a single native `<input autocomplete=\"one-time-code\">` for native paste, mobile SMS autofill, and keyboard navigation.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
       "registryDependencies": [
-        "cn"
+        "cn",
+        "util-field-context",
+        "util-form-control"
       ],
       "files": [
         {
@@ -744,6 +1389,11 @@
     {
       "name": "item",
       "type": "registry:ui",
+      "title": "Item",
+      "description": "Semantic list container (`role=\"list\"`) for `<lk-item>` rows.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -759,8 +1409,39 @@
       ]
     },
     {
+      "name": "jsx-preview",
+      "type": "registry:ui",
+      "title": "JSX Preview",
+      "description": "Streaming-resilient HTML/JSX markup preview with tag healing, sanitization, and error boundary.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn",
+        "service-ai-markdown"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/jsx-preview/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/jsx-preview/jsx-preview.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Displays a keyboard shortcut key using native `<kbd>` semantics.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -778,6 +1459,11 @@
     {
       "name": "label",
       "type": "registry:ui",
+      "title": "Label",
+      "description": "Accessible label directive for native `<label lkLabel>` elements.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -795,6 +1481,11 @@
     {
       "name": "marker",
       "type": "registry:ui",
+      "title": "Marker",
+      "description": "Semantic timestamp or status divider marker inside conversation streams.",
+      "categories": [
+        "ai-elements"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -812,6 +1503,11 @@
     {
       "name": "menu",
       "type": "registry:ui",
+      "title": "Menu",
+      "description": "Menu component for angular.lk.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -825,6 +1521,11 @@
     {
       "name": "menubar",
       "type": "registry:ui",
+      "title": "Menubar",
+      "description": "Horizontal desktop menu bar (`role=\"menubar\"`) powered by `@angular/cdk/menu`.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "@angular/cdk",
         "lucide-angular"
@@ -847,8 +1548,19 @@
     {
       "name": "message",
       "type": "registry:ui",
+      "title": "Message",
+      "description": "Aligned conversation turn layout with avatar, bubble, Markdown response, toolbar, and response branches.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
       "registryDependencies": [
-        "cn"
+        "button",
+        "cn",
+        "service-ai-markdown",
+        "service-theme"
       ],
       "files": [
         {
@@ -864,6 +1576,11 @@
     {
       "name": "message-scroller",
       "type": "registry:ui",
+      "title": "Message Scroller",
+      "description": "Sticky-bottom virtual-friendly scroll viewport tailored for streaming AI messages.",
+      "categories": [
+        "ai-elements"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
@@ -895,13 +1612,73 @@
       ]
     },
     {
-      "name": "native-select",
+      "name": "mic-selector",
       "type": "registry:ui",
+      "title": "Mic Selector",
+      "description": "Searchable microphone input selector backed by navigator.mediaDevices or custom lists.",
+      "categories": [
+        "ai-elements"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
       "registryDependencies": [
-        "cn"
+        "button",
+        "cn",
+        "command",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/mic-selector/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/mic-selector/mic-selector.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "model-selector",
+      "type": "registry:ui",
+      "title": "Model Selector",
+      "description": "Searchable command dialog for selecting LLM providers and models.",
+      "categories": [
+        "ai-elements"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn",
+        "command",
+        "dialog",
+        "util-dialog-controller"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/model-selector/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/model-selector/model-selector.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "Optional wrapper providing the Shadcn chevron indicator for `<select lkNativeSelect>`.",
+      "categories": [
+        "ui"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn",
+        "util-field-context"
       ],
       "files": [
         {
@@ -917,12 +1694,18 @@
     {
       "name": "navigation-menu",
       "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "Top-level navigation menu container supporting animated shared viewport (`viewport=true`) or anchored CDK overlay popovers (`viewport=false`).",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "@angular/cdk",
         "lucide-angular"
       ],
       "registryDependencies": [
-        "cn"
+        "cn",
+        "util-overlay-positions"
       ],
       "files": [
         {
@@ -936,8 +1719,66 @@
       ]
     },
     {
+      "name": "open-in-chat",
+      "type": "registry:ui",
+      "title": "Open In Chat",
+      "description": "Dropdown launcher opening prompts in ChatGPT, Claude, Gemini, v0, or Cursor.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "@angular/cdk",
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/open-in-chat/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/open-in-chat/open-in-chat.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "package-info",
+      "type": "registry:ui",
+      "title": "Package Info",
+      "description": "Dependency change inspector displaying semver version diffs and dependency trees.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/package-info/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/package-info/package-info.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pagination",
       "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Semantic `<nav role=\"navigation\" aria-label=\"pagination\">` container.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
@@ -957,13 +1798,69 @@
       ]
     },
     {
+      "name": "persona",
+      "type": "registry:ui",
+      "title": "Persona",
+      "description": "Animated conversational voice presence orb across idle, listening, thinking, speaking, and asleep states.",
+      "categories": [
+        "ai-elements"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/persona/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/persona/persona.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "plan",
+      "type": "registry:ui",
+      "title": "Plan",
+      "description": "Collapsible execution plan card with streaming shimmer title and action slots.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "cn",
+        "collapsible"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/plan/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/plan/plan.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
+      "title": "Popover",
+      "description": "Root state coordinator for an anchored `LkPopover`.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "@angular/cdk"
       ],
       "registryDependencies": [
-        "cn"
+        "cn",
+        "util-overlay-positions"
       ],
       "files": [
         {
@@ -979,6 +1876,11 @@
     {
       "name": "progress",
       "type": "registry:ui",
+      "title": "Progress",
+      "description": "Native `<progress>`-backed progress bar with clamped percentage indicator.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -994,13 +1896,77 @@
       ]
     },
     {
-      "name": "radio-group",
+      "name": "prompt-input",
       "type": "registry:ui",
+      "title": "Prompt Input",
+      "description": "Multi-modal prompt composer with auto-growing textarea, file drag/drop/paste, and speech input.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "@angular/cdk",
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn",
+        "dropdown-menu",
+        "input-group",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/prompt-input/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/prompt-input/prompt-input.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "queue",
+      "type": "registry:ui",
+      "title": "Queue",
+      "description": "Collapsible task queue organizing pending and completed agent steps.",
+      "categories": [
+        "ai-elements"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
       "registryDependencies": [
-        "cn"
+        "button",
+        "cn",
+        "collapsible"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/queue/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/queue/queue.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Accessible radio group container wrapping native `<input type=\"radio\">` items. Supports Signal Forms (`FormValueControl`) and Reactive Forms (`ControlValueAccessor`).",
+      "categories": [
+        "ui"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn",
+        "util-field-context",
+        "util-form-control"
       ],
       "files": [
         {
@@ -1014,8 +1980,41 @@
       ]
     },
     {
+      "name": "reasoning",
+      "type": "registry:ui",
+      "title": "Reasoning",
+      "description": "Collapsible model thinking disclosure with live shimmer, duration timer, and Markdown body.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn",
+        "collapsible",
+        "message",
+        "shimmer"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/reasoning/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/reasoning/reasoning.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Individual resizable pane inside a `LkResizablePanelGroup`.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
@@ -1034,8 +2033,66 @@
       ]
     },
     {
+      "name": "sandbox",
+      "type": "registry:ui",
+      "title": "Sandbox",
+      "description": "Collapsible code-and-output sandbox container with tabbed switching.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn",
+        "collapsible",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/sandbox/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/sandbox/sandbox.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "schema-display",
+      "type": "registry:ui",
+      "title": "Schema Display",
+      "description": "Interactive API endpoint and JSON schema inspector for methods, parameters, and payloads.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn",
+        "collapsible"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/schema-display/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/schema-display/schema-display.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "scroll-area",
       "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Custom overlay scrollbar indicator synchronized with `LkScrollArea` viewport metrics.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -1053,12 +2110,19 @@
     {
       "name": "select",
       "type": "registry:ui",
+      "title": "Select",
+      "description": "Custom single-select dropdown powered by `@angular/cdk/overlay` with ARIA `listbox` semantics, keyboard navigation, and typeahead. Supports Signal Forms (`FormValueControl`) and Reactive Forms (`ControlValueAccessor`).",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "@angular/cdk",
         "lucide-angular"
       ],
       "registryDependencies": [
-        "cn"
+        "cn",
+        "util-field-context",
+        "util-form-control"
       ],
       "files": [
         {
@@ -1074,6 +2138,11 @@
     {
       "name": "separator",
       "type": "registry:ui",
+      "title": "Separator",
+      "description": "Visually or semantically separates content horizontally or vertically. When `decorative` is true (default), exposes `role=\"none\"`; otherwise `role=\"separator\"` with `aria-orientation`.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -1091,11 +2160,17 @@
     {
       "name": "sheet",
       "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Root state coordinator for an edge-anchored `LkSheet`.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
       "registryDependencies": [
-        "cn"
+        "cn",
+        "util-dialog-controller"
       ],
       "files": [
         {
@@ -1109,8 +2184,35 @@
       ]
     },
     {
+      "name": "shimmer",
+      "type": "registry:ui",
+      "title": "Shimmer",
+      "description": "Animated gradient shimmer text indicator for active thinking and streaming states.",
+      "categories": [
+        "ai-elements"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/shimmer/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/shimmer/shimmer.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Root provider for `LkSidebar` managing state, `Cmd+B`/`Ctrl+B` shortcut, `--sidebar-width` CSS variables, and `LkTooltipProvider`.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
@@ -1119,8 +2221,8 @@
         "cn",
         "input",
         "separator",
+        "service-sidebar",
         "sheet",
-        "sidebar.service",
         "skeleton",
         "tooltip"
       ],
@@ -1138,6 +2240,11 @@
     {
       "name": "skeleton",
       "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Placeholder loading block hidden from the accessibility tree (`aria-hidden=\"true\"`).",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -1155,8 +2262,15 @@
     {
       "name": "slider",
       "type": "registry:ui",
+      "title": "Slider",
+      "description": "Single-thumb and multi-thumb range slider (`number[]`) with pointer drag, track click, and full keyboard navigation.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
-        "cn"
+        "cn",
+        "util-field-context",
+        "util-form-control"
       ],
       "files": [
         {
@@ -1170,15 +2284,47 @@
       ]
     },
     {
-      "name": "sonner",
+      "name": "snippet",
       "type": "registry:ui",
+      "title": "Snippet",
+      "description": "Single-line CLI command or token snippet box with copy action.",
+      "categories": [
+        "ai-elements"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
       "registryDependencies": [
         "button",
         "cn",
-        "toast.service"
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/snippet/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/snippet/snippet.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner",
+      "description": "Top-layer toast host (`[popover=\"manual\"]` with graceful fallback) powered by `LkToastService`.",
+      "categories": [
+        "ui"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn",
+        "service-toast"
       ],
       "files": [
         {
@@ -1192,8 +2338,66 @@
       ]
     },
     {
+      "name": "sources",
+      "type": "registry:ui",
+      "title": "Sources",
+      "description": "Collapsible reference source list with safe external link validation.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn",
+        "collapsible",
+        "service-ai-markdown"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/sources/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/sources/sources.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "speech-input",
+      "type": "registry:ui",
+      "title": "Speech Input",
+      "description": "Voice dictation trigger using Web Speech API with MediaRecorder fallback.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/speech-input/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/speech-input/speech-input.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Accessible loading spinner with `role=\"status\"` and reduced-motion support.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "lucide-angular"
       ],
@@ -1212,10 +2416,95 @@
       ]
     },
     {
+      "name": "stack-trace",
+      "type": "registry:ui",
+      "title": "Stack Trace",
+      "description": "Collapsible runtime error stack trace viewer with clickable frames and internal frame filtering.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn",
+        "collapsible"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/stack-trace/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/stack-trace/stack-trace.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "subagent",
+      "type": "registry:ui",
+      "title": "Subagent",
+      "description": "Collapsible delegated subagent execution summary card.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "badge",
+        "cn",
+        "collapsible",
+        "trace"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/subagent/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/subagent/subagent.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "suggestion",
+      "type": "registry:ui",
+      "title": "Suggestion",
+      "description": "Horizontally scrollable starter prompt chips.",
+      "categories": [
+        "ai-elements"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/suggestion/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/suggestion/suggestion.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "switch",
       "type": "registry:ui",
+      "title": "Switch",
+      "description": "Accessible toggle switch using `<button type=\"button\" role=\"switch\">`. Supports Signal Forms (`FormCheckboxControl`) and Reactive Forms (`ControlValueAccessor`).",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
-        "cn"
+        "cn",
+        "util-field-context",
+        "util-form-control"
       ],
       "files": [
         {
@@ -1231,6 +2520,11 @@
     {
       "name": "table",
       "type": "registry:ui",
+      "title": "Table",
+      "description": "Table component for angular.lk.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -1248,6 +2542,11 @@
     {
       "name": "tabs",
       "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabbed content container coordinating active value, orientation, and ARIA linkage.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn"
       ],
@@ -1263,10 +2562,98 @@
       ]
     },
     {
+      "name": "task",
+      "type": "registry:ui",
+      "title": "Task",
+      "description": "Collapsible agent task progress item with inline file badges.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "cn",
+        "collapsible"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/task/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/task/task.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:ui",
+      "title": "Terminal",
+      "description": "ANSI-colored streaming terminal output viewer with copy and clear actions.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "button",
+        "cn",
+        "shimmer",
+        "util-ansi"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/terminal/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/terminal/terminal.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "test-results",
+      "type": "registry:ui",
+      "title": "Test Results",
+      "description": "Structured test runner report with pass/fail/skip summary, suite breakdown, and error traces.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "badge",
+        "cn",
+        "collapsible",
+        "progress"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/test-results/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/test-results/test-results.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Native-first textarea directive for `<textarea lkTextarea>` with optional auto-resize.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
-        "cn"
+        "cn",
+        "util-field-context"
       ],
       "files": [
         {
@@ -1282,8 +2669,15 @@
     {
       "name": "toggle",
       "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Pressable toggle button directive for `<button lkToggle>`. Supports Signal Forms (`FormCheckboxControl`) and Reactive Forms (`ControlValueAccessor`).",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
-        "cn"
+        "cn",
+        "util-field-context",
+        "util-form-control"
       ],
       "files": [
         {
@@ -1299,9 +2693,15 @@
     {
       "name": "toggle-group",
       "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Toggle group with single/multiple selection and roving tabindex keyboard navigation.",
+      "categories": [
+        "ui"
+      ],
       "registryDependencies": [
         "cn",
-        "toggle"
+        "toggle",
+        "util-form-control"
       ],
       "files": [
         {
@@ -1315,13 +2715,47 @@
       ]
     },
     {
+      "name": "tool",
+      "type": "registry:ui",
+      "title": "Tool",
+      "description": "Collapsible tool invocation card displaying lifecycle state, JSON input, and output/error slots.",
+      "categories": [
+        "ai-elements"
+      ],
+      "dependencies": [
+        "lucide-angular"
+      ],
+      "registryDependencies": [
+        "badge",
+        "cn",
+        "code-block",
+        "collapsible"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/tool/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/tool/tool.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tooltip",
       "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Optional provider configuring default `delayDuration` for descendant `LkTooltip` instances.",
+      "categories": [
+        "ui"
+      ],
       "dependencies": [
         "@angular/cdk"
       ],
       "registryDependencies": [
-        "cn"
+        "cn",
+        "util-overlay-positions"
       ],
       "files": [
         {
@@ -1335,531 +2769,108 @@
       ]
     },
     {
-      "name": "dashboard-01",
-      "type": "registry:block",
+      "name": "trace",
+      "type": "registry:ui",
+      "title": "Trace",
+      "description": "Base collapsible execution trace timeline with hierarchical step indicators.",
       "categories": [
-        "dashboard"
+        "ai-elements"
       ],
       "dependencies": [
         "lucide-angular"
       ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/dashboard-01/dashboard-01-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/dashboard-01/dashboard-01.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/dashboard-01/dashboard-01.data.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "login-01",
-      "type": "registry:block",
-      "categories": [
-        "login"
+      "registryDependencies": [
+        "cn",
+        "collapsible"
       ],
       "files": [
         {
-          "path": "projects/docs/src/app/docs/blocks/login-01/login-01-preview.component.ts",
-          "type": "registry:block"
+          "path": "projects/lk/src/lib/components/trace/index.ts",
+          "type": "registry:ui"
         },
         {
-          "path": "projects/docs/src/app/docs/blocks/login-01/login-01.component.ts",
-          "type": "registry:block"
+          "path": "projects/lk/src/lib/components/trace/trace.ts",
+          "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "login-02",
-      "type": "registry:block",
+      "name": "transcription",
+      "type": "registry:ui",
+      "title": "Transcription",
+      "description": "Time-synced clickable transcript viewer synchronized with audio playback.",
       "categories": [
-        "login"
+        "ai-elements"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "projects/lk/src/lib/components/transcription/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "projects/lk/src/lib/components/transcription/transcription.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "voice-selector",
+      "type": "registry:ui",
+      "title": "Voice Selector",
+      "description": "Searchable voice synthesis profile dialog with attributes and sample preview controls.",
+      "categories": [
+        "ai-elements"
       ],
       "dependencies": [
         "lucide-angular"
       ],
+      "registryDependencies": [
+        "button",
+        "cn",
+        "command",
+        "dialog",
+        "service-ai-markdown",
+        "util-dialog-controller"
+      ],
       "files": [
         {
-          "path": "projects/docs/src/app/docs/blocks/login-02/login-02-preview.component.ts",
-          "type": "registry:block"
+          "path": "projects/lk/src/lib/components/voice-selector/index.ts",
+          "type": "registry:ui"
         },
         {
-          "path": "projects/docs/src/app/docs/blocks/login-02/login-02.component.ts",
-          "type": "registry:block"
+          "path": "projects/lk/src/lib/components/voice-selector/voice-selector.ts",
+          "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "login-03",
-      "type": "registry:block",
+      "name": "web-preview",
+      "type": "registry:ui",
+      "title": "Web Preview",
+      "description": "Sandboxed iframe previewer with URL bar, reload controls, and console log drawer.",
       "categories": [
-        "login"
+        "ai-elements"
       ],
       "dependencies": [
         "lucide-angular"
       ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/login-03/login-03-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/login-03/login-03.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "login-04",
-      "type": "registry:block",
-      "categories": [
-        "login"
+      "registryDependencies": [
+        "button",
+        "cn",
+        "service-ai-markdown",
+        "tooltip"
       ],
       "files": [
         {
-          "path": "projects/docs/src/app/docs/blocks/login-04/login-04-preview.component.ts",
-          "type": "registry:block"
+          "path": "projects/lk/src/lib/components/web-preview/index.ts",
+          "type": "registry:ui"
         },
         {
-          "path": "projects/docs/src/app/docs/blocks/login-04/login-04.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "login-05",
-      "type": "registry:block",
-      "categories": [
-        "login"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/login-05/login-05-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/login-05/login-05.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "sidebar-01",
-      "type": "registry:block",
-      "categories": [
-        "sidebar"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-01/sidebar-01-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-01/sidebar-01.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "sidebar-02",
-      "type": "registry:block",
-      "categories": [
-        "sidebar"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-02/sidebar-02-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-02/sidebar-02.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "sidebar-03",
-      "type": "registry:block",
-      "categories": [
-        "sidebar"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-03/sidebar-03-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-03/sidebar-03.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "sidebar-04",
-      "type": "registry:block",
-      "categories": [
-        "sidebar"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-04/sidebar-04-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-04/sidebar-04.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "sidebar-05",
-      "type": "registry:block",
-      "categories": [
-        "sidebar"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-05/sidebar-05-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-05/sidebar-05.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "sidebar-06",
-      "type": "registry:block",
-      "categories": [
-        "sidebar"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-06/sidebar-06-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-06/sidebar-06.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "sidebar-07",
-      "type": "registry:block",
-      "categories": [
-        "sidebar"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-07/sidebar-07-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-07/sidebar-07.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "sidebar-08",
-      "type": "registry:block",
-      "categories": [
-        "sidebar"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-08/sidebar-08-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-08/sidebar-08.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "sidebar-09",
-      "type": "registry:block",
-      "categories": [
-        "sidebar"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-09/sidebar-09-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-09/sidebar-09.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "sidebar-10",
-      "type": "registry:block",
-      "categories": [
-        "sidebar"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-10/sidebar-10-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-10/sidebar-10.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "sidebar-11",
-      "type": "registry:block",
-      "categories": [
-        "sidebar"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-11/sidebar-11-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-11/sidebar-11.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "sidebar-12",
-      "type": "registry:block",
-      "categories": [
-        "sidebar"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-12/sidebar-12-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-12/sidebar-12.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "sidebar-13",
-      "type": "registry:block",
-      "categories": [
-        "sidebar"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-13/sidebar-13-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-13/sidebar-13.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "sidebar-14",
-      "type": "registry:block",
-      "categories": [
-        "sidebar"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-14/sidebar-14-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-14/sidebar-14.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "sidebar-15",
-      "type": "registry:block",
-      "categories": [
-        "sidebar"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-15/sidebar-15-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-15/sidebar-15.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "sidebar-16",
-      "type": "registry:block",
-      "categories": [
-        "sidebar"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-16/sidebar-16-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/sidebar-16/sidebar-16.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "signup-01",
-      "type": "registry:block",
-      "categories": [
-        "signup"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/signup-01/signup-01-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/signup-01/signup-01.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "signup-02",
-      "type": "registry:block",
-      "categories": [
-        "signup"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/signup-02/signup-02-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/signup-02/signup-02.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "signup-03",
-      "type": "registry:block",
-      "categories": [
-        "signup"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/signup-03/signup-03-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/signup-03/signup-03.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "signup-04",
-      "type": "registry:block",
-      "categories": [
-        "signup"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/signup-04/signup-04-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/signup-04/signup-04.component.ts",
-          "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "signup-05",
-      "type": "registry:block",
-      "categories": [
-        "signup"
-      ],
-      "dependencies": [
-        "lucide-angular"
-      ],
-      "files": [
-        {
-          "path": "projects/docs/src/app/docs/blocks/signup-05/signup-05-preview.component.ts",
-          "type": "registry:block"
-        },
-        {
-          "path": "projects/docs/src/app/docs/blocks/signup-05/signup-05.component.ts",
-          "type": "registry:block"
+          "path": "projects/lk/src/lib/components/web-preview/web-preview.ts",
+          "type": "registry:ui"
         }
       ]
     }

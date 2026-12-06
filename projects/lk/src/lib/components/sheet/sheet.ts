@@ -24,14 +24,16 @@ import {
 let nextSheetId = 0;
 
 export const sheetSideVariants = cva(
-  'fixed m-0 flex flex-col gap-4 bg-background p-0 text-foreground shadow-lg outline-none backdrop:bg-black/50 transition ease-in-out',
+  'fixed m-0 flex flex-col gap-4 bg-background p-0 text-foreground shadow-lg outline-none transition ease-in-out duration-300 backdrop:bg-black/50 [&:not([open])]:hidden open:animate-in',
   {
     variants: {
       side: {
-        right: 'inset-y-0 right-0 left-auto h-full max-h-none w-3/4 border-l border-border sm:max-w-sm',
-        left: 'inset-y-0 left-0 right-auto h-full max-h-none w-3/4 border-r border-border sm:max-w-sm',
-        top: 'inset-x-0 top-0 bottom-auto h-auto w-full max-w-none border-b border-border',
-        bottom: 'inset-x-0 bottom-0 top-auto h-auto w-full max-w-none border-t border-border',
+        right:
+          'inset-y-0 right-0 left-auto h-full max-h-none w-3/4 border-l border-border sm:max-w-sm open:slide-in-from-right',
+        left: 'inset-y-0 left-0 right-auto h-full max-h-none w-3/4 border-r border-border sm:max-w-sm open:slide-in-from-left',
+        top: 'inset-x-0 top-0 bottom-auto h-auto w-full max-w-none border-b border-border open:slide-in-from-top',
+        bottom:
+          'inset-x-0 bottom-0 top-auto h-auto w-full max-w-none border-t border-border open:slide-in-from-bottom',
       },
     },
     defaultVariants: {
@@ -141,21 +143,19 @@ export class LkSheetClose {
       (cancel)="onCancel($event)"
     >
       @if (ctx.open()) {
-        <div class="relative flex h-full flex-col gap-4">
-          <ng-content />
-          @if (showCloseButton()) {
-            <button
-              type="button"
-              data-slot="sheet-close"
-              aria-label="Close"
-              (click)="ctx.setOpen(false)"
-              class="absolute top-4 right-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:pointer-events-none"
-            >
-              <lucide-icon [img]="XIcon" class="size-4" aria-hidden="true" />
-              <span class="sr-only">Close</span>
-            </button>
-          }
-        </div>
+        <ng-content />
+        @if (showCloseButton()) {
+          <button
+            type="button"
+            data-slot="sheet-close"
+            aria-label="Close"
+            (click)="ctx.setOpen(false)"
+            class="absolute top-4 right-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:pointer-events-none"
+          >
+            <lucide-icon [img]="XIcon" class="size-4" aria-hidden="true" />
+            <span class="sr-only">Close</span>
+          </button>
+        }
       }
     </dialog>
   `,

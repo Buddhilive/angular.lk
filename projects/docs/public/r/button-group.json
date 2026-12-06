@@ -1,0 +1,26 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "button-group",
+  "type": "registry:ui",
+  "title": "Button Group",
+  "description": "Groups related buttons or controls with collapsed inner borders and `role=\"group\"`.",
+  "registryDependencies": [
+    "cn",
+    "separator"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/button-group/button-group.ts",
+      "type": "registry:ui",
+      "content": "import { Component, computed, input } from '@angular/core';\nimport { cn, cva, type VariantProps } from '../../utils/cn';\nimport type { SeparatorOrientation } from '../separator';\n\nexport const buttonGroupVariants = cva(\n  \"flex w-fit items-stretch has-[>[data-slot=button-group]]:gap-2 [&>*]:focus-visible:relative [&>*]:focus-visible:z-10 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-md [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1\",\n  {\n    variants: {\n      orientation: {\n        horizontal:\n          '[&>*:not(:first-child)]:rounded-l-none [&>*:not(:first-child)]:border-l-0 [&>*:not(:last-child)]:rounded-r-none',\n        vertical:\n          'flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:border-t-0 [&>*:not(:last-child)]:rounded-b-none',\n      },\n    },\n    defaultVariants: {\n      orientation: 'horizontal',\n    },\n  },\n);\n\nexport type ButtonGroupOrientation = NonNullable<\n  VariantProps<typeof buttonGroupVariants>['orientation']\n>;\n\n/**\n * Groups related buttons or controls with collapsed inner borders and `role=\"group\"`.\n */\n@Component({\n  selector: 'lk-button-group',\n  host: {\n    '[class]': 'hostClasses()',\n    role: 'group',\n    'data-slot': 'button-group',\n    '[attr.data-orientation]': 'orientation()',\n  },\n  template: '<ng-content />',\n})\nexport class LkButtonGroup {\n  readonly orientation = input<ButtonGroupOrientation>('horizontal');\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn(buttonGroupVariants({ orientation: this.orientation() }), this.class()),\n  );\n}\n\n/**\n * Static text or addon slot inside a `<lk-button-group>`.\n */\n@Component({\n  selector: 'lk-button-group-text, [lkButtonGroupText]',\n  host: {\n    '[class]': 'hostClasses()',\n  },\n  template: '<ng-content />',\n})\nexport class LkButtonGroupText {\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn(\n      \"flex items-center gap-2 rounded-md border bg-muted px-4 text-sm font-medium shadow-xs [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4\",\n      this.class(),\n    ),\n  );\n}\n\n/**\n * Visual separator between buttons inside a `<lk-button-group>`.\n */\n@Component({\n  selector: 'lk-button-group-separator',\n  host: {\n    '[class]': 'hostClasses()',\n    'data-slot': 'button-group-separator',\n    '[attr.data-orientation]': 'orientation()',\n    '[attr.role]': 'decorative() ? \"none\" : \"separator\"',\n    '[attr.aria-orientation]': 'decorative() ? null : orientation()',\n  },\n  template: '',\n})\nexport class LkButtonGroupSeparator {\n  readonly orientation = input<SeparatorOrientation>('vertical');\n  readonly decorative = input<boolean>(true);\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn(\n      'relative block shrink-0 m-0! self-stretch bg-input data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-auto data-[orientation=vertical]:w-px',\n      this.class(),\n    ),\n  );\n}\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/button-group/index.ts",
+      "type": "registry:ui",
+      "content": "export {\n  LkButtonGroup,\n  LkButtonGroupSeparator,\n  LkButtonGroupText,\n  buttonGroupVariants,\n  type ButtonGroupOrientation,\n} from './button-group';\n"
+    }
+  ],
+  "categories": [
+    "ui"
+  ]
+}

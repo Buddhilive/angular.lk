@@ -84,4 +84,20 @@ describe('LkDialog', () => {
     await fixture.whenStable();
     expect(fixture.componentInstance.open()).toBe(false);
   });
+
+  it('hides closed <dialog> and allows class="p-0" to override default p-6', async () => {
+    @Component({
+      imports: [LkDialog, LkDialogContent],
+      template: `<lk-dialog [open]="false"><lk-dialog-content class="p-0">Body</lk-dialog-content></lk-dialog>`,
+    })
+    class Host {}
+
+    const fixture = TestBed.configureTestingModule({ imports: [Host] }).createComponent(Host);
+    await fixture.whenStable();
+
+    const dialogEl = fixture.nativeElement.querySelector('dialog[data-slot="dialog-content"]') as HTMLDialogElement;
+    expect(dialogEl.className).toContain('[&:not([open])]:hidden');
+    expect(dialogEl.className).toContain('p-0');
+    expect(dialogEl.className).not.toMatch(/(?:^|\s)p-6(?:\s|$)/);
+  });
 });

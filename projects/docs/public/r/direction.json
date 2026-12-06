@@ -1,0 +1,22 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "direction",
+  "type": "registry:ui",
+  "title": "Direction",
+  "description": "Injection token providing the active `TextDirection` signal for a subtree.",
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/direction/direction.ts",
+      "type": "registry:ui",
+      "content": "import { DOCUMENT } from '@angular/common';\nimport { computed, Directive, inject, InjectionToken, input, signal, type Signal } from '@angular/core';\n\nexport type TextDirection = 'ltr' | 'rtl';\n\n/**\n * Injection token providing the active `TextDirection` signal for a subtree.\n */\nexport const LK_DIRECTION = new InjectionToken<Signal<TextDirection>>('LK_DIRECTION');\n\n/**\n * Injects the nearest ancestor `[lkDirection]` signal, falling back to `document.documentElement.dir` or `'ltr'`.\n */\nexport function injectDirection(): Signal<TextDirection> {\n  const provided = inject(LK_DIRECTION, { optional: true });\n  if (provided) {\n    return provided;\n  }\n\n  const doc = inject(DOCUMENT, { optional: true });\n  const docDir: TextDirection = doc?.documentElement?.dir === 'rtl' ? 'rtl' : 'ltr';\n  return signal<TextDirection>(docDir).asReadonly();\n}\n\n/**\n * Sets the native `dir` attribute and provides an isolated `LK_DIRECTION` signal for descendants.\n */\n@Directive({\n  selector: '[lkDirection]',\n  providers: [\n    {\n      provide: LK_DIRECTION,\n      useFactory: () => inject(LkDirection).direction,\n    },\n  ],\n  host: {\n    '[attr.dir]': 'direction()',\n  },\n})\nexport class LkDirection {\n  readonly lkDirection = input<TextDirection>('ltr');\n\n  readonly direction: Signal<TextDirection> = computed(() =>\n    this.lkDirection() === 'rtl' ? 'rtl' : 'ltr',\n  );\n}\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/direction/index.ts",
+      "type": "registry:ui",
+      "content": "export { LkDirection, LK_DIRECTION, injectDirection, type TextDirection } from './direction';\n"
+    }
+  ],
+  "categories": [
+    "ui"
+  ]
+}

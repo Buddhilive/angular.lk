@@ -97,6 +97,7 @@ export class LkMessageScrollerProvider {
       provide: LkMessageScrollerController,
       useFactory: () =>
         inject(LkMessageScrollerProvider, { optional: true })?.controller ??
+        inject(LkMessageScrollerController, { optional: true, skipSelf: true }) ??
         new LkMessageScrollerController(),
     },
   ],

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "shimmer",
+  "type": "registry:ui",
+  "title": "Shimmer",
+  "description": "Animated gradient shimmer text indicator for active thinking and streaming states.",
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/shimmer/index.ts",
+      "type": "registry:ui",
+      "content": "export * from './shimmer';\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/shimmer/shimmer.ts",
+      "type": "registry:ui",
+      "content": "import { Component, computed, input } from '@angular/core';\nimport { cn } from '../../utils/cn';\n\n/**\n * Animated shimmer text surface for streaming or pending AI status labels.\n * Respects `prefers-reduced-motion` via the `.shimmer` CSS rule.\n */\n@Component({\n  selector: 'lk-shimmer, [lkShimmer]',\n  host: {\n    'data-slot': 'shimmer',\n    '[class]': 'hostClass()',\n    '[style.animation-duration]': 'durationStyle()',\n  },\n  template: `<ng-content />`,\n})\nexport class LkShimmer {\n  readonly duration = input<number>(2);\n  readonly class = input<string>('');\n\n  protected readonly durationStyle = computed(() => `${Math.max(0.4, this.duration())}s`);\n  protected readonly hostClass = computed(() =>\n    cn('shimmer inline-block font-medium', this.class()),\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "ai-elements"
+  ]
+}

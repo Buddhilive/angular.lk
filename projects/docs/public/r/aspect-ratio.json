@@ -1,0 +1,25 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "aspect-ratio",
+  "type": "registry:ui",
+  "title": "Aspect Ratio",
+  "description": "Displays content within a desired CSS aspect ratio (defaults to `1` if omitted or invalid).",
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/aspect-ratio/aspect-ratio.ts",
+      "type": "registry:ui",
+      "content": "import { Component, computed, input } from '@angular/core';\nimport { cn } from '../../utils/cn';\n\n/**\n * Displays content within a desired CSS aspect ratio (defaults to `1` if omitted or invalid).\n */\n@Component({\n  selector: 'lk-aspect-ratio',\n  host: {\n    '[class]': 'hostClasses()',\n    'data-slot': 'aspect-ratio',\n    '[style.aspect-ratio]': 'safeRatio()',\n  },\n  template: '<ng-content />',\n})\nexport class LkAspectRatio {\n  readonly ratio = input<number>(1);\n  readonly class = input<string>('');\n\n  protected readonly safeRatio = computed(() => {\n    const value = this.ratio();\n    return Number.isFinite(value) && value > 0 ? value : 1;\n  });\n\n  protected readonly hostClasses = computed(() =>\n    cn('relative block w-full overflow-hidden', this.class()),\n  );\n}\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/aspect-ratio/index.ts",
+      "type": "registry:ui",
+      "content": "export { LkAspectRatio } from './aspect-ratio';\n"
+    }
+  ],
+  "categories": [
+    "ui"
+  ]
+}

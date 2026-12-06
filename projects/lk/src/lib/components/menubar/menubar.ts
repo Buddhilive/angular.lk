@@ -91,7 +91,7 @@ export class LkMenubarTrigger {
   readonly class = input<string>('');
   protected readonly hostClasses = computed(() =>
     cn(
-      'focus:bg-accent focus:text-accent-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground flex items-center rounded-sm px-2 py-1 text-sm font-medium outline-hidden select-none',
+      'hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground flex items-center rounded-sm px-2 py-1 text-sm font-medium outline-hidden select-none',
       this.class(),
     ),
   );

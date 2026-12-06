@@ -1,0 +1,25 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "Separator",
+  "description": "Visually or semantically separates content horizontally or vertically. When `decorative` is true (default), exposes `role=\"none\"`; otherwise `role=\"separator\"` with `aria-orientation`.",
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/separator/index.ts",
+      "type": "registry:ui",
+      "content": "export { LkSeparator, type SeparatorOrientation } from './separator';\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/separator/separator.ts",
+      "type": "registry:ui",
+      "content": "import { Component, computed, input } from '@angular/core';\nimport { cn } from '../../utils/cn';\n\nexport type SeparatorOrientation = 'horizontal' | 'vertical';\n\n/**\n * Visually or semantically separates content horizontally or vertically.\n * When `decorative` is true (default), exposes `role=\"none\"`; otherwise `role=\"separator\"` with `aria-orientation`.\n */\n@Component({\n  selector: 'lk-separator',\n  host: {\n    '[class]': 'hostClasses()',\n    'data-slot': 'separator',\n    '[attr.data-orientation]': 'orientation()',\n    '[attr.role]': 'decorative() ? \"none\" : \"separator\"',\n    '[attr.aria-orientation]': 'decorative() ? null : orientation()',\n  },\n  template: '',\n})\nexport class LkSeparator {\n  readonly orientation = input<SeparatorOrientation>('horizontal');\n  readonly decorative = input<boolean>(true);\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn(\n      'block shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px',\n      this.class(),\n    ),\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "ui"
+  ]
+}

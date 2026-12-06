@@ -97,6 +97,7 @@ export class LkSelect
   readonly listboxId = nextLkId('lk-select-listbox');
   readonly triggerEl = signal<HTMLElement | null>(null);
   readonly options = signal<readonly LkSelectOptionEntry[]>([]);
+  private readonly optionLabels = signal<Record<string, string>>({});
 
   readonly isDisabled = computed(() => this.disabled() || this.cva.cvaDisabled());
   readonly resolvedInvalid = computed(
@@ -105,7 +106,7 @@ export class LkSelect
   readonly selectedLabel = computed(() => {
     const v = this.value();
     if (v === null || v === '') return null;
-    return this.options().find((o) => o.value === v)?.label ?? v;
+    return this.options().find((o) => o.value === v)?.label ?? this.optionLabels()[v] ?? v;
   });
 
   setTriggerEl(el: HTMLElement): void {
@@ -114,6 +115,9 @@ export class LkSelect
 
   registerOption(entry: LkSelectOptionEntry): () => void {
     this.options.update((list) => [...list, entry]);
+    this.optionLabels.update((map) =>
+      map[entry.value] === entry.label ? map : { ...map, [entry.value]: entry.label },
+    );
     return () => {
       this.options.update((list) => list.filter((item) => item !== entry));
     };
@@ -261,29 +265,40 @@ export class LkSelectValue {
         [class]="panelClasses()"
         (keydown)="onListboxKeyDown($event)"
       >
-        <div
-          data-slot="select-scroll-up-button"
-          class="flex cursor-default items-center justify-center py-1 text-muted-foreground"
-          aria-hidden="true"
-        >
-          <lucide-icon [img]="chevronUpIcon" [size]="14" />
-        </div>
+        @if (canScrollUp()) {
+          <button
+            type="button"
+            tabindex="-1"
+            data-slot="select-scroll-up-button"
+            class="flex w-full cursor-default items-center justify-center py-1 text-muted-foreground hover:text-foreground"
+            aria-label="Scroll up"
+            (click)="scrollListbox(-120)"
+          >
+            <lucide-icon [img]="chevronUpIcon" [size]="14" />
+          </button>
+        }
         <div
           #listboxEl
           role="listbox"
           tabindex="-1"
           [id]="ctx.listboxId"
-          class="p-1 outline-none"
+          class="max-h-72 overflow-x-hidden overflow-y-auto p-1 outline-none"
+          (scroll)="updateScrollIndicators()"
         >
           <ng-content />
         </div>
-        <div
-          data-slot="select-scroll-down-button"
-          class="flex cursor-default items-center justify-center py-1 text-muted-foreground"
-          aria-hidden="true"
-        >
-          <lucide-icon [img]="chevronDownIcon" [size]="14" />
-        </div>
+        @if (canScrollDown()) {
+          <button
+            type="button"
+            tabindex="-1"
+            data-slot="select-scroll-down-button"
+            class="flex w-full cursor-default items-center justify-center py-1 text-muted-foreground hover:text-foreground"
+            aria-label="Scroll down"
+            (click)="scrollListbox(120)"
+          >
+            <lucide-icon [img]="chevronDownIcon" [size]="14" />
+          </button>
+        }
       </div>
     </ng-template>
   `,
@@ -303,11 +318,14 @@ export class LkSelectContent {
   private overlayRef: OverlayRef | null = null;
   private activeIndex = 0;
 
+  protected readonly canScrollUp = signal(false);
+  protected readonly canScrollDown = signal(false);
+
   readonly class = input<string>('');
 
   protected readonly panelClasses = computed(() =>
     cn(
-      'relative z-50 max-h-72 min-w-[8rem] overflow-x-hidden overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-md',
+      'relative z-50 flex min-w-[8rem] flex-col overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95',
       this.class(),
     ),
   );
@@ -327,6 +345,23 @@ export class LkSelectContent {
       this.overlayRef?.dispose();
       this.overlayRef = null;
     });
+  }
+
+  protected updateScrollIndicators(): void {
+    const el = this.listboxEl()?.nativeElement;
+    if (!el) {
+      this.canScrollUp.set(false);
+      this.canScrollDown.set(false);
+      return;
+    }
+    this.canScrollUp.set(el.scrollTop > 1);
+    this.canScrollDown.set(el.scrollTop + el.clientHeight < el.scrollHeight - 1);
+  }
+
+  protected scrollListbox(deltaY: number): void {
+    const el = this.listboxEl()?.nativeElement;
+    if (!el) return;
+    el.scrollBy({ top: deltaY, behavior: 'smooth' });
   }
 
   protected onListboxKeyDown(event: KeyboardEvent): void {
@@ -403,6 +438,9 @@ export class LkSelectContent {
       });
     }
 
+    const triggerWidth = trigger.getBoundingClientRect().width || 128;
+    this.overlayRef.updateSize({ minWidth: triggerWidth });
+
     if (!this.overlayRef.hasAttached()) {
       const portal = new TemplatePortal(this.panelTpl(), this.vcr);
       this.overlayRef.attach(portal);
@@ -415,11 +453,14 @@ export class LkSelectContent {
         } else {
           this.listboxEl()?.nativeElement.focus();
         }
+        this.updateScrollIndicators();
       });
     }
   }
 
   private detachOverlay(): void {
+    this.canScrollUp.set(false);
+    this.canScrollDown.set(false);
     if (this.overlayRef?.hasAttached()) {
       this.overlayRef.detach();
     }
@@ -510,7 +551,7 @@ export class LkSelectItem {
   protected readonly isSelected = computed(() => this.ctx.value() === this.value());
   protected readonly hostClasses = computed(() =>
     cn(
-      "relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+      "relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden select-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
       this.class(),
     ),
   );

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "kbd",
+  "type": "registry:ui",
+  "title": "Kbd",
+  "description": "Displays a keyboard shortcut key using native `<kbd>` semantics.",
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/kbd/index.ts",
+      "type": "registry:ui",
+      "content": "export { LkKbd, LkKbdGroup } from './kbd';\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/kbd/kbd.ts",
+      "type": "registry:ui",
+      "content": "import { Component, computed, Directive, input } from '@angular/core';\nimport { cn } from '../../utils/cn';\n\n/**\n * Displays a keyboard shortcut key using native `<kbd>` semantics.\n */\n@Directive({\n  selector: 'kbd[lkKbd]',\n  host: {\n    '[class]': 'hostClasses()',\n    'data-slot': 'kbd',\n  },\n})\nexport class LkKbd {\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn(\n      \"pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-sm bg-muted px-1 font-sans text-xs font-medium text-muted-foreground select-none [&_svg:not([class*='size-'])]:size-3 [[data-slot=tooltip-content]_&]:bg-background/20 [[data-slot=tooltip-content]_&]:text-background dark:[[data-slot=tooltip-content]_&]:bg-background/10\",\n      this.class(),\n    ),\n  );\n}\n\n/**\n * Groups multiple `<kbd lkKbd>` elements together.\n */\n@Component({\n  selector: 'lk-kbd-group, [lkKbdGroup]',\n  host: {\n    '[class]': 'hostClasses()',\n    'data-slot': 'kbd-group',\n  },\n  template: '<ng-content />',\n})\nexport class LkKbdGroup {\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn('inline-flex items-center gap-1', this.class()),\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "ui"
+  ]
+}

@@ -125,4 +125,42 @@ describe('LkCommand', () => {
     await fixture.whenStable();
     expect(fixture.componentInstance.open()).toBe(false);
   });
+
+  it('tracks wrapped LkCommandItem children inside LkCommandGroup via DI registration', async () => {
+    @Component({
+      selector: 'app-wrapped-item',
+      imports: [LkCommandItem],
+      template: `<lk-command-item [value]="value()">{{ value() }}</lk-command-item>`,
+    })
+    class WrappedItem {
+      readonly value = signal('gemini-pro');
+    }
+
+    @Component({
+      imports: [LkCommand, LkCommandInput, LkCommandList, LkCommandGroup, WrappedItem],
+      template: `
+        <lk-command>
+          <lk-command-input />
+          <lk-command-list>
+            <lk-command-group heading="Models">
+              <app-wrapped-item />
+            </lk-command-group>
+          </lk-command-list>
+        </lk-command>
+      `,
+    })
+    class Host {}
+
+    const fixture = TestBed.configureTestingModule({ imports: [Host] }).createComponent(Host);
+    await fixture.whenStable();
+
+    const group = fixture.nativeElement.querySelector('[data-slot="command-group"]') as HTMLElement;
+    expect(group.hidden).toBe(false);
+
+    const input = fixture.nativeElement.querySelector('input[data-slot="command-input"]') as HTMLInputElement;
+    input.value = 'nomatch';
+    input.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    expect(group.hidden).toBe(true);
+  });
 });

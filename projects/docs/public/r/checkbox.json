@@ -1,0 +1,30 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "checkbox",
+  "type": "registry:ui",
+  "title": "Checkbox",
+  "description": "Accessible native-first checkbox component supporting `checked`, `indeterminate`, Signal Forms (`FormCheckboxControl`), and Reactive Forms (`ControlValueAccessor`).",
+  "dependencies": [
+    "lucide-angular"
+  ],
+  "registryDependencies": [
+    "cn",
+    "util-field-context",
+    "util-form-control"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/checkbox/checkbox.ts",
+      "type": "registry:ui",
+      "content": "import {\n  booleanAttribute,\n  Component,\n  computed,\n  inject,\n  input,\n  model,\n} from '@angular/core';\nimport { type ControlValueAccessor } from '@angular/forms';\nimport { type FormCheckboxControl } from '@angular/forms/signals';\nimport { Check, LucideAngularModule, Minus } from 'lucide-angular';\nimport { cn } from '../../utils/cn';\nimport { LK_FIELD_CONTEXT } from '../../utils/field-context';\nimport { createCvaAdapter, nextLkId, provideValueAccessor } from '../../utils/form-control';\n\n/**\n * Accessible native-first checkbox component supporting `checked`, `indeterminate`,\n * Signal Forms (`FormCheckboxControl`), and Reactive Forms (`ControlValueAccessor`).\n */\n@Component({\n  selector: 'lk-checkbox',\n  imports: [LucideAngularModule],\n  providers: [provideValueAccessor(LkCheckbox)],\n  host: {\n    'data-slot': 'checkbox',\n    '[attr.data-state]': 'dataState()',\n    '[attr.data-disabled]': 'isDisabled() ? \"\" : null',\n    '[class]': 'hostClasses()',\n  },\n  template: `\n    <input\n      type=\"checkbox\"\n      class=\"peer absolute inset-0 m-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed\"\n      [attr.id]=\"resolvedId()\"\n      [attr.name]=\"name() || null\"\n      [checked]=\"checked()\"\n      [indeterminate]=\"indeterminate()\"\n      [disabled]=\"isDisabled()\"\n      [required]=\"required()\"\n      [attr.aria-describedby]=\"resolvedDescribedBy()\"\n      [attr.aria-invalid]=\"resolvedInvalid() ? 'true' : null\"\n      (change)=\"onNativeChange($event)\"\n      (blur)=\"onBlur()\"\n    />\n    <span\n      data-slot=\"checkbox-indicator\"\n      aria-hidden=\"true\"\n      class=\"pointer-events-none grid size-full place-content-center text-current transition-none\"\n    >\n      @if (indeterminate()) {\n        <lucide-icon [img]=\"minusIcon\" [size]=\"14\" strokeWidth=\"2.5\" aria-hidden=\"true\" />\n      } @else if (checked()) {\n        <lucide-icon [img]=\"checkIcon\" [size]=\"14\" strokeWidth=\"2.5\" aria-hidden=\"true\" />\n      }\n    </span>\n  `,\n})\nexport class LkCheckbox implements FormCheckboxControl, ControlValueAccessor {\n  private readonly fieldCtx = inject(LK_FIELD_CONTEXT, { optional: true });\n  private readonly cva = createCvaAdapter<boolean>();\n  private readonly fallbackId = nextLkId('lk-checkbox');\n\n  protected readonly checkIcon = Check;\n  protected readonly minusIcon = Minus;\n\n  readonly checked = model<boolean>(false);\n  readonly indeterminate = model<boolean>(false);\n  readonly disabled = input(false, { transform: booleanAttribute });\n  readonly required = input(false, { transform: booleanAttribute });\n  readonly invalid = input(false, { transform: booleanAttribute });\n  readonly id = input<string | undefined>(undefined);\n  readonly name = input<string>('');\n  readonly ariaDescribedBy = input<string | undefined>(undefined, { alias: 'aria-describedby' });\n  readonly class = input<string>('');\n\n  protected readonly resolvedId = computed(() => this.id() ?? this.fieldCtx?.controlId() ?? this.fallbackId);\n  protected readonly resolvedDescribedBy = computed(\n    () => this.ariaDescribedBy() ?? this.fieldCtx?.describedBy() ?? null,\n  );\n  protected readonly resolvedInvalid = computed(\n    () => this.invalid() || (this.fieldCtx?.invalid() ?? false),\n  );\n  protected readonly isDisabled = computed(() => this.disabled() || this.cva.cvaDisabled());\n  protected readonly dataState = computed(() => {\n    if (this.indeterminate()) return 'indeterminate';\n    return this.checked() ? 'checked' : 'unchecked';\n  });\n\n  protected readonly hostClasses = computed(() =>\n    cn(\n      'relative inline-flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input shadow-xs transition-shadow outline-none',\n      'has-[:focus-visible]:border-ring has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50',\n      'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',\n      'data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground',\n      'data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground',\n      'dark:bg-input/30 dark:data-[state=checked]:bg-primary dark:data-[state=indeterminate]:bg-primary',\n      this.resolvedInvalid() && 'border-destructive ring-destructive/20 dark:ring-destructive/40',\n      this.class(),\n    ),\n  );\n\n  protected onNativeChange(event: Event): void {\n    const inputEl = event.target as HTMLInputElement;\n    if (this.indeterminate()) {\n      this.indeterminate.set(false);\n    }\n    this.checked.set(inputEl.checked);\n    this.cva.onChange(inputEl.checked);\n  }\n\n  protected onBlur(): void {\n    this.cva.onTouched();\n  }\n\n  writeValue(value: boolean | null): void {\n    this.checked.set(Boolean(value));\n  }\n\n  registerOnChange(fn: (value: boolean) => void): void {\n    this.cva.registerOnChange(fn);\n  }\n\n  registerOnTouched(fn: () => void): void {\n    this.cva.registerOnTouched(fn);\n  }\n\n  setDisabledState(isDisabled: boolean): void {\n    this.cva.setDisabledState(isDisabled);\n  }\n}\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/checkbox/index.ts",
+      "type": "registry:ui",
+      "content": "export { LkCheckbox } from './checkbox';\n"
+    }
+  ],
+  "categories": [
+    "ui"
+  ]
+}

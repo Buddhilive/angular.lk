@@ -372,7 +372,7 @@ export class LkCalendar implements ControlValueAccessor, FormValueControl<Calend
       this.isSelectedSingle(cell.date) &&
         'bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground',
       (this.isRangeStart(cell.date) || this.isRangeEnd(cell.date)) &&
-        'bg-primary text-primary-foreground ring-2 ring-primary ring-offset-1 ring-offset-background',
+        'bg-primary text-primary-foreground rounded-md hover:bg-primary hover:text-primary-foreground',
       this.isRangeMiddle(cell.date) && 'rounded-none bg-accent text-accent-foreground',
       this.isDateDisabled(cell.date) &&
         'pointer-events-auto cursor-not-allowed opacity-40 hover:bg-transparent hover:text-current',

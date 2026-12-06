@@ -1,0 +1,30 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "sandbox",
+  "type": "registry:ui",
+  "title": "Sandbox",
+  "description": "Collapsible code-and-output sandbox container with tabbed switching.",
+  "dependencies": [
+    "lucide-angular"
+  ],
+  "registryDependencies": [
+    "cn",
+    "collapsible",
+    "tabs"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/sandbox/index.ts",
+      "type": "registry:ui",
+      "content": "export * from './sandbox';\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/sandbox/sandbox.ts",
+      "type": "registry:ui",
+      "content": "import { booleanAttribute, Component, computed, Directive, inject, input, model } from '@angular/core';\nimport { ChevronDownIcon, Code2Icon, LucideAngularModule } from 'lucide-angular';\nimport { cn } from '../../utils/cn';\nimport {\n  LK_COLLAPSIBLE,\n  LkCollapsibleContent,\n} from '../collapsible';\nimport {\n  LK_TABS,\n  LkTabsContent,\n  LkTabsList,\n  LkTabsTrigger,\n  type TabsActivationMode,\n  type TabsOrientation,\n} from '../tabs';\n\nlet nextSandboxTabsId = 0;\n\n/**\n * Collapsible tabbed sandbox container displaying generated code alongside execution/preview tabs.\n */\n@Component({\n  selector: 'lk-sandbox',\n  providers: [{ provide: LK_COLLAPSIBLE, useExisting: LkSandbox }],\n  host: {\n    'data-slot': 'sandbox',\n    '[attr.data-state]': 'open() ? \"open\" : \"closed\"',\n    '[class]': 'hostClass()',\n  },\n  template: `<ng-content />`,\n})\nexport class LkSandbox {\n  readonly open = model(true);\n  readonly disabled = input(false, { transform: booleanAttribute });\n  readonly class = input<string>('');\n\n  protected readonly hostClass = computed(() =>\n    cn('not-prose mb-4 block w-full overflow-hidden rounded-md border border-border bg-card', this.class()),\n  );\n\n  toggle(): void {\n    if (this.disabled()) return;\n    this.open.update((prev) => !prev);\n  }\n}\n\n@Component({\n  selector: 'lk-sandbox-header',\n  imports: [LucideAngularModule],\n  template: `\n    <button\n      type=\"button\"\n      data-slot=\"sandbox-header\"\n      [class]=\"triggerClass()\"\n      [attr.aria-expanded]=\"collapsible.open()\"\n      [attr.data-state]=\"collapsible.open() ? 'open' : 'closed'\"\n      (click)=\"collapsible.toggle()\"\n    >\n      <div class=\"flex min-w-0 items-center gap-2\">\n        <lucide-icon [img]=\"Code2Icon\" class=\"size-4 shrink-0 text-muted-foreground\" aria-hidden=\"true\" />\n        <span class=\"truncate text-sm font-medium text-foreground\">{{ title() }}</span>\n        @if (state()) {\n          <span class=\"font-mono text-xs text-muted-foreground\">· {{ state() }}</span>\n        }\n      </div>\n      <lucide-icon\n        [img]=\"ChevronDownIcon\"\n        class=\"size-4 shrink-0 text-muted-foreground transition-transform duration-200\"\n        [class.rotate-180]=\"collapsible.open()\"\n        aria-hidden=\"true\"\n      />\n    </button>\n  `,\n})\nexport class LkSandboxHeader {\n  protected readonly collapsible = inject(LK_COLLAPSIBLE);\n  protected readonly Code2Icon = Code2Icon;\n  protected readonly ChevronDownIcon = ChevronDownIcon;\n\n  readonly title = input<string>('Sandbox');\n  readonly state = input<string | undefined>(undefined);\n  readonly class = input<string>('');\n\n  protected readonly triggerClass = computed(() =>\n    cn('flex w-full items-center justify-between gap-4 p-3 text-left', this.class()),\n  );\n}\n\n@Component({\n  selector: 'lk-sandbox-content',\n  imports: [LkCollapsibleContent],\n  template: `\n    <lk-collapsible-content>\n      <div class=\"border-t border-border\">\n        <ng-content />\n      </div>\n    </lk-collapsible-content>\n  `,\n})\nexport class LkSandboxContent {}\n\n@Component({\n  selector: 'lk-sandbox-tabs',\n  providers: [{ provide: LK_TABS, useExisting: LkSandboxTabs }],\n  host: {\n    'data-slot': 'sandbox-tabs',\n    '[attr.data-orientation]': 'orientation()',\n    '[class]': 'tabsClass()',\n  },\n  template: `<ng-content />`,\n})\nexport class LkSandboxTabs {\n  readonly orientation = input<TabsOrientation>('horizontal');\n  readonly activationMode = input<TabsActivationMode>('automatic');\n  readonly value = model<string>('code');\n  readonly class = input<string>('');\n\n  readonly baseId = `lk-sandbox-tabs-${++nextSandboxTabsId}`;\n\n  protected readonly tabsClass = computed(() => cn('flex w-full flex-col gap-0', this.class()));\n\n  triggerId(val: string): string {\n    return `${this.baseId}-trigger-${val}`;\n  }\n\n  panelId(val: string): string {\n    return `${this.baseId}-panel-${val}`;\n  }\n}\n\n@Directive({\n  selector: 'lk-sandbox-tabs-bar, [lkSandboxTabsBar]',\n  host: {\n    'data-slot': 'sandbox-tabs-bar',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkSandboxTabsBar {\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() =>\n    cn('flex w-full items-center justify-between border-b border-border bg-muted/40 px-2', this.class()),\n  );\n}\n\n@Component({\n  selector: 'lk-sandbox-tabs-list',\n  imports: [LkTabsList],\n  template: `\n    <lk-tabs-list variant=\"line\" class=\"h-9 bg-transparent p-0\">\n      <ng-content />\n    </lk-tabs-list>\n  `,\n})\nexport class LkSandboxTabsList {}\n\n@Directive({\n  selector: 'button[lkSandboxTabsTrigger]',\n  hostDirectives: [\n    {\n      directive: LkTabsTrigger,\n      inputs: ['value', 'disabled'],\n    },\n  ],\n  host: {\n    'data-slot': 'sandbox-tabs-trigger',\n  },\n})\nexport class LkSandboxTabsTrigger {}\n\n@Component({\n  selector: 'lk-sandbox-tab-content',\n  imports: [LkTabsContent],\n  template: `\n    <lk-tabs-content [value]=\"value()\" [class]=\"panelClass()\">\n      <ng-content />\n    </lk-tabs-content>\n  `,\n})\nexport class LkSandboxTabContent {\n  readonly value = input.required<string>();\n  readonly class = input<string>('');\n  protected readonly panelClass = computed(() => cn('p-0', this.class()));\n}\n"
+    }
+  ],
+  "categories": [
+    "ai-elements"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "sources",
+  "type": "registry:ui",
+  "title": "Sources",
+  "description": "Collapsible reference source list with safe external link validation.",
+  "dependencies": [
+    "lucide-angular"
+  ],
+  "registryDependencies": [
+    "cn",
+    "collapsible",
+    "service-ai-markdown"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/sources/index.ts",
+      "type": "registry:ui",
+      "content": "export { LkSource, LkSources, LkSourcesContent, LkSourcesTrigger } from './sources';\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/sources/sources.ts",
+      "type": "registry:ui",
+      "content": "import { booleanAttribute, Component, computed, inject, input, model } from '@angular/core';\nimport { BookIcon, ChevronDownIcon, ExternalLinkIcon, LucideAngularModule } from 'lucide-angular';\nimport { isSafeUrl } from '../../services/ai-markdown.service';\nimport { cn } from '../../utils/cn';\nimport { LK_COLLAPSIBLE, LkCollapsibleContent } from '../collapsible';\n\n/**\n * Collapsible source citation tray for RAG / grounded AI answers.\n */\n@Component({\n  selector: 'lk-sources',\n  providers: [{ provide: LK_COLLAPSIBLE, useExisting: LkSources }],\n  host: {\n    'data-slot': 'sources',\n    '[attr.data-state]': 'open() ? \"open\" : \"closed\"',\n    '[class]': 'hostClass()',\n  },\n  template: `<ng-content />`,\n})\nexport class LkSources {\n  readonly open = model<boolean>(false);\n  readonly disabled = input(false, { transform: booleanAttribute });\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() =>\n    cn('not-prose mb-4 block text-xs text-primary', this.class()),\n  );\n\n  toggle(): void {\n    if (this.disabled()) return;\n    this.open.update((prev) => !prev);\n  }\n}\n\n@Component({\n  selector: 'lk-sources-trigger',\n  imports: [LucideAngularModule],\n  template: `\n    <button\n      type=\"button\"\n      data-slot=\"sources-trigger\"\n      [class]=\"triggerClass()\"\n      [attr.aria-expanded]=\"collapsible.open()\"\n      [attr.data-state]=\"collapsible.open() ? 'open' : 'closed'\"\n      (click)=\"collapsible.toggle()\"\n    >\n      <ng-content>\n        <span class=\"font-medium\">Used {{ count() }} {{ count() === 1 ? 'source' : 'sources' }}</span>\n        <lucide-icon [img]=\"ChevronDownIcon\" class=\"size-4\" aria-hidden=\"true\" />\n      </ng-content>\n    </button>\n  `,\n})\nexport class LkSourcesTrigger {\n  protected readonly collapsible = inject(LK_COLLAPSIBLE);\n  protected readonly ChevronDownIcon = ChevronDownIcon;\n  readonly count = input<number>(0);\n  readonly class = input<string>('');\n  protected readonly triggerClass = computed(() =>\n    cn('flex w-fit items-center gap-2 text-xs text-primary hover:underline', this.class()),\n  );\n}\n\n@Component({\n  selector: 'lk-sources-content',\n  imports: [LkCollapsibleContent],\n  template: `\n    <lk-collapsible-content>\n      <div [class]=\"contentClass()\">\n        <ng-content />\n      </div>\n    </lk-collapsible-content>\n  `,\n})\nexport class LkSourcesContent {\n  readonly class = input<string>('');\n  protected readonly contentClass = computed(() =>\n    cn('mt-3 flex w-fit flex-col gap-2', this.class()),\n  );\n}\n\n@Component({\n  selector: 'lk-source',\n  imports: [LucideAngularModule],\n  host: {\n    'data-slot': 'source',\n    class: 'block',\n  },\n  template: `\n    @if (safeHref(); as url) {\n      <a\n        [href]=\"url\"\n        target=\"_blank\"\n        rel=\"noopener noreferrer\"\n        [class]=\"linkClass()\"\n      >\n        <ng-content>\n          <lucide-icon [img]=\"BookIcon\" class=\"size-4 shrink-0\" aria-hidden=\"true\" />\n          <span class=\"font-medium\">{{ title() || url }}</span>\n          <lucide-icon [img]=\"ExternalLinkIcon\" class=\"size-3 opacity-70\" aria-hidden=\"true\" />\n        </ng-content>\n      </a>\n    } @else {\n      <span [class]=\"linkClass()\">\n        <ng-content>\n          <lucide-icon [img]=\"BookIcon\" class=\"size-4 shrink-0\" aria-hidden=\"true\" />\n          <span class=\"font-medium\">{{ title() }}</span>\n        </ng-content>\n      </span>\n    }\n  `,\n})\nexport class LkSource {\n  protected readonly BookIcon = BookIcon;\n  protected readonly ExternalLinkIcon = ExternalLinkIcon;\n\n  readonly href = input<string>('');\n  readonly title = input<string>('');\n  readonly class = input<string>('');\n\n  protected readonly safeHref = computed(() => {\n    const h = this.href().trim();\n    return h && isSafeUrl(h) ? h : null;\n  });\n\n  protected readonly linkClass = computed(() =>\n    cn('inline-flex items-center gap-2 text-xs text-primary hover:underline', this.class()),\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "ai-elements"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "collapsible",
+  "type": "registry:ui",
+  "title": "Collapsible",
+  "description": "Interactive disclosure component wrapping native `<details>` / `<summary>` with controlled `open` `model()` synchronization.",
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/collapsible/collapsible.ts",
+      "type": "registry:ui",
+      "content": "import {\n  booleanAttribute,\n  Component,\n  computed,\n  Directive,\n  inject,\n  InjectionToken,\n  input,\n  model,\n} from '@angular/core';\nimport { cn } from '../../utils/cn';\n\nexport const LK_COLLAPSIBLE = new InjectionToken<LkCollapsible>('LK_COLLAPSIBLE');\n\n/**\n * Interactive disclosure component wrapping native `<details>` / `<summary>`\n * with controlled `open` `model()` synchronization.\n */\n@Component({\n  selector: 'lk-collapsible',\n  template: `\n    <details\n      [open]=\"open()\"\n      [attr.data-state]=\"open() ? 'open' : 'closed'\"\n      [attr.data-disabled]=\"disabled() ? '' : null\"\n      (toggle)=\"onToggle($event)\"\n    >\n      <summary\n        class=\"focus-visible:border-ring focus-visible:ring-ring/50 cursor-pointer list-none rounded-md outline-none focus-visible:ring-[3px] [&::-webkit-details-marker]:hidden\"\n        (click)=\"onSummaryClick($event)\"\n      >\n        <ng-content select=\"[lkCollapsibleTrigger], lk-collapsible-trigger\" />\n      </summary>\n      <ng-content />\n    </details>\n  `,\n  providers: [{ provide: LK_COLLAPSIBLE, useExisting: LkCollapsible }],\n  host: {\n    '[class]': 'hostClasses()',\n    'data-slot': 'collapsible',\n    '[attr.data-state]': 'open() ? \"open\" : \"closed\"',\n    '[attr.data-disabled]': 'disabled() ? \"\" : null',\n  },\n})\nexport class LkCollapsible {\n  readonly open = model(false);\n  readonly disabled = input(false, { transform: booleanAttribute });\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() => cn('block', this.class()));\n\n  toggle(): void {\n    if (this.disabled()) return;\n    this.open.update((prev) => !prev);\n  }\n\n  protected onSummaryClick(event: MouseEvent): void {\n    if (this.disabled()) {\n      event.preventDefault();\n    }\n  }\n\n  protected onToggle(event: Event): void {\n    const details = event.target as HTMLDetailsElement | null;\n    if (!details) return;\n\n    if (this.disabled()) {\n      details.open = this.open();\n      return;\n    }\n\n    if (this.open() !== details.open) {\n      this.open.set(details.open);\n    }\n  }\n}\n\n/**\n * Trigger directive for `LkCollapsible`. Marks the element for projection into `<summary>`.\n */\n@Directive({\n  selector: '[lkCollapsibleTrigger], lk-collapsible-trigger',\n  host: {\n    'data-slot': 'collapsible-trigger',\n    '[attr.data-state]': 'collapsible.open() ? \"open\" : \"closed\"',\n    '[attr.aria-expanded]': 'collapsible.open()',\n    '[attr.aria-disabled]': 'collapsible.disabled() ? \"true\" : null',\n    '(click)': 'onClick($event)',\n  },\n})\nexport class LkCollapsibleTrigger {\n  protected readonly collapsible = inject(LK_COLLAPSIBLE);\n\n  protected onClick(event: MouseEvent): void {\n    const target = event.target as HTMLElement | null;\n    const interactive = target?.closest('button, a[href], input, select, textarea');\n    if (interactive && target?.closest('summary')?.contains(interactive)) {\n      event.preventDefault();\n      this.collapsible.toggle();\n    }\n  }\n}\n\n/**\n * Collapsible content container with smooth CSS grid-row transition.\n */\n@Component({\n  selector: 'lk-collapsible-content',\n  template: `\n    <div class=\"lk-disclosure-panel\" [attr.data-state]=\"collapsible.open() ? 'open' : 'closed'\">\n      <div class=\"lk-disclosure-inner\">\n        <ng-content />\n      </div>\n    </div>\n  `,\n  host: {\n    '[class]': 'hostClasses()',\n    'data-slot': 'collapsible-content',\n    '[attr.data-state]': 'collapsible.open() ? \"open\" : \"closed\"',\n  },\n})\nexport class LkCollapsibleContent {\n  protected readonly collapsible = inject(LK_COLLAPSIBLE);\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() => cn('block', this.class()));\n}\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/collapsible/index.ts",
+      "type": "registry:ui",
+      "content": "export * from './collapsible';"
+    }
+  ],
+  "categories": [
+    "ui"
+  ]
+}

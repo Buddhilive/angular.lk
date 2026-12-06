@@ -172,8 +172,6 @@ export class LkHoverCardTrigger {
         (mouseleave)="ctx.scheduleClose()"
         (focusin)="ctx.cancelClose()"
         (focusout)="ctx.scheduleClose()"
-        (focusin)="ctx.cancelClose()"
-        (focusout)="ctx.scheduleClose()"
       >
         <ng-content />
       </div>
@@ -197,7 +195,7 @@ export class LkHoverCardContent implements OnDestroy {
 
   protected readonly contentClasses = computed(() =>
     cn(
-      'z-50 w-64 rounded-md border border-border bg-popover p-4 text-popover-foreground shadow-md outline-hidden',
+      'z-50 w-64 rounded-md border border-border bg-popover p-4 text-popover-foreground shadow-md outline-hidden animate-in fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
       this.class(),
     ),
   );

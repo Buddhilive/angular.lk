@@ -68,6 +68,7 @@ describe('LkSelect', () => {
 
     expect(fixture.componentInstance.fruit()).toBe('mango');
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(trigger.textContent).toContain('Mango');
   });
 
   it('works with Reactive Forms and Signal Forms', async () => {

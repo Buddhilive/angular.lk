@@ -1,4 +1,5 @@
 export {
+  createCommandState,
   LK_COMMAND_CONTEXT,
   LkCommand,
   LkCommandDialog,

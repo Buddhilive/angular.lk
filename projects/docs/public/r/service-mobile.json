@@ -1,0 +1,17 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "service-mobile",
+  "type": "registry:service",
+  "title": "Mobile Service",
+  "description": "SSR-safe, signal-based responsive viewport service defaulting to `< 768px`.",
+  "files": [
+    {
+      "path": "projects/lk/src/lib/services/mobile.service.ts",
+      "type": "registry:service",
+      "content": "import { DOCUMENT, isPlatformBrowser } from '@angular/common';\nimport {\n  DestroyRef,\n  inject,\n  Injectable,\n  PLATFORM_ID,\n  signal,\n  type Signal,\n} from '@angular/core';\n\nexport const MOBILE_BREAKPOINT = 768;\n\n/**\n * SSR-safe, signal-based responsive viewport service defaulting to `< 768px`.\n */\n@Injectable({ providedIn: 'root' })\nexport class MobileService {\n  private readonly platformId = inject(PLATFORM_ID);\n  private readonly document = inject(DOCUMENT);\n  private readonly destroyRef = inject(DestroyRef);\n\n  readonly isMobile = this.observeBreakpoint(MOBILE_BREAKPOINT);\n\n  observeBreakpoint(maxWidthPx = MOBILE_BREAKPOINT): Signal<boolean> {\n    const state = signal(false);\n\n    if (!isPlatformBrowser(this.platformId)) {\n      return state.asReadonly();\n    }\n\n    const win = this.document.defaultView;\n    if (!win || typeof win.matchMedia !== 'function') {\n      return state.asReadonly();\n    }\n\n    const mql = win.matchMedia(`(max-width: ${maxWidthPx - 1}px)`);\n    state.set(mql.matches);\n\n    const onChange = (event: MediaQueryListEvent) => {\n      state.set(event.matches);\n    };\n\n    if (typeof mql.addEventListener === 'function') {\n      mql.addEventListener('change', onChange);\n      this.destroyRef.onDestroy(() => mql.removeEventListener('change', onChange));\n    } else if (typeof mql.addListener === 'function') {\n      mql.addListener(onChange);\n      this.destroyRef.onDestroy(() => mql.removeListener(onChange));\n    }\n\n    return state.asReadonly();\n  }\n}\n\n/**\n * Injects a reactive signal tracking whether the viewport is narrower than `breakpointPx`.\n */\nexport function injectIsMobile(breakpointPx = MOBILE_BREAKPOINT): Signal<boolean> {\n  const service = inject(MobileService);\n  return breakpointPx === MOBILE_BREAKPOINT\n    ? service.isMobile\n    : service.observeBreakpoint(breakpointPx);\n}\n"
+    }
+  ],
+  "categories": [
+    "services"
+  ]
+}

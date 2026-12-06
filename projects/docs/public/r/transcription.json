@@ -1,0 +1,25 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "transcription",
+  "type": "registry:ui",
+  "title": "Transcription",
+  "description": "Time-synced clickable transcript viewer synchronized with audio playback.",
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/transcription/index.ts",
+      "type": "registry:ui",
+      "content": "export {\n  LK_TRANSCRIPTION_CONTEXT,\n  LkTranscription,\n  LkTranscriptionSegment,\n  type LkTranscriptionContext,\n  type TranscriptionSegmentData,\n} from './transcription';\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/transcription/transcription.ts",
+      "type": "registry:ui",
+      "content": "import { Component, computed, forwardRef, inject, InjectionToken, input, output } from '@angular/core';\nimport { cn } from '../../utils/cn';\n\nexport interface TranscriptionSegmentData {\n  readonly text: string;\n  readonly startSecond: number;\n  readonly endSecond: number;\n}\n\nexport interface LkTranscriptionContext {\n  readonly currentTime: () => number;\n  readonly emitSeek: (time: number) => void;\n}\n\nexport const LK_TRANSCRIPTION_CONTEXT = new InjectionToken<LkTranscriptionContext>(\n  'LK_TRANSCRIPTION_CONTEXT',\n);\n\n/**\n * Synchronized interactive speech transcript container highlighting active spoken segments.\n */\n@Component({\n  selector: 'lk-transcription',\n  imports: [forwardRef(() => LkTranscriptionSegment)],\n  providers: [\n    {\n      provide: LK_TRANSCRIPTION_CONTEXT,\n      useFactory: () => inject(LkTranscription).context,\n    },\n  ],\n  host: {\n    'data-slot': 'transcription',\n    '[class]': 'hostClass()',\n  },\n  template: `\n    @if (segments().length > 0) {\n      @for (seg of segments(); track $index) {\n        <lk-transcription-segment\n          [segment]=\"seg\"\n          [index]=\"$index\"\n        />{{ ' ' }}\n      }\n    }\n    <ng-content />\n  `,\n})\nexport class LkTranscription {\n  readonly segments = input<readonly TranscriptionSegmentData[]>([]);\n  readonly currentTime = input<number>(0);\n  readonly class = input<string>('');\n  readonly seek = output<number>();\n\n  protected readonly hostClass = computed(() =>\n    cn('flex flex-wrap items-baseline gap-1 text-sm leading-relaxed', this.class()),\n  );\n\n  readonly context: LkTranscriptionContext = {\n    currentTime: () => this.currentTime(),\n    emitSeek: (time: number) => this.seek.emit(time),\n  };\n}\n\n@Component({\n  selector: 'lk-transcription-segment',\n  host: {\n    'data-slot': 'transcription-segment',\n    class: 'inline',\n  },\n  template: `\n    <button\n      type=\"button\"\n      [attr.data-active]=\"isActive() ? 'true' : null\"\n      [attr.data-index]=\"index()\"\n      [class]=\"buttonClass()\"\n      (click)=\"ctx.emitSeek(segment().startSecond)\"\n    >\n      {{ segment().text }}\n    </button>\n  `,\n})\nexport class LkTranscriptionSegment {\n  protected readonly ctx = inject(LK_TRANSCRIPTION_CONTEXT);\n\n  readonly segment = input.required<TranscriptionSegmentData>();\n  readonly index = input<number>(0);\n  readonly class = input<string>('');\n\n  protected readonly isActive = computed(() => {\n    const t = this.ctx.currentTime();\n    const s = this.segment();\n    return t >= s.startSecond && t < s.endSecond;\n  });\n\n  protected readonly isPast = computed(() => {\n    const t = this.ctx.currentTime();\n    return t >= this.segment().endSecond;\n  });\n\n  protected readonly buttonClass = computed(() =>\n    cn(\n      'cursor-pointer rounded-xs px-0.5 text-left transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring',\n      this.isActive() && 'bg-primary/15 font-medium text-primary',\n      !this.isActive() && this.isPast() && 'text-muted-foreground',\n      !this.isActive() && !this.isPast() && 'text-foreground/85',\n      this.class(),\n    ),\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "ai-elements"
+  ]
+}

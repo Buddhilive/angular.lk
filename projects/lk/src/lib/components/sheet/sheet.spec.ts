@@ -70,6 +70,8 @@ describe('LkSheet', () => {
     expect(fixture.componentInstance.open()).toBe(true);
     expect(dialogEl.getAttribute('data-side')).toBe('left');
     expect(dialogEl.className).toContain('left-0');
+    expect(dialogEl.className).toContain('[&:not([open])]:hidden');
+    expect(dialogEl.className).toContain('open:slide-in-from-left');
 
     const closeBtn = fixture.nativeElement.querySelector(
       'lk-sheet-footer [data-slot="sheet-close"]',

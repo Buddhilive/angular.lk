@@ -1,0 +1,17 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "util-field-context",
+  "type": "registry:lib",
+  "title": "Field Context",
+  "description": "Field Context utility helper for angular.lk.",
+  "files": [
+    {
+      "path": "projects/lk/src/lib/utils/field-context.ts",
+      "type": "registry:lib",
+      "content": "import { InjectionToken, type Signal } from '@angular/core';\n\nexport interface LkFieldContext {\n  readonly controlId: Signal<string>;\n  readonly describedBy: Signal<string | null>;\n  readonly invalid: Signal<boolean>;\n  readonly registerDescription: (id: string) => () => void;\n  readonly registerError: (id: string) => () => void;\n}\n\nexport const LK_FIELD_CONTEXT = new InjectionToken<LkFieldContext>('LK_FIELD_CONTEXT');\n"
+    }
+  ],
+  "categories": [
+    "lib"
+  ]
+}

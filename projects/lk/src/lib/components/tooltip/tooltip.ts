@@ -236,7 +236,7 @@ export class LkTooltipContent implements OnDestroy {
 
   protected readonly contentClasses = computed(() =>
     cn(
-      'relative z-50 w-fit rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background shadow-sm',
+      'relative z-50 w-fit rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background shadow-sm animate-in fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
       this.class(),
     ),
   );

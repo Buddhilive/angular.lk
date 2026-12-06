@@ -119,13 +119,13 @@ interface ThemeSwatchOption {
           <p
             class="mt-4 font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase lg:mt-0"
           >
-            Angular Layout Kit · Angular 22 · Tailwind CSS v4
+            Angular Layout Kit · Angular · Tailwind CSS v4
           </p>
 
           <h1
             class="mt-4 max-w-3xl text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.06] font-semibold tracking-tight text-foreground [text-wrap:balance]"
           >
-            Accessible UI components built for Angular 22.
+            Accessible UI components built for Angular.
           </h1>
 
           <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">

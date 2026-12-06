@@ -1,0 +1,26 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "suggestion",
+  "type": "registry:ui",
+  "title": "Suggestion",
+  "description": "Horizontally scrollable starter prompt chips.",
+  "registryDependencies": [
+    "button",
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/suggestion/index.ts",
+      "type": "registry:ui",
+      "content": "export * from './suggestion';\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/suggestion/suggestion.ts",
+      "type": "registry:ui",
+      "content": "import { computed, Directive, ElementRef, inject, input, output } from '@angular/core';\nimport { cn } from '../../utils/cn';\nimport { buttonVariants, type ButtonSize, type ButtonVariant } from '../button';\n\n/**\n * Horizontally scrollable row of one-click prompt suggestions.\n */\n@Directive({\n  selector: 'lk-suggestions, [lkSuggestions]',\n  host: {\n    'data-slot': 'suggestions',\n    role: 'group',\n    'aria-label': 'Suggested prompts',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkSuggestions {\n  readonly class = input<string>('');\n\n  protected readonly hostClass = computed(() =>\n    cn(\n      'flex w-full min-w-0 items-center gap-2 overflow-x-auto py-1 scrollbar-none',\n      this.class(),\n    ),\n  );\n}\n\n/**\n * Clickable suggestion action chip emitting its prompt text when activated.\n */\n@Directive({\n  selector: 'button[lkSuggestion], lk-suggestion',\n  host: {\n    'data-slot': 'suggestion',\n    type: 'button',\n    '[class]': 'hostClass()',\n    '(click)': 'handleClick()',\n  },\n})\nexport class LkSuggestion {\n  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);\n\n  readonly suggestion = input<string>('');\n  readonly lkSuggestion = input<string>('');\n  readonly variant = input<ButtonVariant>('outline');\n  readonly size = input<ButtonSize>('sm');\n  readonly class = input<string>('');\n\n  readonly suggestionClick = output<string>();\n\n  protected readonly hostClass = computed(() =>\n    cn(\n      buttonVariants({ variant: this.variant(), size: this.size() }),\n      'shrink-0 cursor-pointer rounded-full px-4 font-normal',\n      this.class(),\n    ),\n  );\n\n  protected handleClick(): void {\n    const text =\n      this.suggestion().trim() ||\n      this.lkSuggestion().trim() ||\n      this.el.nativeElement.textContent?.trim() ||\n      '';\n    this.suggestionClick.emit(text);\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "ai-elements"
+  ]
+}

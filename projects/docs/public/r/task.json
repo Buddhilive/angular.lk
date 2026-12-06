@@ -1,0 +1,29 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "task",
+  "type": "registry:ui",
+  "title": "Task",
+  "description": "Collapsible agent task progress item with inline file badges.",
+  "dependencies": [
+    "lucide-angular"
+  ],
+  "registryDependencies": [
+    "cn",
+    "collapsible"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/task/index.ts",
+      "type": "registry:ui",
+      "content": "export * from './task';\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/task/task.ts",
+      "type": "registry:ui",
+      "content": "import { booleanAttribute, Component, computed, Directive, inject, input, model } from '@angular/core';\nimport { ChevronDownIcon, FileIcon, LucideAngularModule, SearchIcon } from 'lucide-angular';\nimport { cn } from '../../utils/cn';\nimport {\n  LK_COLLAPSIBLE,\n  LkCollapsibleContent,\n} from '../collapsible';\n\n/**\n * Collapsible container representing a synchronous agent task and its sub-items.\n */\n@Component({\n  selector: 'lk-task',\n  providers: [{ provide: LK_COLLAPSIBLE, useExisting: LkTask }],\n  host: {\n    'data-slot': 'task',\n    '[attr.data-state]': 'open() ? \"open\" : \"closed\"',\n    '[class]': 'hostClass()',\n  },\n  template: `<ng-content />`,\n})\nexport class LkTask {\n  readonly open = model(true);\n  readonly disabled = input(false, { transform: booleanAttribute });\n  readonly class = input<string>('');\n\n  protected readonly hostClass = computed(() => cn('block w-full', this.class()));\n\n  toggle(): void {\n    if (this.disabled()) return;\n    this.open.update((prev) => !prev);\n  }\n}\n\n/**\n * Trigger header row for `LkTask`.\n */\n@Component({\n  selector: 'lk-task-trigger',\n  imports: [LucideAngularModule],\n  template: `\n    <button\n      type=\"button\"\n      data-slot=\"task-trigger\"\n      [class]=\"triggerClass()\"\n      [attr.aria-expanded]=\"collapsible.open()\"\n      [attr.data-state]=\"collapsible.open() ? 'open' : 'closed'\"\n      (click)=\"collapsible.toggle()\"\n    >\n      <ng-content>\n        <lucide-icon [img]=\"SearchIcon\" class=\"size-4 shrink-0\" aria-hidden=\"true\" />\n        <span class=\"flex-1 text-left\">{{ title() }}</span>\n        <lucide-icon\n          [img]=\"ChevronDownIcon\"\n          class=\"size-4 shrink-0 transition-transform duration-200\"\n          [class.rotate-180]=\"collapsible.open()\"\n          aria-hidden=\"true\"\n        />\n      </ng-content>\n    </button>\n  `,\n})\nexport class LkTaskTrigger {\n  protected readonly collapsible = inject(LK_COLLAPSIBLE);\n  protected readonly SearchIcon = SearchIcon;\n  protected readonly ChevronDownIcon = ChevronDownIcon;\n\n  readonly title = input<string>('Task');\n  readonly class = input<string>('');\n\n  protected readonly triggerClass = computed(() =>\n    cn(\n      'flex w-full items-center gap-2 rounded-md py-1 text-sm text-muted-foreground transition-colors hover:text-foreground',\n      this.class(),\n    ),\n  );\n}\n\n/**\n * Collapsible body holding `LkTaskItem` rows along a left border guide.\n */\n@Component({\n  selector: 'lk-task-content',\n  imports: [LkCollapsibleContent],\n  template: `\n    <lk-collapsible-content>\n      <div [class]=\"innerClass()\">\n        <ng-content />\n      </div>\n    </lk-collapsible-content>\n  `,\n})\nexport class LkTaskContent {\n  readonly class = input<string>('');\n  protected readonly innerClass = computed(() =>\n    cn('mt-2 space-y-2 border-l-2 border-muted pl-4', this.class()),\n  );\n}\n\n/**\n * Individual task execution line inside `LkTaskContent`.\n */\n@Directive({\n  selector: 'lk-task-item, [lkTaskItem]',\n  host: {\n    'data-slot': 'task-item',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkTaskItem {\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() =>\n    cn('flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground', this.class()),\n  );\n}\n\n/**\n * Inline file reference chip inside `LkTaskItem`.\n */\n@Component({\n  selector: 'lk-task-item-file, span[lkTaskItemFile]',\n  imports: [LucideAngularModule],\n  host: {\n    'data-slot': 'task-item-file',\n    '[class]': 'hostClass()',\n  },\n  template: `\n    <lucide-icon [img]=\"FileIcon\" class=\"size-3 shrink-0\" aria-hidden=\"true\" />\n    <span><ng-content /></span>\n  `,\n})\nexport class LkTaskItemFile {\n  protected readonly FileIcon = FileIcon;\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() =>\n    cn(\n      'inline-flex items-center gap-1 rounded-md border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground',\n      this.class(),\n    ),\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "ai-elements"
+  ]
+}

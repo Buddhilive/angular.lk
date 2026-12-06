@@ -24,16 +24,16 @@ import {
 let nextDrawerId = 0;
 
 export const drawerDirectionVariants = cva(
-  'group/drawer-content fixed m-0 flex h-auto flex-col bg-background p-0 text-foreground outline-none backdrop:bg-black/50',
+  'group/drawer-content fixed m-0 flex h-auto flex-col bg-background p-0 text-foreground outline-none duration-300 backdrop:bg-black/50 [&:not([open])]:hidden open:animate-in',
   {
     variants: {
       direction: {
         bottom:
-          'inset-x-0 bottom-0 top-auto mt-24 max-h-[80vh] w-full max-w-none rounded-t-lg border-t border-border',
-        top: 'inset-x-0 top-0 bottom-auto mb-24 max-h-[80vh] w-full max-w-none rounded-b-lg border-b border-border',
+          'inset-x-0 bottom-0 top-auto mt-24 max-h-[80vh] w-full max-w-none rounded-t-lg border-t border-border open:slide-in-from-bottom',
+        top: 'inset-x-0 top-0 bottom-auto mb-24 max-h-[80vh] w-full max-w-none rounded-b-lg border-b border-border open:slide-in-from-top',
         right:
-          'inset-y-0 right-0 left-auto h-full max-h-none w-3/4 border-l border-border sm:max-w-sm',
-        left: 'inset-y-0 left-0 right-auto h-full max-h-none w-3/4 border-r border-border sm:max-w-sm',
+          'inset-y-0 right-0 left-auto h-full max-h-none w-3/4 border-l border-border sm:max-w-sm open:slide-in-from-right',
+        left: 'inset-y-0 left-0 right-auto h-full max-h-none w-3/4 border-r border-border sm:max-w-sm open:slide-in-from-left',
       },
     },
     defaultVariants: {
@@ -186,6 +186,7 @@ export class LkDrawerContent implements OnDestroy {
   private readonly wasOpen = signal(false);
   private readonly dragOffset = signal(0);
   private dragging = false;
+  private activePointerId: number | null = null;
   private startX = 0;
   private startY = 0;
 
@@ -248,9 +249,15 @@ export class LkDrawerContent implements OnDestroy {
     if (target?.closest('button, a, input, textarea, select')) return;
 
     this.dragging = true;
+    this.activePointerId = event.pointerId;
     this.startX = event.clientX;
     this.startY = event.clientY;
     this.dragOffset.set(0);
+    try {
+      dialog.setPointerCapture?.(event.pointerId);
+    } catch {
+      // Ignore synthetic PointerEvent in tests
+    }
   }
 
   protected onPointerMove(event: PointerEvent): void {
@@ -268,6 +275,7 @@ export class LkDrawerContent implements OnDestroy {
   protected onPointerUp(): void {
     if (!this.dragging) return;
     this.dragging = false;
+    this.releaseCapture();
     const dialog = this.dialogRef()?.nativeElement;
     const rect = dialog?.getBoundingClientRect();
     const dir = this.ctx.direction();
@@ -285,6 +293,21 @@ export class LkDrawerContent implements OnDestroy {
   protected onPointerCancel(): void {
     this.dragging = false;
     this.dragOffset.set(0);
+    this.releaseCapture();
+  }
+
+  private releaseCapture(): void {
+    const dialog = this.dialogRef()?.nativeElement;
+    if (dialog && this.activePointerId !== null) {
+      try {
+        if (dialog.hasPointerCapture?.(this.activePointerId)) {
+          dialog.releasePointerCapture(this.activePointerId);
+        }
+      } catch {
+        // Ignore synthetic PointerEvent in tests
+      }
+    }
+    this.activePointerId = null;
   }
 }
 

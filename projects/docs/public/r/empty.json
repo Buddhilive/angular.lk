@@ -1,0 +1,25 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "empty",
+  "type": "registry:ui",
+  "title": "Empty",
+  "description": "Root container for empty-state layouts.",
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/empty/empty.ts",
+      "type": "registry:ui",
+      "content": "import { Component, computed, input } from '@angular/core';\nimport { cn, cva, type VariantProps } from '../../utils/cn';\n\nexport const emptyMediaVariants = cva(\n  'mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0',\n  {\n    variants: {\n      variant: {\n        default: 'bg-transparent',\n        icon: \"flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground [&_svg:not([class*='size-'])]:size-6\",\n      },\n    },\n    defaultVariants: {\n      variant: 'default',\n    },\n  },\n);\n\nexport type EmptyMediaVariant = NonNullable<VariantProps<typeof emptyMediaVariants>['variant']>;\n\n/**\n * Root container for empty-state layouts.\n */\n@Component({\n  selector: 'lk-empty',\n  host: {\n    '[class]': 'hostClasses()',\n    'data-slot': 'empty',\n  },\n  template: '<ng-content />',\n})\nexport class LkEmpty {\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn(\n      'flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-lg border-dashed p-6 text-center text-balance md:p-12',\n      this.class(),\n    ),\n  );\n}\n\n/**\n * Header group for empty-state media, title, and description.\n */\n@Component({\n  selector: 'lk-empty-header',\n  host: {\n    '[class]': 'hostClasses()',\n    'data-slot': 'empty-header',\n  },\n  template: '<ng-content />',\n})\nexport class LkEmptyHeader {\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn('flex max-w-sm flex-col items-center gap-2 text-center', this.class()),\n  );\n}\n\n/**\n * Icon or illustration slot inside `<lk-empty-header>`.\n */\n@Component({\n  selector: 'lk-empty-media',\n  host: {\n    '[class]': 'hostClasses()',\n    'data-slot': 'empty-icon',\n    '[attr.data-variant]': 'variant()',\n  },\n  template: '<ng-content />',\n})\nexport class LkEmptyMedia {\n  readonly variant = input<EmptyMediaVariant>('default');\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn(emptyMediaVariants({ variant: this.variant() }), this.class()),\n  );\n}\n\n/**\n * Title slot for an empty state.\n */\n@Component({\n  selector: 'lk-empty-title',\n  host: {\n    '[class]': 'hostClasses()',\n    'data-slot': 'empty-title',\n  },\n  template: '<ng-content />',\n})\nexport class LkEmptyTitle {\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn('block text-lg font-medium tracking-tight', this.class()),\n  );\n}\n\n/**\n * Description slot for an empty state.\n */\n@Component({\n  selector: 'lk-empty-description',\n  host: {\n    '[class]': 'hostClasses()',\n    'data-slot': 'empty-description',\n  },\n  template: '<ng-content />',\n})\nexport class LkEmptyDescription {\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn(\n      'block text-sm/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary',\n      this.class(),\n    ),\n  );\n}\n\n/**\n * Action/body slot for an empty state.\n */\n@Component({\n  selector: 'lk-empty-content',\n  host: {\n    '[class]': 'hostClasses()',\n    'data-slot': 'empty-content',\n  },\n  template: '<ng-content />',\n})\nexport class LkEmptyContent {\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn('flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-sm text-balance', this.class()),\n  );\n}\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/empty/index.ts",
+      "type": "registry:ui",
+      "content": "export {\n  LkEmpty,\n  LkEmptyContent,\n  LkEmptyDescription,\n  LkEmptyHeader,\n  LkEmptyMedia,\n  LkEmptyTitle,\n  emptyMediaVariants,\n  type EmptyMediaVariant,\n} from './empty';\n"
+    }
+  ],
+  "categories": [
+    "ui"
+  ]
+}

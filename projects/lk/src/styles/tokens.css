@@ -154,14 +154,14 @@
 
 .cdk-overlay-container {
   position: fixed;
-  z-index: 1000;
+  z-index: 1100;
 }
 
 .cdk-overlay-pane {
   position: absolute;
   pointer-events: auto;
   box-sizing: border-box;
-  z-index: 1000;
+  z-index: 1100;
   display: flex;
   max-width: 100%;
   max-height: 100%;
@@ -173,10 +173,252 @@
   bottom: 0;
   left: 0;
   right: 0;
-  z-index: 1000;
+  z-index: 1100;
   pointer-events: auto;
 }
 
 .cdk-overlay-transparent-backdrop {
   opacity: 0;
 }
+
+/* Smooth CSS grid-row collapse transitions for Accordion, Collapsible, and AI Elements */
+.lk-disclosure-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease,
+    visibility 200ms;
+}
+
+.lk-disclosure-panel[data-state="open"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.lk-disclosure-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lk-disclosure-panel {
+    transition: none;
+  }
+}
+
+/* Dual-theme Shiki dark-mode override */
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: transparent !important;
+}
+
+/* Entrance & exit animations (tw-animate-css compatible utilities for Tailwind v4) */
+@keyframes lk-enter {
+  from {
+    opacity: var(--lk-enter-opacity, 1);
+    transform: translate3d(
+        var(--lk-enter-translate-x, 0),
+        var(--lk-enter-translate-y, 0),
+        0
+      )
+      scale3d(
+        var(--lk-enter-scale, 1),
+        var(--lk-enter-scale, 1),
+        var(--lk-enter-scale, 1)
+      );
+  }
+}
+
+@keyframes lk-exit {
+  to {
+    opacity: var(--lk-exit-opacity, 1);
+    transform: translate3d(
+        var(--lk-exit-translate-x, 0),
+        var(--lk-exit-translate-y, 0),
+        0
+      )
+      scale3d(
+        var(--lk-exit-scale, 1),
+        var(--lk-exit-scale, 1),
+        var(--lk-exit-scale, 1)
+      );
+  }
+}
+
+@utility animate-in {
+  animation-name: lk-enter;
+  animation-duration: var(--tw-duration, 150ms);
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+  --lk-enter-opacity: initial;
+  --lk-enter-scale: initial;
+  --lk-enter-translate-x: initial;
+  --lk-enter-translate-y: initial;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility animate-out {
+  animation-name: lk-exit;
+  animation-duration: var(--tw-duration, 150ms);
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+  --lk-exit-opacity: initial;
+  --lk-exit-scale: initial;
+  --lk-exit-translate-x: initial;
+  --lk-exit-translate-y: initial;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility fade-in-0 {
+  --lk-enter-opacity: 0;
+}
+
+@utility fade-out-0 {
+  --lk-exit-opacity: 0;
+}
+
+@utility zoom-in-95 {
+  --lk-enter-scale: 0.95;
+}
+
+@utility zoom-in-90 {
+  --lk-enter-scale: 0.9;
+}
+
+@utility zoom-out-95 {
+  --lk-exit-scale: 0.95;
+}
+
+@utility slide-in-from-top-2 {
+  --lk-enter-translate-y: -0.5rem;
+}
+
+@utility slide-in-from-bottom-2 {
+  --lk-enter-translate-y: 0.5rem;
+}
+
+@utility slide-in-from-left-2 {
+  --lk-enter-translate-x: -0.5rem;
+}
+
+@utility slide-in-from-right-2 {
+  --lk-enter-translate-x: 0.5rem;
+}
+
+@utility slide-in-from-top {
+  --lk-enter-translate-y: -100%;
+}
+
+@utility slide-in-from-bottom {
+  --lk-enter-translate-y: 100%;
+}
+
+@utility slide-in-from-left {
+  --lk-enter-translate-x: -100%;
+}
+
+@utility slide-in-from-right {
+  --lk-enter-translate-x: 100%;
+}
+
+@utility slide-out-to-top-2 {
+  --lk-exit-translate-y: -0.5rem;
+}
+
+@utility slide-out-to-bottom-2 {
+  --lk-exit-translate-y: 0.5rem;
+}
+
+@utility slide-out-to-left-2 {
+  --lk-exit-translate-x: -0.5rem;
+}
+
+@utility slide-out-to-right-2 {
+  --lk-exit-translate-x: 0.5rem;
+}
+
+@utility slide-out-to-top {
+  --lk-exit-translate-y: -100%;
+}
+
+@utility slide-out-to-bottom {
+  --lk-exit-translate-y: 100%;
+}
+
+@utility slide-out-to-left {
+  --lk-exit-translate-x: -100%;
+}
+
+@utility slide-out-to-right {
+  --lk-exit-translate-x: 100%;
+}
+
+/* Scrollbar & scroll-fade utilities */
+@utility scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+@utility scrollbar-gutter-stable {
+  scrollbar-gutter: stable;
+}
+
+@utility scroll-fade-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 0.75rem,
+    #000 calc(100% - 0.75rem),
+    transparent
+  );
+}
+
+@utility scroll-fade-b {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 1rem), transparent);
+}
+
+@keyframes lk-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@utility shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--muted-foreground) 0%,
+    var(--foreground) 50%,
+    var(--muted-foreground) 100%
+  );
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: lk-shimmer 2s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background-image: none;
+    color: var(--foreground);
+  }
+}
+

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "ai-image",
+  "type": "registry:ui",
+  "title": "AI Image",
+  "description": "AI-generated image frame supporting base64 payloads, captions, and hover actions.",
+  "registryDependencies": [
+    "cn",
+    "service-ai-markdown"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/ai-image/ai-image.ts",
+      "type": "registry:ui",
+      "content": "import { Component, computed, Directive, input } from '@angular/core';\nimport { isSafeUrl } from '../../services/ai-markdown.service';\nimport { cn } from '../../utils/cn';\n\n/**\n * Generated AI image display frame supporting base64 payloads, URLs, and hover action overlays.\n */\n@Component({\n  selector: 'lk-ai-image',\n  host: {\n    'data-slot': 'ai-image',\n    '[class]': 'hostClass()',\n  },\n  template: `\n    <div class=\"relative overflow-hidden rounded-lg border border-border bg-muted/30\">\n      @if (resolvedSrc(); as imgSrc) {\n        <img\n          [src]=\"imgSrc\"\n          [alt]=\"alt()\"\n          class=\"block h-auto max-w-full object-cover\"\n          loading=\"lazy\"\n        />\n      }\n      <ng-content select=\"[lkAiImageActions], lk-ai-image-actions\" />\n    </div>\n    <ng-content select=\"[lkAiImageCaption], lk-ai-image-caption\" />\n    <ng-content />\n  `,\n})\nexport class LkAiImage {\n  readonly base64 = input<string | undefined>(undefined);\n  readonly mediaType = input<string>('image/png');\n  readonly src = input<string | undefined>(undefined);\n  readonly alt = input<string>('Generated image');\n  readonly class = input<string>('');\n\n  protected readonly hostClass = computed(() =>\n    cn('group inline-flex max-w-full flex-col gap-1.5', this.class()),\n  );\n\n  protected readonly resolvedSrc = computed(() => {\n    const rawUrl = this.src()?.trim();\n    if (rawUrl && isSafeUrl(rawUrl)) return rawUrl;\n    const b64 = this.base64()?.trim();\n    if (!b64) return null;\n    if (b64.startsWith('data:image/')) return b64;\n    const mime = /^image\\/[a-z0-9.+-]+$/i.test(this.mediaType())\n      ? this.mediaType()\n      : 'image/png';\n    return `data:${mime};base64,${b64}`;\n  });\n}\n\n@Directive({\n  selector: 'lk-ai-image-actions, [lkAiImageActions]',\n  host: {\n    'data-slot': 'ai-image-actions',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkAiImageActions {\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() =>\n    cn(\n      'absolute right-2 bottom-2 flex items-center gap-1 rounded-md bg-background/85 p-1 backdrop-blur-xs transition-opacity opacity-0 group-hover:opacity-100 focus-within:opacity-100',\n      this.class(),\n    ),\n  );\n}\n\n@Directive({\n  selector: 'lk-ai-image-caption, [lkAiImageCaption]',\n  host: {\n    'data-slot': 'ai-image-caption',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkAiImageCaption {\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() =>\n    cn('text-xs text-muted-foreground', this.class()),\n  );\n}\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/ai-image/index.ts",
+      "type": "registry:ui",
+      "content": "export { LkAiImage, LkAiImageActions, LkAiImageCaption } from './ai-image';\n"
+    }
+  ],
+  "categories": [
+    "ai-elements"
+  ]
+}

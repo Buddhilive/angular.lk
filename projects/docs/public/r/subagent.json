@@ -1,0 +1,31 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "subagent",
+  "type": "registry:ui",
+  "title": "Subagent",
+  "description": "Collapsible delegated subagent execution summary card.",
+  "dependencies": [
+    "lucide-angular"
+  ],
+  "registryDependencies": [
+    "badge",
+    "cn",
+    "collapsible",
+    "trace"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/subagent/index.ts",
+      "type": "registry:ui",
+      "content": "export * from './subagent';\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/subagent/subagent.ts",
+      "type": "registry:ui",
+      "content": "import { booleanAttribute, Component, computed, input, model } from '@angular/core';\nimport { BotIcon, LucideAngularModule } from 'lucide-angular';\nimport { cn } from '../../utils/cn';\nimport { LkBadge } from '../badge';\nimport { LK_COLLAPSIBLE } from '../collapsible';\nimport { LkTraceContent, LkTraceTrigger, type TraceStatus } from '../trace';\n\n/**\n * Nested subagent execution block built on `LkTrace` showing delegated runs and results.\n */\n@Component({\n  selector: 'lk-subagent',\n  providers: [{ provide: LK_COLLAPSIBLE, useExisting: LkSubagent }],\n  host: {\n    'data-slot': 'subagent',\n    '[attr.data-status]': 'status()',\n    '[attr.data-state]': 'open() ? \"open\" : \"closed\"',\n    '[class]': 'hostClass()',\n  },\n  template: `<ng-content />`,\n})\nexport class LkSubagent {\n  readonly open = model(false);\n  readonly status = input<TraceStatus>('complete');\n  readonly disabled = input(false, { transform: booleanAttribute });\n  readonly class = input<string>('');\n\n  protected readonly hostClass = computed(() =>\n    cn('block w-full rounded-lg border border-border bg-card/70 px-2.5 py-1.5 text-sm', this.class()),\n  );\n\n  toggle(): void {\n    if (this.disabled()) return;\n    this.open.update((prev) => !prev);\n  }\n}\n\n/**\n * Subagent trigger row displaying delegated agent name, optional model tag, and duration.\n */\n@Component({\n  selector: 'lk-subagent-trigger',\n  imports: [LkTraceTrigger, LkBadge, LucideAngularModule],\n  template: `\n    <lk-trace-trigger [status]=\"status()\" [duration]=\"duration()\">\n      <lucide-icon [img]=\"BotIcon\" class=\"size-3.5 shrink-0 text-muted-foreground\" aria-hidden=\"true\" />\n      <span class=\"truncate font-medium text-foreground\">{{ name() }}</span>\n      @if (modelName()) {\n        <lk-badge variant=\"outline\" class=\"font-mono text-[10px]\">{{ modelName() }}</lk-badge>\n      }\n      <ng-content />\n    </lk-trace-trigger>\n  `,\n})\nexport class LkSubagentTrigger {\n  protected readonly BotIcon = BotIcon;\n  readonly name = input.required<string>();\n  readonly modelName = input<string | undefined>(undefined);\n  readonly status = input<TraceStatus>('complete');\n  readonly duration = input<string | undefined>(undefined);\n}\n\n/**\n * Collapsible container for delegated subagent steps and summary output.\n */\n@Component({\n  selector: 'lk-subagent-content',\n  imports: [LkTraceContent],\n  template: `\n    <lk-trace-content [class]=\"class()\">\n      <ng-content />\n    </lk-trace-content>\n  `,\n})\nexport class LkSubagentContent {\n  readonly class = input<string>('');\n}\n"
+    }
+  ],
+  "categories": [
+    "ai-elements"
+  ]
+}

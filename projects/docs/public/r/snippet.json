@@ -1,0 +1,30 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "snippet",
+  "type": "registry:ui",
+  "title": "Snippet",
+  "description": "Single-line CLI command or token snippet box with copy action.",
+  "dependencies": [
+    "lucide-angular"
+  ],
+  "registryDependencies": [
+    "button",
+    "cn",
+    "input-group"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/snippet/index.ts",
+      "type": "registry:ui",
+      "content": "export * from './snippet';\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/snippet/snippet.ts",
+      "type": "registry:ui",
+      "content": "import { isPlatformBrowser } from '@angular/common';\nimport {\n  Component,\n  computed,\n  DestroyRef,\n  Directive,\n  ElementRef,\n  inject,\n  InjectionToken,\n  input,\n  output,\n  PLATFORM_ID,\n  signal,\n} from '@angular/core';\nimport { CheckIcon, CopyIcon, LucideAngularModule } from 'lucide-angular';\nimport { cn } from '../../utils/cn';\nimport { buttonVariants } from '../button';\nimport {\n  inputGroupButtonVariants,\n  LkInputGroup,\n  LkInputGroupAddon,\n  LkInputGroupInput,\n  LkInputGroupText,\n} from '../input-group';\n\nexport interface LkSnippetContext {\n  readonly code: () => string;\n}\n\nexport const LK_SNIPPET_CONTEXT = new InjectionToken<LkSnippetContext>('LK_SNIPPET_CONTEXT');\n\n/**\n * Single-line command or install snippet bar with prefix addon and one-click copy.\n */\n@Component({\n  selector: 'lk-snippet',\n  imports: [LkInputGroup],\n  providers: [\n    {\n      provide: LK_SNIPPET_CONTEXT,\n      useFactory: () => {\n        const host = inject(LkSnippet);\n        return { code: () => host.code() } satisfies LkSnippetContext;\n      },\n    },\n  ],\n  host: {\n    'data-slot': 'snippet',\n    '[class]': 'hostClass()',\n  },\n  template: `\n    <lk-input-group class=\"bg-card font-mono\">\n      <ng-content />\n    </lk-input-group>\n  `,\n})\nexport class LkSnippet {\n  readonly code = input.required<string>();\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() => cn('block w-full', this.class()));\n}\n\n@Directive({\n  selector: 'lk-snippet-addon, [lkSnippetAddon]',\n  hostDirectives: [\n    {\n      directive: LkInputGroupAddon,\n      inputs: ['align'],\n    },\n  ],\n  host: {\n    'data-slot': 'snippet-addon',\n  },\n})\nexport class LkSnippetAddon {}\n\n@Directive({\n  selector: 'lk-snippet-text, span[lkSnippetText]',\n  hostDirectives: [LkInputGroupText],\n  host: {\n    'data-slot': 'snippet-text',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkSnippetText {\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() => cn('font-mono text-xs', this.class()));\n}\n\n@Component({\n  selector: 'lk-snippet-input',\n  imports: [LkInputGroupInput],\n  template: `\n    <input\n      lkInputGroupInput\n      readonly\n      aria-label=\"Command snippet\"\n      class=\"font-mono text-xs\"\n      [value]=\"ctx.code()\"\n    />\n  `,\n})\nexport class LkSnippetInput {\n  protected readonly ctx = inject(LK_SNIPPET_CONTEXT);\n}\n\n@Component({\n  selector: 'button[lkSnippetCopyButton], lk-snippet-copy-button',\n  imports: [LucideAngularModule],\n  host: {\n    'data-slot': 'snippet-copy-button',\n    'data-size': 'icon-xs',\n    '[attr.type]': 'isNativeButton ? \"button\" : null',\n    '[attr.role]': 'isNativeButton ? null : \"button\"',\n    '[attr.tabindex]': 'isNativeButton ? null : \"0\"',\n    '[attr.aria-label]': 'copied() ? \"Copied\" : \"Copy snippet\"',\n    '[class]': 'hostClass()',\n    '(click)': 'copy()',\n    '(keydown.enter)': 'copy()',\n    '(keydown.space)': 'onSpace($event)',\n  },\n  template: `<lucide-icon [img]=\"copied() ? CheckIcon : CopyIcon\" class=\"size-3.5\" aria-hidden=\"true\" />`,\n})\nexport class LkSnippetCopyButton {\n  protected readonly ctx = inject(LK_SNIPPET_CONTEXT);\n  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);\n  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));\n  private readonly destroyRef = inject(DestroyRef);\n\n  protected readonly isNativeButton = this.el.nativeElement.tagName === 'BUTTON';\n  protected readonly CopyIcon = CopyIcon;\n  protected readonly CheckIcon = CheckIcon;\n\n  readonly timeout = input<number>(2000);\n  readonly class = input<string>('');\n  readonly copied = signal(false);\n  readonly copiedChange = output<boolean>();\n\n  protected readonly hostClass = computed(() =>\n    cn(\n      buttonVariants({ variant: 'ghost', size: 'default' }),\n      inputGroupButtonVariants({ size: 'icon-xs' }),\n      'mr-1.5',\n      this.class(),\n    ),\n  );\n\n  private timer: ReturnType<typeof setTimeout> | null = null;\n\n  constructor() {\n    this.destroyRef.onDestroy(() => {\n      if (this.timer !== null) clearTimeout(this.timer);\n    });\n  }\n\n  protected onSpace(event: Event): void {\n    if (!this.isNativeButton) {\n      event.preventDefault();\n      void this.copy();\n    }\n  }\n\n  protected async copy(): Promise<void> {\n    const code = this.ctx.code();\n    if (!this.isBrowser || !code) return;\n    try {\n      await navigator.clipboard?.writeText(code);\n    } catch {\n      // Clipboard may be unavailable\n    }\n    this.copied.set(true);\n    this.copiedChange.emit(true);\n    if (this.timer !== null) clearTimeout(this.timer);\n    this.timer = setTimeout(() => {\n      this.copied.set(false);\n      this.copiedChange.emit(false);\n      this.timer = null;\n    }, this.timeout());\n  }\n}\n"
+    }
+  ],
+  "categories": [
+    "ai-elements"
+  ]
+}

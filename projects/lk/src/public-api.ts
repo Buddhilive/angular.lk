@@ -2,6 +2,8 @@
 
 // Stage 0 — Core Utilities, Services, Tokens & Icons
 export * from './lib/utils/cn';
+export * from './lib/utils/ansi';
+export * from './lib/services/ai-markdown.service';
 export * from './lib/services/mobile.service';
 export * from './lib/services/theme.service';
 export * from './lib/services/sidebar.service';
@@ -77,9 +79,51 @@ export * from './lib/components/combobox';
 export * from './lib/components/command';
 export * from './lib/components/table';
 
-// Stage 6 — AI Chat UI Primitives
+// Stage 6 — AI Elements & Chat UI
+export * from './lib/components/agent';
+export * from './lib/components/ai-image';
+export * from './lib/components/artifact';
 export * from './lib/components/attachment';
+export * from './lib/components/audio-player';
 export * from './lib/components/bubble';
+export * from './lib/components/canvas';
+export * from './lib/components/chain-of-thought';
+export * from './lib/components/checkpoint';
+export * from './lib/components/code-block';
+export * from './lib/components/commit';
+export * from './lib/components/confirmation';
+export * from './lib/components/context';
+export * from './lib/components/conversation';
+export * from './lib/components/environment-variables';
+export * from './lib/components/file-tree';
+export * from './lib/components/inline-citation';
+export * from './lib/components/jsx-preview';
 export * from './lib/components/marker';
 export * from './lib/components/message';
 export * from './lib/components/message-scroller';
+export * from './lib/components/mic-selector';
+export * from './lib/components/model-selector';
+export * from './lib/components/open-in-chat';
+export * from './lib/components/package-info';
+export * from './lib/components/persona';
+export * from './lib/components/plan';
+export * from './lib/components/prompt-input';
+export * from './lib/components/queue';
+export * from './lib/components/reasoning';
+export * from './lib/components/sandbox';
+export * from './lib/components/schema-display';
+export * from './lib/components/shimmer';
+export * from './lib/components/snippet';
+export * from './lib/components/sources';
+export * from './lib/components/speech-input';
+export * from './lib/components/stack-trace';
+export * from './lib/components/subagent';
+export * from './lib/components/suggestion';
+export * from './lib/components/task';
+export * from './lib/components/terminal';
+export * from './lib/components/test-results';
+export * from './lib/components/tool';
+export * from './lib/components/trace';
+export * from './lib/components/transcription';
+export * from './lib/components/voice-selector';
+export * from './lib/components/web-preview';

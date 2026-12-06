@@ -2,11 +2,22 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
   LkMessage,
+  LkMessageAction,
+  LkMessageActions,
   LkMessageAvatar,
+  LkMessageBranch,
+  LkMessageBranchContent,
+  LkMessageBranchItem,
+  LkMessageBranchNext,
+  LkMessageBranchPage,
+  LkMessageBranchPrevious,
+  LkMessageBranchSelector,
   LkMessageContent,
   LkMessageFooter,
   LkMessageGroup,
   LkMessageHeader,
+  LkMessageResponse,
+  LkMessageToolbar,
   type MessageAlign,
 } from './message';
 
@@ -61,5 +72,66 @@ describe('LkMessage', () => {
     fixture.componentInstance.align.set('end');
     await fixture.whenStable();
     expect(message.getAttribute('data-align')).toBe('end');
+  });
+
+  it('renders LkMessageResponse markdown and cycles LkMessageBranch versions with actions', async () => {
+    @Component({
+      imports: [
+        LkMessageResponse,
+        LkMessageToolbar,
+        LkMessageActions,
+        LkMessageAction,
+        LkMessageBranch,
+        LkMessageBranchContent,
+        LkMessageBranchItem,
+        LkMessageBranchSelector,
+        LkMessageBranchPrevious,
+        LkMessageBranchNext,
+        LkMessageBranchPage,
+      ],
+      template: `
+        <lk-message-branch>
+          <lk-message-branch-content>
+            <lk-message-branch-item [index]="0">
+              <lk-message-response [content]="'**Version 1** response'" />
+            </lk-message-branch-item>
+            <lk-message-branch-item [index]="1">
+              <lk-message-response [content]="'**Version 2** response'" />
+            </lk-message-branch-item>
+          </lk-message-branch-content>
+          <lk-message-toolbar>
+            <lk-message-branch-selector>
+              <button lkMessageBranchPrevious></button>
+              <lk-message-branch-page />
+              <button lkMessageBranchNext></button>
+            </lk-message-branch-selector>
+            <lk-message-actions>
+              <button lkMessageAction tooltip="Copy">Copy</button>
+            </lk-message-actions>
+          </lk-message-toolbar>
+        </lk-message-branch>
+      `,
+    })
+    class Host {}
+
+    const fixture = TestBed.configureTestingModule({ imports: [Host] }).createComponent(Host);
+    await fixture.whenStable();
+
+    const root = fixture.nativeElement as HTMLElement;
+    const page = root.querySelector('[data-slot="message-branch-page"]') as HTMLElement;
+    const nextBtn = root.querySelector('[data-slot="message-branch-next"]') as HTMLButtonElement;
+    const items = root.querySelectorAll('[data-slot="message-branch-item"]');
+
+    expect(page.textContent?.trim()).toBe('1 of 2');
+    expect(items[0].hasAttribute('hidden')).toBe(false);
+    expect(items[1].hasAttribute('hidden')).toBe(true);
+    expect(root.textContent).toContain('Version 1');
+
+    nextBtn.click();
+    await fixture.whenStable();
+
+    expect(page.textContent?.trim()).toBe('2 of 2');
+    expect(items[0].hasAttribute('hidden')).toBe(true);
+    expect(items[1].hasAttribute('hidden')).toBe(false);
   });
 });

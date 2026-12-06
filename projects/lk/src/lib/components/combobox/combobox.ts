@@ -34,6 +34,7 @@ export interface LkComboboxContext {
   multiple: () => boolean;
   value: ReturnType<typeof model<ComboboxValue>>;
   query: ReturnType<typeof signal<string>>;
+  isFiltering: ReturnType<typeof signal<boolean>>;
   activeValue: ReturnType<typeof signal<string | null>>;
   activeId: ReturnType<typeof signal<string | null>>;
   isDisabled: () => boolean;
@@ -91,6 +92,7 @@ export class LkComboboxItem {
   );
 
   readonly matchesQuery = computed(() => {
+    if (!this.ctx.isFiltering()) return true;
     const q = this.ctx.query().trim().toLowerCase();
     if (!q) return true;
     return (
@@ -207,7 +209,7 @@ export class LkComboboxContent {
 
   protected readonly contentClass = computed(() =>
     cn(
-      'z-50 min-w-[var(--lk-cb-width,12rem)] overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md',
+      'z-50 min-w-[var(--lk-cb-width,12rem)] overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95',
       this.class(),
     ),
   );
@@ -311,6 +313,7 @@ export class LkComboboxInput {
   protected onInput(event: Event): void {
     const val = (event.target as HTMLInputElement).value;
     this.ctx.query.set(val);
+    this.ctx.isFiltering.set(true);
     if (!this.ctx.open()) {
       this.ctx.openOverlay();
     }
@@ -343,6 +346,7 @@ export class LkComboboxInput {
       case 'Escape':
         if (this.ctx.open()) {
           event.preventDefault();
+          event.stopPropagation();
           this.ctx.closeOverlay(true);
         }
         break;
@@ -402,6 +406,7 @@ export class LkCombobox implements ControlValueAccessor, FormValueControl<Combob
   readonly class = input<string>('');
 
   readonly query = signal<string>('');
+  readonly isFiltering = signal<boolean>(false);
   readonly activeValue = signal<string | null>(null);
   readonly activeId = signal<string | null>(null);
 
@@ -424,6 +429,7 @@ export class LkCombobox implements ControlValueAccessor, FormValueControl<Combob
     multiple: this.multiple,
     value: this.value,
     query: this.query,
+    isFiltering: this.isFiltering,
     activeValue: this.activeValue,
     activeId: this.activeId,
     isDisabled: () => this.isDisabled(),
@@ -486,6 +492,10 @@ export class LkCombobox implements ControlValueAccessor, FormValueControl<Combob
       minWidth: width || undefined,
     });
 
+    if (width > 0) {
+      this.overlayRef.overlayElement.style.setProperty('--lk-cb-width', `${width}px`);
+    }
+
     this.overlayRef.backdropClick().subscribe(() => this.closeOverlay(false));
     this.overlayRef.attach(new TemplatePortal(contentComp.portalTemplate(), this.vcr));
     this.open.set(true);
@@ -500,6 +510,7 @@ export class LkCombobox implements ControlValueAccessor, FormValueControl<Combob
     this.overlayRef?.dispose();
     this.overlayRef = null;
     this.open.set(false);
+    this.isFiltering.set(false);
     this.cva.onTouched();
     if (restoreFocus) {
       this.skipNextFocusOpen = true;
@@ -525,10 +536,12 @@ export class LkCombobox implements ControlValueAccessor, FormValueControl<Combob
       }
       next = current;
       this.query.set('');
+      this.isFiltering.set(false);
     } else {
       next = val;
       const matched = this.items().find((i) => i.value() === val);
       this.query.set(matched?.textLabel() ?? val);
+      this.isFiltering.set(false);
       this.closeOverlay(true);
     }
 
@@ -541,6 +554,7 @@ export class LkCombobox implements ControlValueAccessor, FormValueControl<Combob
     const next: ComboboxValue = this.multiple() ? [] : null;
     this.value.set(next);
     this.query.set('');
+    this.isFiltering.set(false);
     this.cva.onChange(next);
     this.cva.onTouched();
     this.inputEl?.focus();

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "agent",
+  "type": "registry:ui",
+  "title": "Agent",
+  "description": "Structured AI agent definition card showing model assignment, instructions, tools, and output schema.",
+  "dependencies": [
+    "lucide-angular"
+  ],
+  "registryDependencies": [
+    "badge",
+    "cn",
+    "code-block",
+    "collapsible"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/agent/agent.ts",
+      "type": "registry:ui",
+      "content": "import { Component, computed, Directive, inject, input, model } from '@angular/core';\nimport { BotIcon, ChevronDownIcon, LucideAngularModule } from 'lucide-angular';\nimport { cn } from '../../utils/cn';\nimport { LkBadge } from '../badge';\nimport { LkCodeBlock } from '../code-block';\nimport {\n  LK_COLLAPSIBLE,\n  LkCollapsible,\n  LkCollapsibleContent,\n  LkCollapsibleTrigger,\n} from '../collapsible';\n\n/**\n * Card displaying an AI agent's identity, model, instructions, registered tools, and output schema.\n */\n@Directive({\n  selector: 'lk-agent, [lkAgent]',\n  host: {\n    'data-slot': 'agent',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkAgent {\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() =>\n    cn('block w-full rounded-lg border border-border bg-card text-card-foreground text-sm', this.class()),\n  );\n}\n\n@Component({\n  selector: 'lk-agent-header',\n  imports: [LkBadge, LucideAngularModule],\n  host: {\n    'data-slot': 'agent-header',\n    '[class]': 'hostClass()',\n  },\n  template: `\n    <div class=\"flex min-w-0 items-center gap-2\">\n      <lucide-icon [img]=\"BotIcon\" class=\"size-4 shrink-0 text-muted-foreground\" aria-hidden=\"true\" />\n      <span class=\"truncate font-semibold text-foreground\">{{ name() }}</span>\n      @if (modelName()) {\n        <lk-badge variant=\"secondary\" class=\"font-mono text-xs\">{{ modelName() }}</lk-badge>\n      }\n    </div>\n    <ng-content />\n  `,\n})\nexport class LkAgentHeader {\n  protected readonly BotIcon = BotIcon;\n  readonly name = input.required<string>();\n  readonly modelName = input<string | undefined>(undefined);\n  readonly class = input<string>('');\n\n  protected readonly hostClass = computed(() =>\n    cn('flex items-center justify-between gap-2 border-b border-border px-4 py-3', this.class()),\n  );\n}\n\n@Directive({\n  selector: 'lk-agent-content, [lkAgentContent]',\n  host: {\n    'data-slot': 'agent-content',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkAgentContent {\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() => cn('block space-y-4 p-4', this.class()));\n}\n\n@Component({\n  selector: 'lk-agent-instructions',\n  host: {\n    'data-slot': 'agent-instructions',\n    '[class]': 'hostClass()',\n  },\n  template: `\n    <span class=\"text-xs font-medium text-muted-foreground\">Instructions</span>\n    <div class=\"rounded-md bg-muted/50 p-3 text-sm leading-relaxed text-muted-foreground\">\n      <ng-content />\n    </div>\n  `,\n})\nexport class LkAgentInstructions {\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() => cn('block space-y-2', this.class()));\n}\n\n@Component({\n  selector: 'lk-agent-tools',\n  host: {\n    'data-slot': 'agent-tools',\n    '[class]': 'hostClass()',\n  },\n  template: `\n    <span class=\"text-xs font-medium text-muted-foreground\">Tools</span>\n    <div class=\"space-y-1.5 rounded-md border border-border divide-y divide-border\">\n      <ng-content />\n    </div>\n  `,\n})\nexport class LkAgentTools {\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() => cn('block space-y-2', this.class()));\n}\n\n@Component({\n  selector: 'lk-agent-tool',\n  imports: [LkCollapsible, LkCollapsibleTrigger, LkCollapsibleContent, LkCodeBlock, LucideAngularModule],\n  template: `\n    <lk-collapsible [(open)]=\"open\" class=\"px-3 py-2\">\n      <div lkCollapsibleTrigger class=\"flex w-full items-center justify-between gap-2 text-left text-xs\">\n        <span class=\"truncate font-mono font-medium text-foreground\">{{ name() }}</span>\n        @if (description()) {\n          <span class=\"truncate text-muted-foreground\">{{ description() }}</span>\n        }\n        <lucide-icon\n          [img]=\"ChevronDownIcon\"\n          class=\"ml-auto size-3.5 shrink-0 text-muted-foreground transition-transform duration-200\"\n          [class.rotate-180]=\"open()\"\n          aria-hidden=\"true\"\n        />\n      </div>\n      <lk-collapsible-content class=\"pt-2\">\n        @if (schema()) {\n          <lk-code-block [code]=\"formattedSchema()\" language=\"json\" />\n        }\n        <ng-content />\n      </lk-collapsible-content>\n    </lk-collapsible>\n  `,\n})\nexport class LkAgentTool {\n  protected readonly ChevronDownIcon = ChevronDownIcon;\n  readonly name = input.required<string>();\n  readonly description = input<string | undefined>(undefined);\n  readonly schema = input<unknown>(undefined);\n  readonly open = model(false);\n\n  protected readonly formattedSchema = computed(() => {\n    const val = this.schema();\n    if (typeof val === 'string') return val;\n    try {\n      return JSON.stringify(val ?? {}, null, 2);\n    } catch {\n      return String(val);\n    }\n  });\n}\n\n@Component({\n  selector: 'lk-agent-output',\n  imports: [LkCodeBlock],\n  host: {\n    'data-slot': 'agent-output',\n    '[class]': 'hostClass()',\n  },\n  template: `\n    <span class=\"text-xs font-medium text-muted-foreground\">Output Schema</span>\n    <lk-code-block [code]=\"schema()\" [language]=\"language()\" />\n  `,\n})\nexport class LkAgentOutput {\n  readonly schema = input.required<string>();\n  readonly language = input<string>('typescript');\n  readonly class = input<string>('');\n  protected readonly hostClass = computed(() => cn('block space-y-2', this.class()));\n}\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/agent/index.ts",
+      "type": "registry:ui",
+      "content": "export * from './agent';\n"
+    }
+  ],
+  "categories": [
+    "ai-elements"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "util-overlay-positions",
+  "type": "registry:lib",
+  "title": "Overlay Positions",
+  "description": "Builds CDK `ConnectedPosition[]` ordered by preferred `side`, `align`, and `sideOffset` with automatic collision flip fallbacks.",
+  "dependencies": [
+    "@angular/cdk"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/utils/overlay-positions.ts",
+      "type": "registry:lib",
+      "content": "import { type ConnectedPosition } from '@angular/cdk/overlay';\n\nexport type OverlaySide = 'top' | 'right' | 'bottom' | 'left';\nexport type OverlayAlign = 'start' | 'center' | 'end';\n\nfunction toHorizontalAlign(align: OverlayAlign): 'start' | 'center' | 'end' {\n  return align;\n}\n\nfunction toVerticalAlign(align: OverlayAlign): 'top' | 'center' | 'bottom' {\n  if (align === 'start') return 'top';\n  if (align === 'end') return 'bottom';\n  return 'center';\n}\n\nfunction positionFor(side: OverlaySide, align: OverlayAlign, offset: number): ConnectedPosition {\n  switch (side) {\n    case 'top': {\n      const h = toHorizontalAlign(align);\n      return {\n        originX: h,\n        originY: 'top',\n        overlayX: h,\n        overlayY: 'bottom',\n        offsetY: -offset,\n      };\n    }\n    case 'bottom': {\n      const h = toHorizontalAlign(align);\n      return {\n        originX: h,\n        originY: 'bottom',\n        overlayX: h,\n        overlayY: 'top',\n        offsetY: offset,\n      };\n    }\n    case 'left': {\n      const v = toVerticalAlign(align);\n      return {\n        originX: 'start',\n        originY: v,\n        overlayX: 'end',\n        overlayY: v,\n        offsetX: -offset,\n      };\n    }\n    case 'right': {\n      const v = toVerticalAlign(align);\n      return {\n        originX: 'end',\n        originY: v,\n        overlayX: 'start',\n        overlayY: v,\n        offsetX: offset,\n      };\n    }\n  }\n}\n\nconst OPPOSITE_SIDE: Record<OverlaySide, OverlaySide> = {\n  top: 'bottom',\n  bottom: 'top',\n  left: 'right',\n  right: 'left',\n};\n\n/**\n * Builds CDK `ConnectedPosition[]` ordered by preferred `side`, `align`, and `sideOffset`\n * with automatic collision flip fallbacks.\n */\nexport function buildConnectedPositions(\n  side: OverlaySide = 'bottom',\n  align: OverlayAlign = 'center',\n  sideOffset = 4,\n): ConnectedPosition[] {\n  const opposite = OPPOSITE_SIDE[side];\n  return [\n    positionFor(side, align, sideOffset),\n    positionFor(opposite, align, sideOffset),\n    positionFor(side, 'center', sideOffset),\n    positionFor(opposite, 'center', sideOffset),\n  ];\n}\n"
+    }
+  ],
+  "categories": [
+    "lib"
+  ]
+}

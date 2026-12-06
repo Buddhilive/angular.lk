@@ -1,0 +1,25 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "card",
+  "type": "registry:ui",
+  "title": "Card",
+  "description": "Card component for angular.lk.",
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/card/card.ts",
+      "type": "registry:ui",
+      "content": "import { computed, Directive, input } from '@angular/core';\nimport { cn } from '../../utils/cn';\n\nexport type CardSize = 'default' | 'sm';\n\n@Directive({\n  selector: 'lk-card, [lkCard]',\n  host: {\n    'data-slot': 'card',\n    '[attr.data-size]': 'size()',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkCard {\n  readonly size = input<CardSize>('default');\n  readonly class = input<string>('');\n\n  protected readonly hostClass = computed(() =>\n    cn(\n      'flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm data-[size=sm]:gap-4 data-[size=sm]:py-4',\n      this.class(),\n    ),\n  );\n}\n\n@Directive({\n  selector: 'lk-card-header, [lkCardHeader]',\n  host: {\n    'data-slot': 'card-header',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkCardHeader {\n  readonly class = input<string>('');\n\n  protected readonly hostClass = computed(() =>\n    cn(\n      '@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6',\n      this.class(),\n    ),\n  );\n}\n\n@Directive({\n  selector: 'lk-card-title, [lkCardTitle]',\n  host: {\n    'data-slot': 'card-title',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkCardTitle {\n  readonly class = input<string>('');\n\n  protected readonly hostClass = computed(() => cn('leading-none font-semibold', this.class()));\n}\n\n@Directive({\n  selector: 'lk-card-description, [lkCardDescription]',\n  host: {\n    'data-slot': 'card-description',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkCardDescription {\n  readonly class = input<string>('');\n\n  protected readonly hostClass = computed(() =>\n    cn('text-sm text-muted-foreground', this.class()),\n  );\n}\n\n@Directive({\n  selector: 'lk-card-action, [lkCardAction]',\n  host: {\n    'data-slot': 'card-action',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkCardAction {\n  readonly class = input<string>('');\n\n  protected readonly hostClass = computed(() =>\n    cn('col-start-2 row-span-2 row-start-1 self-start justify-self-end', this.class()),\n  );\n}\n\n@Directive({\n  selector: 'lk-card-content, [lkCardContent]',\n  host: {\n    'data-slot': 'card-content',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkCardContent {\n  readonly class = input<string>('');\n\n  protected readonly hostClass = computed(() => cn('px-6', this.class()));\n}\n\n@Directive({\n  selector: 'lk-card-footer, [lkCardFooter]',\n  host: {\n    'data-slot': 'card-footer',\n    '[class]': 'hostClass()',\n  },\n})\nexport class LkCardFooter {\n  readonly class = input<string>('');\n\n  protected readonly hostClass = computed(() =>\n    cn('flex items-center px-6 [.border-t]:pt-6', this.class()),\n  );\n}\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/card/index.ts",
+      "type": "registry:ui",
+      "content": "export {\n  LkCard,\n  LkCardAction,\n  LkCardContent,\n  LkCardDescription,\n  LkCardFooter,\n  LkCardHeader,\n  LkCardTitle,\n  type CardSize,\n} from './card';\n"
+    }
+  ],
+  "categories": [
+    "ui"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "Accessible loading spinner with `role=\"status\"` and reduced-motion support.",
+  "dependencies": [
+    "lucide-angular"
+  ],
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "projects/lk/src/lib/components/spinner/index.ts",
+      "type": "registry:ui",
+      "content": "export { LkSpinner } from './spinner';\n"
+    },
+    {
+      "path": "projects/lk/src/lib/components/spinner/spinner.ts",
+      "type": "registry:ui",
+      "content": "import { Component, computed, input } from '@angular/core';\nimport { LoaderCircle, LucideAngularModule } from 'lucide-angular';\nimport { cn } from '../../utils/cn';\n\n/**\n * Accessible loading spinner with `role=\"status\"` and reduced-motion support.\n */\n@Component({\n  selector: 'lk-spinner',\n  imports: [LucideAngularModule],\n  host: {\n    '[class]': 'hostClasses()',\n    role: 'status',\n    '[attr.aria-label]': 'ariaLabel()',\n  },\n  template: `\n    <lucide-icon\n      [img]=\"loaderIcon\"\n      class=\"size-full\"\n      aria-hidden=\"true\"\n      focusable=\"false\"\n    />\n  `,\n})\nexport class LkSpinner {\n  protected readonly loaderIcon = LoaderCircle;\n\n  readonly ariaLabel = input<string>('Loading');\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn('inline-flex size-4 shrink-0 motion-safe:animate-spin', this.class()),\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "ui"
+  ]
+}
