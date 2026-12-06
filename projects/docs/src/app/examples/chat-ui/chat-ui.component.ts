@@ -39,7 +39,6 @@ import {
   LkMessage,
   LkMessageAction,
   LkMessageActions,
-  LkMessageAvatar,
   LkMessageBranch,
   LkMessageBranchContent,
   LkMessageBranchItem,
@@ -124,7 +123,6 @@ import { ExamplesChatStore } from './chat-ui.store';
     LkMessage,
     LkMessageAction,
     LkMessageActions,
-    LkMessageAvatar,
     LkMessageBranch,
     LkMessageBranchContent,
     LkMessageBranchItem,
@@ -246,7 +244,7 @@ import { ExamplesChatStore } from './chat-ui.store';
     <!-- Scrollable Conversation Viewport -->
     <div class="relative flex min-h-0 flex-1 flex-col overflow-hidden">
       <lk-conversation class="flex-1">
-        <lk-conversation-content class="mx-auto w-full max-w-3xl gap-6 px-2 py-6 sm:px-4">
+        <lk-conversation-content class="mx-auto w-full max-w-3xl gap-6 px-0 py-4">
           @if (store.activeThread().messages.length === 0) {
             <lk-conversation-empty-state
               class="min-h-72"
@@ -258,12 +256,7 @@ import { ExamplesChatStore } from './chat-ui.store';
               @for (msg of store.activeThread().messages; track msg.id) {
                 @if (msg.role === 'user') {
                   <lk-message align="end">
-                    <lk-message-avatar
-                      class="size-8 border border-border bg-muted text-xs font-semibold text-foreground"
-                    >
-                      You
-                    </lk-message-avatar>
-                    <lk-message-content>
+                    <lk-message-content class="gap-1.5">
                       @if (msg.attachments && msg.attachments.length > 0) {
                         <lk-attachment-group class="justify-end">
                           @for (att of msg.attachments; track att.id) {
@@ -290,19 +283,14 @@ import { ExamplesChatStore } from './chat-ui.store';
                         </lk-attachment-group>
                       }
                       <lk-bubble variant="default" align="end">
-                        <lk-bubble-content>{{ msg.content }}</lk-bubble-content>
+                        <lk-bubble-content class="px-3.5 py-2">{{ msg.content }}</lk-bubble-content>
                       </lk-bubble>
-                      <lk-message-footer>{{ msg.timestamp }}</lk-message-footer>
+                      <lk-message-footer class="px-0.5">{{ msg.timestamp }}</lk-message-footer>
                     </lk-message-content>
                   </lk-message>
                 } @else {
                   <lk-message align="start">
-                    <lk-message-avatar
-                      class="size-8 border border-border bg-primary text-xs font-semibold text-primary-foreground"
-                    >
-                      AI
-                    </lk-message-avatar>
-                    <lk-message-content>
+                    <lk-message-content class="gap-2">
                       <lk-message-header class="gap-2 px-0">
                         <span class="font-medium text-foreground">
                           {{ store.modelNameFor(msg.modelId) }}
