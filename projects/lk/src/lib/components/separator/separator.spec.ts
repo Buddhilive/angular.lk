@@ -43,5 +43,28 @@ describe('LkSeparator', () => {
     expect(el.getAttribute('aria-orientation')).toBe('vertical');
     expect(el.getAttribute('data-orientation')).toBe('vertical');
     expect(el.className).toContain('my-4');
+    expect(el.className).toContain('h-full');
+    expect(el.className).toContain('w-px');
+  });
+
+  it('allows custom height classes like h-4 to override default vertical height', async () => {
+    @Component({
+      imports: [LkSeparator],
+      template: `<lk-separator orientation="vertical" class="mr-2 h-4" />`,
+    })
+    class TestHost {}
+
+    const fixture = TestBed.configureTestingModule({
+      imports: [TestHost],
+    }).createComponent(TestHost);
+    await fixture.whenStable();
+
+    const el = fixture.nativeElement.querySelector('lk-separator') as HTMLElement;
+    const classes = el.className.split(/\s+/);
+    expect(classes).toContain('w-px');
+    expect(classes).toContain('mr-2');
+    expect(classes).toContain('h-4');
+    expect(classes).not.toContain('h-full');
+    expect(classes).not.toContain('data-[orientation=vertical]:h-full');
   });
 });

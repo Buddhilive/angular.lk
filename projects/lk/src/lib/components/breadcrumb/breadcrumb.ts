@@ -102,11 +102,12 @@ export class LkBreadcrumbPage {
   imports: [LucideAngularModule],
   template: `
     <span class="contents empty:hidden"><ng-content /></span>
-    <lucide-icon
-      [img]="ChevronRight"
+    <span
       aria-hidden="true"
-      class="hidden size-3.5 [[data-slot=breadcrumb-separator]>span:empty+&]:inline-flex"
-    />
+      class="hidden items-center justify-center [[data-slot=breadcrumb-separator]>span:empty+&]:flex"
+    >
+      <lucide-icon [img]="ChevronRight" [size]="14" class="block size-3.5" aria-hidden="true" />
+    </span>
   `,
   host: {
     role: 'presentation',
@@ -119,7 +120,7 @@ export class LkBreadcrumbSeparator {
   protected readonly ChevronRight = ChevronRight;
   readonly class = input<string>('');
   protected readonly hostClasses = computed(() =>
-    cn('inline-flex items-center [&>svg]:size-3.5', this.class()),
+    cn('inline-flex items-center [&_svg]:size-3.5', this.class()),
   );
 }
 

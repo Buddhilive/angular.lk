@@ -57,6 +57,17 @@ describe('LkBreadcrumb', () => {
     ) as HTMLElement[];
     expect(separators).toHaveLength(2);
     expect(separators[0].getAttribute('aria-hidden')).toBe('true');
+
+    const defaultContentSpan = separators[0].querySelector('span.contents') as HTMLElement;
+    expect(defaultContentSpan.matches(':empty')).toBe(true);
+    const defaultSvg = separators[0].querySelector('svg') as SVGElement;
+    expect(defaultSvg).toBeTruthy();
+    expect(defaultSvg.classList.contains('hidden')).toBe(false);
+    expect(defaultSvg.getAttribute('width')).toBe('14');
+    expect(defaultSvg.getAttribute('height')).toBe('14');
+
+    const customContentSpan = separators[1].querySelector('span.contents') as HTMLElement;
+    expect(customContentSpan.matches(':empty')).toBe(false);
     expect(separators[1].textContent).toContain('/');
 
     const ellipsis = fixture.nativeElement.querySelector(
