@@ -51,7 +51,7 @@ export function formatAddCommand(items: string[], cwd: string): string {
   const pm = getPackageManager(cwd);
   const runner =
     pm === 'pnpm' ? 'pnpm dlx' : pm === 'bun' ? 'bunx' : pm === 'yarn' ? 'yarn dlx' : 'npx';
-  return `${runner} angular-lk add ${items.join(' ')}`;
+  return `${runner} @buddhilive/cli add ${items.join(' ')}`;
 }
 
 export const AUDIT_CHECKLIST = dedent`

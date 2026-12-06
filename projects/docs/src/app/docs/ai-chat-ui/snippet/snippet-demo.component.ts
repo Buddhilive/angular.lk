@@ -12,7 +12,7 @@ import {
   imports: [LkSnippet, LkSnippetAddon, LkSnippetText, LkSnippetInput, LkSnippetCopyButton],
   template: `
     <div class="flex w-full max-w-lg flex-col gap-3">
-      <lk-snippet code="npx @angular-lk/cli add conversation prompt-input">
+      <lk-snippet code="npx @buddhilive/cli add conversation prompt-input">
         <lk-snippet-addon>
           <span lkSnippetText>$</span>
         </lk-snippet-addon>

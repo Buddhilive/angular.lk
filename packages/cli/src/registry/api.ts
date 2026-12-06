@@ -131,7 +131,7 @@ export async function fetchRegistryItem(
     const parsed = parseNamespace(itemOrUrl)!;
     const registryEntry = config?.registries?.[parsed.namespace];
     if (!registryEntry) {
-      if (parsed.namespace === '@angular-lk') {
+      if (parsed.namespace === '@buddhilive' || parsed.namespace === '@angular-lk') {
         const base = getDefaultRegistryUrl().replace(/\/$/, '');
         targetUrl = isUrl(base)
           ? `${base}/${parsed.name}.json`
@@ -179,7 +179,7 @@ export async function fetchRegistryIndex(
   let indexUrl: string;
   let headers: Record<string, string> | undefined;
 
-  if (!registryBaseOrNamespace || registryBaseOrNamespace === '@angular-lk') {
+  if (!registryBaseOrNamespace || registryBaseOrNamespace === '@buddhilive' || registryBaseOrNamespace === '@angular-lk') {
     const base = getDefaultRegistryUrl().replace(/\/$/, '');
     indexUrl = isUrl(base) ? `${base}/index.json` : path.join(base, 'index.json');
   } else if (registryBaseOrNamespace.startsWith('@') && config?.registries?.[registryBaseOrNamespace]) {

@@ -1,6 +1,13 @@
-# `@angular-lk/cli`
+# `@buddhilive/cli`
 
 Shadcn-style CLI (`lk` / `angular-lk`) and registry tooling for Angular Layout Kit (`angular.lk`).
+
+## Usage
+
+```bash
+npx @buddhilive/cli init
+npx @buddhilive/cli add button card dialog
+```
 
 ## Commands
 

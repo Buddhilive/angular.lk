@@ -175,6 +175,43 @@ function extractFirstJsdocSummary(filePath) {
   return cleaned || undefined;
 }
 
+function extractExportedSymbols(filePath) {
+  const source = readFileSync(filePath, 'utf8');
+  const symbols = new Set();
+  const declRegex = /export\s+(?:declare\s+)?(?:abstract\s+)?(?:class|function|const|let|var|type|interface|enum)\s+([A-Za-z0-9_]+)/g;
+  let match;
+  while ((match = declRegex.exec(source)) !== null) {
+    symbols.add(match[1]);
+  }
+  const braceRegex = /export\s+(?:type\s+)?\{([^}]+)\}/g;
+  while ((match = braceRegex.exec(source)) !== null) {
+    for (const part of match[1].split(',')) {
+      const cleaned = part.replace(/^\s*type\s+/, '').trim();
+      if (!cleaned) continue;
+      const asMatch = cleaned.match(/\s+as\s+([A-Za-z0-9_]+)$/);
+      symbols.add(asMatch ? asMatch[1] : cleaned);
+    }
+  }
+  return symbols;
+}
+
+function extractNamedImports(filePath, targetSpecifiers) {
+  const source = readFileSync(filePath, 'utf8');
+  const imported = [];
+  const regex = /import\s+(?:type\s+)?\{([\s\S]*?)\}\s+from\s+['"]([^'"]+)['"]/g;
+  let match;
+  while ((match = regex.exec(source)) !== null) {
+    if (!targetSpecifiers.has(match[2])) continue;
+    for (const part of match[1].split(',')) {
+      const cleaned = part.replace(/^\s*type\s+/, '').trim();
+      if (!cleaned) continue;
+      const orig = cleaned.split(/\s+as\s+/)[0].trim();
+      if (orig) imported.push(orig);
+    }
+  }
+  return imported;
+}
+
 function buildRegistry() {
   const items = [];
   const validItemNames = new Set();
@@ -372,6 +409,132 @@ function buildRegistry() {
         type: 'registry:ui',
       })),
     });
+  }
+
+  // Build symbol -> registry item lookup from all library items
+  const symbolToItem = new Map();
+  for (const item of items) {
+    for (const f of item.files) {
+      const abs = path.join(rootDir, f.path);
+      if (!abs.endsWith('.ts')) continue;
+      for (const sym of extractExportedSymbols(abs)) {
+        if (!symbolToItem.has(sym)) {
+          symbolToItem.set(sym, item.name);
+        }
+      }
+    }
+  }
+
+  // 5. Blocks (registry:block)
+  const blocksDir = path.join(rootDir, 'projects', 'docs', 'src', 'app', 'docs', 'blocks');
+  const sharedSidebarData = path.join(blocksDir, 'shared', 'sidebar-data.ts');
+  if (existsSync(sharedSidebarData)) {
+    validItemNames.add('shared-sidebar-data');
+    items.push({
+      name: 'shared-sidebar-data',
+      type: 'registry:block',
+      title: 'Shared Sidebar Data',
+      description: 'Shared navigation data model and sample items used by dashboard and sidebar blocks.',
+      categories: ['blocks'],
+      files: [
+        {
+          path: path.relative(rootDir, sharedSidebarData).replace(/\\/g, '/'),
+          type: 'registry:block',
+        },
+      ],
+    });
+  }
+
+  if (existsSync(blocksDir)) {
+    const blockDirs = readdirSync(blocksDir)
+      .filter((entry) => entry !== 'shared' && statSync(path.join(blocksDir, entry)).isDirectory())
+      .sort();
+
+    for (const name of blockDirs) {
+      validItemNames.add(name);
+    }
+
+    for (const name of blockDirs) {
+      const dir = path.join(blocksDir, name);
+      const files = collectFiles(dir).filter((abs) => {
+        const base = path.basename(abs);
+        return base !== 'ng-doc.page.ts' && !base.endsWith('-preview.component.ts');
+      });
+      if (files.length === 0) continue;
+
+      const dependencies = new Set();
+      const registryDependencies = new Set();
+
+      for (const abs of files) {
+        const specifiers = parseImports(abs);
+        for (const spec of specifiers) {
+          if (!spec.startsWith('.')) {
+            const pkg = normalizePkgName(spec);
+            if (EXTERNAL_NPM_PACKAGES.has(pkg)) dependencies.add(pkg);
+          } else {
+            const resolved = path.resolve(path.dirname(abs), spec);
+            if (resolved.replace(/\\/g, '/').endsWith('/shared/sidebar-data')) {
+              registryDependencies.add('shared-sidebar-data');
+            }
+          }
+        }
+        for (const sym of extractNamedImports(abs, new Set(['lk', '@buddhilive/lk']))) {
+          const itemName = symbolToItem.get(sym);
+          if (itemName && itemName !== name) {
+            registryDependencies.add(itemName);
+          }
+        }
+      }
+
+      const group = name.split('-')[0];
+      items.push({
+        name,
+        type: 'registry:block',
+        title: toTitle(name),
+        description: `${toTitle(name)} application block for angular.lk.`,
+        categories: ['blocks', group],
+        dependencies: dependencies.size > 0 ? [...dependencies].sort() : undefined,
+        registryDependencies: registryDependencies.size > 0 ? [...registryDependencies].sort() : undefined,
+        files: files.map((abs) => ({
+          path: path.relative(rootDir, abs).replace(/\\/g, '/'),
+          type: 'registry:block',
+        })),
+      });
+    }
+  }
+
+  const chatUiExampleDir = path.join(rootDir, 'projects', 'docs', 'src', 'app', 'examples', 'chat-ui');
+  if (existsSync(chatUiExampleDir)) {
+    const files = collectFiles(chatUiExampleDir);
+    if (files.length > 0) {
+      const dependencies = new Set();
+      const registryDependencies = new Set();
+      for (const abs of files) {
+        for (const spec of parseImports(abs)) {
+          if (!spec.startsWith('.')) {
+            const pkg = normalizePkgName(spec);
+            if (EXTERNAL_NPM_PACKAGES.has(pkg)) dependencies.add(pkg);
+          }
+        }
+        for (const sym of extractNamedImports(abs, new Set(['lk', '@buddhilive/lk']))) {
+          const itemName = symbolToItem.get(sym);
+          if (itemName) registryDependencies.add(itemName);
+        }
+      }
+      items.push({
+        name: 'example-chat-ui',
+        type: 'registry:block',
+        title: 'Chat UI Example',
+        description: 'Full-featured AI Chat UI application block built with angular.lk AI elements.',
+        categories: ['blocks', 'ai-elements'],
+        dependencies: dependencies.size > 0 ? [...dependencies].sort() : undefined,
+        registryDependencies: registryDependencies.size > 0 ? [...registryDependencies].sort() : undefined,
+        files: files.map((abs) => ({
+          path: path.relative(rootDir, abs).replace(/\\/g, '/'),
+          type: 'registry:block',
+        })),
+      });
+    }
   }
 
   const manifest = {

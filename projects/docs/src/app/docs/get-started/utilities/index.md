@@ -2,12 +2,12 @@
 keyword: UtilitiesPage
 ---
 
-`lk` exports `cn()` (`clsx` + `tailwind-merge`), `cva`, and `VariantProps` so components can compose conditional Tailwind CSS v4 utility classes on `host` bindings without class conflicts.
+`@buddhilive/lk` exports `cn()` (`clsx` + `tailwind-merge`), `cva`, and `VariantProps` so components can compose conditional Tailwind CSS v4 utility classes on `host` bindings without class conflicts.
 
 ## `cn()` Class Merging
 
 ```ts
-import { cn } from 'lk';
+import { cn } from '@buddhilive/lk';
 
 // Combines conditional objects/arrays and resolves Tailwind conflicts
 const classes = cn(
@@ -23,7 +23,7 @@ Use `cva` with Angular 22 signal `input()` and `computed()` host bindings so con
 
 ```ts
 import { computed, Directive, input } from '@angular/core';
-import { cn, cva, type VariantProps } from 'lk';
+import { cn, cva, type VariantProps } from '@buddhilive/lk';
 
 export const pillVariants = cva('inline-flex items-center rounded-md text-xs font-medium', {
   variants: {

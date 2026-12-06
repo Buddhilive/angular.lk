@@ -34,7 +34,11 @@ export function resolveTargetFilePath(
       break;
     case 'registry:block':
       destBase = config.resolvedPaths.blocks;
-      rel = stripPrefix(file.path, ['projects/docs/src/app/docs/blocks/', 'blocks/']);
+      rel = stripPrefix(file.path, [
+        'projects/docs/src/app/docs/blocks/',
+        'projects/docs/src/app/examples/',
+        'blocks/',
+      ]);
       break;
     case 'registry:lib':
       destBase = config.resolvedPaths.utils;
@@ -144,12 +148,12 @@ export function transformImports(
 
   for (const decl of sourceFile.getImportDeclarations()) {
     const specifier = decl.getModuleSpecifierValue();
-    if (!specifier.startsWith('.') && specifier !== 'lk') {
+    if (!specifier.startsWith('.') && specifier !== 'lk' && specifier !== '@buddhilive/lk') {
       continue;
     }
 
-    // Rewrite `from 'lk'` barrel imports if present in blocks/examples
-    if (specifier === 'lk') {
+    // Rewrite `from 'lk'` / `from '@buddhilive/lk'` barrel imports if present in blocks/examples
+    if (specifier === 'lk' || specifier === '@buddhilive/lk') {
       decl.setModuleSpecifier(config.aliases.ui ?? `${config.aliases.components}/ui`);
       continue;
     }

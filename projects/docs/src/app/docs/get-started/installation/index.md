@@ -2,7 +2,7 @@
 keyword: InstallationPage
 ---
 
-Install and configure **Angular Layout Kit (`angular.lk`)** in your Angular workspace using the Shadcn-style CLI or by importing the `lk` library directly.
+Install and configure **Angular Layout Kit (`angular.lk`)** in your Angular workspace using the Shadcn-style CLI or by importing the `@buddhilive/lk` library directly.
 
 ## Prerequisites
 
@@ -15,7 +15,7 @@ Install and configure **Angular Layout Kit (`angular.lk`)** in your Angular work
 Initialize `components.json`, the `cn()` helper, and Tailwind v4 `oklch` design tokens in an existing Angular workspace:
 
 ```bash
-npx @angular-lk/cli init
+npx @buddhilive/cli init
 ```
 
 The `init` command detects your Angular project (`angular.json`), installs the core styling utilities (`clsx`, `tailwind-merge`, `class-variance-authority`, `lucide-angular`), scaffolds `cn()`, and injects the base `oklch` CSS variables into your global stylesheet.
@@ -23,7 +23,7 @@ The `init` command detects your Angular project (`angular.json`), installs the c
 Add components or blocks directly into your source tree with automatic transitive dependency resolution:
 
 ```bash
-npx @angular-lk/cli add button card dialog tabs switch
+npx @buddhilive/cli add button card dialog tabs switch
 ```
 
 Useful CLI commands:
@@ -31,25 +31,25 @@ Useful CLI commands:
 - `lk search [query]` — Search available components, blocks, and charts
 - `lk view <item...>` — Inspect registry metadata, files, and dependencies
 - `lk diff <component>` — Compare local files against upstream registry sources
-- `lk mcp` — Start the Model Context Protocol (`stdio`) server for AI coding agents
+- `lk mcp` — Start the Model Context Protocol (`stdio`) server for AI coding agents (see the [MCP Server guide](/get-started/mcp-server))
 
 ## Option 2: Library Package Setup
 
 ### 1. Install Dependencies
 
-Install `lk` alongside its peer and styling dependencies:
+Install `@buddhilive/lk` alongside its peer and styling dependencies:
 
 ```bash
-npm install lk @angular/cdk lucide-angular class-variance-authority clsx tailwind-merge
+npm install @buddhilive/lk @angular/cdk lucide-angular class-variance-authority clsx tailwind-merge
 ```
 
 ### 2. Import Stylesheets
 
-Import Tailwind CSS v4 and the `lk` theme tokens in your global stylesheet (`src/styles.css`):
+Import Tailwind CSS v4 and the `@buddhilive/lk` theme tokens in your global stylesheet (`src/styles.css`):
 
 ```css
 @import "tailwindcss";
-@import "lk/styles/index.css";
+@import "@buddhilive/lk/styles/index.css";
 ```
 
 ### 3. Configure `provideLkTheme()`
@@ -58,7 +58,7 @@ Register the runtime theme provider in `src/app/app.config.ts`:
 
 ```ts
 import { ApplicationConfig } from '@angular/core';
-import { provideLkTheme } from 'lk';
+import { provideLkTheme } from '@buddhilive/lk';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -73,11 +73,11 @@ export const appConfig: ApplicationConfig = {
 
 ### 4. Use Standalone Components
 
-Import any `lk` directive or component directly into your standalone Angular components:
+Import any `@buddhilive/lk` directive or component directly into your standalone Angular components:
 
 ```ts
 import { Component } from '@angular/core';
-import { LkButton } from 'lk';
+import { LkButton } from '@buddhilive/lk';
 
 @Component({
   selector: 'app-getting-started',

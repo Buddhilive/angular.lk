@@ -47,16 +47,18 @@ describe('ThemeService', () => {
     vi.stubGlobal('matchMedia', schemeMock.matchMedia);
 
     TestBed.configureTestingModule({
-      providers: [provideLkTheme({ storageKey: null })],
+      providers: [provideLkTheme({ storageKey: undefined })],
     });
     const service = TestBed.inject(ThemeService);
     const doc = TestBed.inject(DOCUMENT);
+    TestBed.flushEffects();
 
     expect(service.mode()).toBe('system');
     expect(service.resolvedMode()).toBe('light');
     expect(doc.documentElement.classList.contains('dark')).toBe(false);
 
     schemeMock.trigger(true);
+    TestBed.flushEffects();
     expect(service.resolvedMode()).toBe('dark');
     expect(doc.documentElement.classList.contains('dark')).toBe(true);
   });
@@ -66,28 +68,33 @@ describe('ThemeService', () => {
     vi.stubGlobal('matchMedia', schemeMock.matchMedia);
 
     TestBed.configureTestingModule({
-      providers: [provideLkTheme({ storageKey: null })],
+      providers: [provideLkTheme({ storageKey: undefined })],
     });
     const service = TestBed.inject(ThemeService);
     const doc = TestBed.inject(DOCUMENT);
 
     service.setTheme('stone');
+    TestBed.flushEffects();
     expect(service.theme()).toBe('stone');
     expect(doc.documentElement.getAttribute('data-theme')).toBe('stone');
 
     service.setTheme('non-existent-theme');
+    TestBed.flushEffects();
     expect(service.theme()).toBe('neutral');
     expect(doc.documentElement.getAttribute('data-theme')).toBe('neutral');
 
     service.setStyle('lyra');
+    TestBed.flushEffects();
     expect(service.style()).toBe('lyra');
     expect(doc.documentElement.getAttribute('data-style')).toBe('lyra');
 
     service.setBodyFont('geist');
+    TestBed.flushEffects();
     expect(doc.documentElement.style.getPropertyValue('--font-sans')).toContain('Geist');
 
-    service.setHeadingFont('playfair-display');
-    expect(doc.documentElement.style.getPropertyValue('--font-heading')).toContain('Playfair Display');
+    service.setHeadingFont('merriweather');
+    TestBed.flushEffects();
+    expect(doc.documentElement.style.getPropertyValue('--font-heading')).toContain('Merriweather');
   });
 
   it('persists and restores state via localStorage and degrades gracefully on SecurityError', () => {

@@ -556,9 +556,9 @@ export class HomeComponent {
   protected readonly resetIcon = RotateCcw;
   protected readonly terminalIcon = Terminal;
 
-  protected readonly cliInitCommand = 'npx @angular-lk/cli init';
+  protected readonly cliInitCommand = 'npx @buddhilive/cli init';
   protected readonly cliAddCommand =
-    'npx @angular-lk/cli add button card dialog tabs switch';
+    'npx @buddhilive/cli add button card dialog tabs switch';
 
   protected readonly copiedCli = signal(false);
   protected readonly copiedAdd = signal(false);
@@ -593,9 +593,9 @@ export class HomeComponent {
     {
       title: 'Get Started',
       description:
-        'Installation, theming, oklch tokens, style presets, cn() utilities, responsive signals, and icons.',
+        'Installation, theming, oklch tokens, style presets, cn() utilities, responsive signals, icons, and MCP server.',
       route: '/get-started/installation',
-      count: '5 guides',
+      count: '6 guides',
     },
     {
       title: 'Components',
@@ -619,7 +619,7 @@ export class HomeComponent {
       title: 'AI Chat UI',
       description: 'Conversation bubbles, streaming markers, attachments, and message scrollers.',
       route: '/ai-chat-ui',
-      count: '5 primitives',
+      count: '47 primitives',
     },
   ];
 
@@ -691,7 +691,7 @@ export class HomeComponent {
       index: '04',
       title: 'CLI & MCP Registry',
       description:
-        'Copy source components directly with @angular-lk/cli or inspect registry schemas via the built-in MCP server.',
+        'Copy source components directly with @buddhilive/cli or inspect registry schemas via the built-in MCP server.',
       route: '/blocks',
       routeLabel: 'Browse Registry Blocks',
     },

@@ -26,7 +26,7 @@ export async function runSearch(options: SearchOptions): Promise<SearchResult> {
   const config = getConfig(options.cwd) ?? undefined;
   const registryTargets = options.registry
     ? [options.registry]
-    : ['@angular-lk', ...Object.keys(config?.registries ?? {})];
+    : ['@buddhilive', ...Object.keys(config?.registries ?? {})];
 
   const allItems: Array<RegistryIndexItem & { registry: string }> = [];
   for (const reg of [...new Set(registryTargets)]) {

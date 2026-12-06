@@ -8,8 +8,8 @@
     "build": "ng build lk && ng build docs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "cli:build": "npm run build --workspace=@angular-lk/cli",
-    "cli:test": "npm run test --workspace=@angular-lk/cli",
+    "cli:build": "npm run build --workspace=@buddhilive/cli",
+    "cli:test": "npm run test --workspace=@buddhilive/cli",
     "registry:build": "node scripts/generate-registry.mjs && node packages/cli/dist/index.js build --output projects/docs/public/r"
   },
   "private": true,
