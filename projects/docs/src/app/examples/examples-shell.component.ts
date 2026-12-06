@@ -91,9 +91,12 @@ import { ExamplesChatStore } from './chat-ui/chat-ui.store';
     LkSidebarProvider,
     LkSidebarRail,
   ],
+  host: {
+    class: 'block w-full min-w-0',
+  },
   template: `
     <lk-sidebar-provider
-      class="min-h-[calc(100svh-var(--ng-doc-navbar-height,60px))] bg-background text-foreground"
+      class="h-[calc(100svh-var(--ng-doc-navbar-height,60px))] min-h-0 overflow-hidden bg-background text-foreground"
     >
       <!-- Sidebar 07 layout block: collapsible="icon" + LkSidebarRail -->
       <lk-sidebar
@@ -376,7 +379,7 @@ import { ExamplesChatStore } from './chat-ui/chat-ui.store';
 
       <main
         lkSidebarInset
-        class="h-[calc(100svh-var(--ng-doc-navbar-height,60px))] min-h-0 overflow-hidden"
+        class="h-full min-h-0 min-w-0 overflow-hidden"
       >
         <router-outlet />
       </main>

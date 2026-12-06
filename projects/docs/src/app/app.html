@@ -4,6 +4,7 @@
   <ng-doc-root
     [sidebar]="!isLanding() && !isExamples()"
     [noWidthLimit]="isLanding() || isExamples()"
+    [attr.data-lk-examples]="isExamples() ? 'true' : null"
   >
     <ng-doc-navbar [hamburger]="!isLanding() && !isExamples()">
       <a ngDocNavbarLeft routerLink="/" class="lk-navbar-brand">

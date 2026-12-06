@@ -1,6 +1,17 @@
 @import "tailwindcss";
 @import "../../lk/src/styles/index.css";
 
+/* Remove NgDoc's outer page padding on full-viewport Examples routes */
+ng-doc-root[data-lk-examples="true"] {
+  --ng-doc-page-padding: 0px;
+  --ng-doc-app-horizontal-padding: 0px;
+}
+
+ng-doc-root[data-lk-examples="true"] .ng-doc-content {
+  width: 100%;
+  min-width: 0;
+}
+
 /* Prevent NgDoc's global `pre.shiki` / `code` styling from distorting angular.lk components */
 :is(
   [data-slot="code-block"],
