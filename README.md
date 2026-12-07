@@ -23,7 +23,7 @@ angular.lk/
 │           ├── home/        # Landing page (`/`)
 │           └── docs/        # NgDoc categories: components, blocks, data-visualization, ai-chat-ui
 ├── packages/
-│   └── cli/                 # `@buddhilive/cli` (`lk` / `angular-lk`) & MCP server
+│   └── cli/                 # `@buddhilive/cli` (`lk`) & MCP server
 └── scripts/                 # Registry generation scripts
 ```
 
@@ -128,7 +128,7 @@ export class ExampleComponent {
 
 ## `@buddhilive/cli`
 
-The workspace includes a Shadcn-compatible CLI (`npx @buddhilive/cli` / `lk` / `angular-lk`) in `packages/cli` for copying component and block sources directly into consumer Angular projects:
+The workspace includes a Shadcn-compatible CLI (`npx @buddhilive/cli` / `lk`) in `packages/cli` for copying component and block sources directly into consumer Angular projects:
 
 - `lk init` — Detect Angular 19–22+ workspace, configure `components.json`, scaffold `cn()`, and inject Tailwind v4 `oklch` tokens.
 - `lk add <component...>` — Fetch/copy component or block sources, resolve transitive `registryDependencies` and npm dependencies, and rewrite imports to match `components.json` aliases.

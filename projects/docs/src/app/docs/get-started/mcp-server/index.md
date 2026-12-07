@@ -22,12 +22,12 @@ lk mcp
 
 ### Claude Desktop / Cursor / Windsurf
 
-Add the `angular-lk` server entry to your MCP configuration file (for example `.cursor/mcp.json` or `claude_desktop_config.json`):
+Add the `lk` server entry to your MCP configuration file (for example `.cursor/mcp.json` or `claude_desktop_config.json`):
 
 ```json
 {
   "mcpServers": {
-    "angular-lk": {
+    "lk": {
       "command": "npx",
       "args": ["-y", "@buddhilive/cli", "mcp"]
     }
@@ -42,7 +42,7 @@ Add the server to `.vscode/mcp.json`:
 ```json
 {
   "servers": {
-    "angular-lk": {
+    "lk": {
       "type": "stdio",
       "command": "npx",
       "args": ["-y", "@buddhilive/cli", "mcp"]
