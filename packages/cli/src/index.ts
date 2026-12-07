@@ -100,16 +100,14 @@ async function main(): Promise<void> {
   await program.parseAsync(process.argv);
 }
 
-if (import.meta.url === `file://${process.argv[1]?.replace(/\\/g, '/')}`) {
-  main().catch((err) => {
-    if (err instanceof RegistryError) {
-      logger.error(err.message);
-      if (err.suggestion) {
-        logger.info(err.suggestion);
-      }
-    } else {
-      logger.error(err instanceof Error ? err.message : String(err));
+main().catch((err) => {
+  if (err instanceof RegistryError) {
+    logger.error(err.message);
+    if (err.suggestion) {
+      logger.info(err.suggestion);
     }
-    process.exit(1);
-  });
-}
+  } else {
+    logger.error(err instanceof Error ? err.message : String(err));
+  }
+  process.exit(1);
+});
