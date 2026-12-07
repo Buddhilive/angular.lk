@@ -1,6 +1,6 @@
 {
   "name": "@buddhilive/cli",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shadcn-style CLI and registry tooling for Angular Layout Kit (angular.lk)",
   "type": "module",
   "license": "MIT",
@@ -28,8 +28,7 @@
     "lk"
   ],
   "bin": {
-    "lk": "./dist/index.js",
-    "angular-lk": "./dist/index.js"
+    "lk": "./dist/index.js"
   },
   "exports": {
     ".": {
