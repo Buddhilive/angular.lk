@@ -1,6 +1,6 @@
 # `@buddhilive/cli`
 
-Shadcn-style CLI (`lk` / `angular-lk`) and registry tooling for Angular Layout Kit (`angular.lk`).
+Shadcn-style CLI (`lk`) and registry tooling for Angular Layout Kit (`angular.lk`).
 
 ## Usage
 

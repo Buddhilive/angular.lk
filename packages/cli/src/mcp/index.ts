@@ -36,7 +36,7 @@ function errorResult(error: unknown) {
 export function createServer(defaultCwd: string = process.cwd()): McpServer {
   const server = new McpServer(
     {
-      name: 'angular-lk',
+      name: 'lk',
       version: pkg.version,
     },
     {
