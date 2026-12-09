@@ -31,5 +31,6 @@ describe('LkAlert', () => {
     expect(alertEl.getAttribute('role')).toBe('alert');
     expect(alertEl.getAttribute('data-variant')).toBe('destructive');
     expect(alertEl.className).toContain('text-destructive');
+    expect(alertEl.className).toContain('has-[>svg,>lk-icon,>lucide-icon]:grid-cols-[calc(var(--spacing)*4)_1fr]');
   });
 });
