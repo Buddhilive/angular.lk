@@ -339,10 +339,7 @@ export class LkCommandInput {
   protected readonly searchIcon = Search;
 
   protected readonly wrapperClass = computed(() =>
-    cn(
-      'flex h-11 items-center gap-2 border-b px-3 focus-within:ring-2 focus-within:ring-ring focus-within:ring-inset',
-      this.class(),
-    ),
+    cn('flex h-11 items-center gap-2 border-b px-3', this.class()),
   );
 
   protected onInput(event: Event): void {
