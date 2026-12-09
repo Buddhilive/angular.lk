@@ -6,7 +6,7 @@ const TaskPage: NgDocPage = {
   title: 'Task',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 17,
+  order: 40,
   demos: { TaskDemoComponent },
 };
 

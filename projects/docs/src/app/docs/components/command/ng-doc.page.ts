@@ -7,7 +7,7 @@ const CommandPage: NgDocPage = {
   title: 'Command',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 54,
+  order: 16,
   demos: { CommandDemoComponent, CommandDialogComponent },
 };
 

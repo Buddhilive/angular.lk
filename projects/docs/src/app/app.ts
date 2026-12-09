@@ -1,11 +1,10 @@
 import {
   NgDocRootComponent,
   NgDocNavbarComponent,
-  NgDocSidebarComponent,
   NgDocThemeToggleComponent,
 } from '@ng-doc/app';
 import { NgDocButtonIconComponent, NgDocTooltipDirective } from '@ng-doc/ui-kit';
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import {
   ActivatedRoute,
   NavigationEnd,
@@ -14,31 +13,28 @@ import {
   RouterLinkActive,
   RouterOutlet,
 } from '@angular/router';
-import { ChevronDown, LucideAngularModule, MessageSquare } from 'lucide-angular';
-import {
-  LkDropdownMenuContent,
-  LkDropdownMenuItem,
-  LkDropdownMenuLabel,
-  LkDropdownMenuTrigger,
-} from 'lk';
 import { filter } from 'rxjs';
+import {
+  AiElementsSidebarComponent,
+  BlocksSidebarComponent,
+  GuidesSidebarComponent,
+} from './docs-sidebar.components';
+
+export type DocsSection = 'landing' | 'guides' | 'ai-elements' | 'blocks' | 'examples';
 
 @Component({
   imports: [
     RouterOutlet,
     RouterLink,
     RouterLinkActive,
-    LucideAngularModule,
     NgDocRootComponent,
     NgDocNavbarComponent,
-    NgDocSidebarComponent,
     NgDocThemeToggleComponent,
     NgDocButtonIconComponent,
     NgDocTooltipDirective,
-    LkDropdownMenuTrigger,
-    LkDropdownMenuContent,
-    LkDropdownMenuItem,
-    LkDropdownMenuLabel,
+    GuidesSidebarComponent,
+    AiElementsSidebarComponent,
+    BlocksSidebarComponent,
   ],
   selector: 'app-root',
   styleUrl: './app.css',
@@ -48,13 +44,15 @@ export class App {
   private readonly router = inject(Router);
   private readonly activatedRoute = inject(ActivatedRoute);
 
-  protected readonly ChevronDownIcon = ChevronDown;
-  protected readonly MessageSquareIcon = MessageSquare;
-
   protected readonly title = signal('angular.lk');
   protected readonly isFullscreen = signal(false);
-  protected readonly isLanding = signal(false);
-  protected readonly isExamples = signal(false);
+  protected readonly activeSection = signal<DocsSection>('landing');
+  protected readonly showSidebar = computed(
+    () => this.activeSection() !== 'landing' && this.activeSection() !== 'examples',
+  );
+  protected readonly noWidthLimit = computed(
+    () => this.activeSection() === 'landing' || this.activeSection() === 'examples',
+  );
 
   constructor() {
     this.syncRouteFlags();
@@ -83,15 +81,18 @@ export class App {
     }
 
     const cleanPath = this.router.url.split('?')[0].split('#')[0];
-    if (cleanPath === '/' || cleanPath === '') {
-      landing = true;
-    }
-    if (cleanPath.startsWith('/examples')) {
-      examples = true;
+    let section: DocsSection = 'guides';
+    if (landing || cleanPath === '/' || cleanPath === '') {
+      section = 'landing';
+    } else if (examples || cleanPath.startsWith('/examples')) {
+      section = 'examples';
+    } else if (cleanPath.startsWith('/ai-chat-ui')) {
+      section = 'ai-elements';
+    } else if (cleanPath.startsWith('/blocks')) {
+      section = 'blocks';
     }
 
     this.isFullscreen.set(fullscreen);
-    this.isLanding.set(landing);
-    this.isExamples.set(examples);
+    this.activeSection.set(section);
   }
 }

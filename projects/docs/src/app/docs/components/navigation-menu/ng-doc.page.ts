@@ -6,7 +6,7 @@ const NavigationMenuPage: NgDocPage = {
   title: 'Navigation Menu',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 45,
+  order: 34,
   demos: { NavigationMenuDemoComponent },
 };
 

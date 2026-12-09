@@ -6,7 +6,7 @@ const AlertDialogPage: NgDocPage = {
   title: 'Alert Dialog',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 30,
+  order: 3,
   demos: { AlertDialogDemoComponent },
 };
 

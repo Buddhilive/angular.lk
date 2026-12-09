@@ -6,7 +6,7 @@ const ContextPage: NgDocPage = {
   title: 'Context',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 39,
+  order: 12,
   demos: { ContextDemoComponent },
 };
 

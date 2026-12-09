@@ -9,7 +9,7 @@ const BadgePage: NgDocPage = {
   title: 'Badge',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 2,
+  order: 6,
   demos: {
     BadgeDemoComponent,
     BadgeSecondaryComponent,

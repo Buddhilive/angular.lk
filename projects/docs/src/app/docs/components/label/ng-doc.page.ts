@@ -6,7 +6,7 @@ const LabelPage: NgDocPage = {
   title: 'Label',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 9,
+  order: 31,
   demos: { LabelDemoComponent },
 };
 

@@ -6,7 +6,7 @@ const MenubarPage: NgDocPage = {
   title: 'Menubar',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 44,
+  order: 32,
   demos: { MenubarDemoComponent },
 };
 

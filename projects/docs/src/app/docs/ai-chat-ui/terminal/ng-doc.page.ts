@@ -6,7 +6,7 @@ const TerminalPage: NgDocPage = {
   title: 'Terminal',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 25,
+  order: 41,
   demos: { TerminalDemoComponent },
 };
 

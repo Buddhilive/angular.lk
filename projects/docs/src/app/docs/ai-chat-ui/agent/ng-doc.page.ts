@@ -6,7 +6,7 @@ const AgentPage: NgDocPage = {
   title: 'Agent',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 21,
+  order: 1,
   demos: { AgentDemoComponent },
 };
 

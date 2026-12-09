@@ -6,7 +6,7 @@ const SwitchPage: NgDocPage = {
   title: 'Switch',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 19,
+  order: 49,
   demos: { SwitchDemoComponent },
 };
 

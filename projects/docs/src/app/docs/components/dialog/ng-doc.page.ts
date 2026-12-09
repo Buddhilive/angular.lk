@@ -7,7 +7,7 @@ const DialogPage: NgDocPage = {
   title: 'Dialog',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 29,
+  order: 18,
   demos: { DialogDemoComponent, DialogCloseButtonComponent },
 };
 

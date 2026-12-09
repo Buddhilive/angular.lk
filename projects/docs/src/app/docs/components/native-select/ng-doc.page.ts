@@ -9,7 +9,7 @@ const NativeSelectPage: NgDocPage = {
   title: 'Native Select',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 20,
+  order: 33,
   demos: {
     NativeSelectDemoComponent,
     NativeSelectGroupsComponent,

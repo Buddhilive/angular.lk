@@ -6,7 +6,7 @@ const ModelSelectorPage: NgDocPage = {
   title: 'Model Selector',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 10,
+  order: 23,
   demos: { ModelSelectorDemoComponent },
 };
 

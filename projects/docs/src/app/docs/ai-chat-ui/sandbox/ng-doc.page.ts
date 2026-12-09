@@ -6,7 +6,7 @@ const SandboxPage: NgDocPage = {
   title: 'Sandbox',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 29,
+  order: 31,
   demos: { SandboxDemoComponent },
 };
 

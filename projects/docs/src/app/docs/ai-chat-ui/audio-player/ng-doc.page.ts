@@ -6,7 +6,7 @@ const AudioPlayerPage: NgDocPage = {
   title: 'Audio Player',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 41,
+  order: 4,
   demos: { AudioPlayerDemoComponent },
 };
 

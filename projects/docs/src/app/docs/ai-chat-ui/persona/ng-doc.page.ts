@@ -6,7 +6,7 @@ const PersonaPage: NgDocPage = {
   title: 'Persona',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 46,
+  order: 26,
   demos: { PersonaDemoComponent },
 };
 

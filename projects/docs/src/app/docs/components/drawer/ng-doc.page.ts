@@ -7,7 +7,7 @@ const DrawerPage: NgDocPage = {
   title: 'Drawer',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 32,
+  order: 20,
   demos: { DrawerDemoComponent, DrawerDialogComponent },
 };
 

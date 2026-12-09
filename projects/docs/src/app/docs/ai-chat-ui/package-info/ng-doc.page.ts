@@ -6,7 +6,7 @@ const PackageInfoPage: NgDocPage = {
   title: 'Package Info',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 35,
+  order: 25,
   demos: { PackageInfoDemoComponent },
 };
 

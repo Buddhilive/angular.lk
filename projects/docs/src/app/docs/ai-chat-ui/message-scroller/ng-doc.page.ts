@@ -6,7 +6,7 @@ const MessageScrollerPage: NgDocPage = {
   title: 'Message Scroller',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 5,
+  order: 21,
   demos: { MessageScrollerDemoComponent },
 };
 

@@ -6,7 +6,7 @@ const RadioGroupPage: NgDocPage = {
   title: 'Radio Group',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 18,
+  order: 38,
   demos: { RadioGroupDemoComponent },
 };
 

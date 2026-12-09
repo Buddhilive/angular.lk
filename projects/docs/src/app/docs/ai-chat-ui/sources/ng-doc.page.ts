@@ -6,7 +6,7 @@ const SourcesPage: NgDocPage = {
   title: 'Sources',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 37,
+  order: 35,
   demos: { SourcesDemoComponent },
 };
 

@@ -6,7 +6,7 @@ const ReasoningPage: NgDocPage = {
   title: 'Reasoning',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 14,
+  order: 30,
   demos: { ReasoningDemoComponent },
 };
 

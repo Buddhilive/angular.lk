@@ -6,7 +6,7 @@ const AccordionPage: NgDocPage = {
   title: 'Accordion',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 37,
+  order: 1,
   demos: { AccordionDemoComponent },
 };
 

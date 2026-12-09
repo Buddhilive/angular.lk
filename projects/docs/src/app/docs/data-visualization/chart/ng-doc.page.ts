@@ -12,7 +12,7 @@ const ChartPage: NgDocPage = {
   title: 'Chart',
   mdFile: './index.md',
   category: DataVisualizationCategory,
-  order: 1,
+  order: 3,
   demos: {
     ChartDemoComponent,
     ChartBarDemoComponent,

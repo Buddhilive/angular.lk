@@ -6,7 +6,7 @@ const WebPreviewPage: NgDocPage = {
   title: 'Web Preview',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 30,
+  order: 47,
   demos: { WebPreviewDemoComponent },
 };
 

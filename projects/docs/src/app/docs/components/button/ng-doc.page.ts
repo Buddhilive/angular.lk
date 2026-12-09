@@ -18,7 +18,7 @@ const ButtonPage: NgDocPage = {
   title: 'Button',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 3,
+  order: 8,
   demos: {
     ButtonDemoComponent,
     ButtonSizeComponent,

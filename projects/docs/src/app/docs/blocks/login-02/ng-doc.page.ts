@@ -6,7 +6,7 @@ const Login02Page: NgDocPage = {
   title: 'Login 02',
   mdFile: './index.md',
   category: BlocksCategory,
-  order: 2,
+  order: 3,
   demos: { Login02PreviewComponent },
 };
 

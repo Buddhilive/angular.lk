@@ -6,7 +6,7 @@ const InlineCitationPage: NgDocPage = {
   title: 'Inline Citation',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 38,
+  order: 17,
   demos: { InlineCitationDemoComponent },
 };
 

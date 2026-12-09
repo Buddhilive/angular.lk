@@ -8,7 +8,7 @@ const CheckboxPage: NgDocPage = {
   title: 'Checkbox',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 17,
+  order: 13,
   demos: {
     CheckboxDemoComponent,
     CheckboxDisabledComponent,

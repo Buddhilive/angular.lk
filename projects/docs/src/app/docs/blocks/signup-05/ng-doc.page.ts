@@ -6,7 +6,7 @@ const Signup05Page: NgDocPage = {
   title: 'Signup 05',
   mdFile: './index.md',
   category: BlocksCategory,
-  order: 10,
+  order: 27,
   demos: { Signup05PreviewComponent },
 };
 

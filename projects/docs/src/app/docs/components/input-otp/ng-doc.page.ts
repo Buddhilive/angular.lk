@@ -9,7 +9,7 @@ const InputOtpPage: NgDocPage = {
   title: 'Input OTP',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 15,
+  order: 28,
   demos: {
     InputOtpDemoComponent,
     InputOtpPatternComponent,

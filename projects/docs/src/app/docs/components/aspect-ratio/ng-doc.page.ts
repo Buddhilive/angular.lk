@@ -6,7 +6,7 @@ const AspectRatioPage: NgDocPage = {
   title: 'Aspect Ratio',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 1,
+  order: 4,
   demos: { AspectRatioDemoComponent },
 };
 

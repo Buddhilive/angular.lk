@@ -6,7 +6,7 @@ const AvatarPage: NgDocPage = {
   title: 'Avatar',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 49,
+  order: 5,
   demos: { AvatarDemoComponent },
 };
 

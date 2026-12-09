@@ -6,7 +6,7 @@ const TracePage: NgDocPage = {
   title: 'Trace',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 13,
+  order: 44,
   demos: { TraceDemoComponent },
 };
 

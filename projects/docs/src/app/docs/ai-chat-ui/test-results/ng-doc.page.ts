@@ -6,7 +6,7 @@ const TestResultsPage: NgDocPage = {
   title: 'Test Results',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 27,
+  order: 42,
   demos: { TestResultsDemoComponent },
 };
 

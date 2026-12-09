@@ -6,7 +6,7 @@ const TabsPage: NgDocPage = {
   title: 'Tabs',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 39,
+  order: 51,
   demos: { TabsDemoComponent },
 };
 

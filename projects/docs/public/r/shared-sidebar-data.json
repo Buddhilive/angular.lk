@@ -1,0 +1,17 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "shared-sidebar-data",
+  "type": "registry:block",
+  "title": "Shared Sidebar Data",
+  "description": "Shared navigation data model and sample items used by dashboard and sidebar blocks.",
+  "files": [
+    {
+      "path": "projects/docs/src/app/docs/blocks/shared/sidebar-data.ts",
+      "type": "registry:block",
+      "content": "export interface SidebarNavLink {\r\n  title: string;\r\n  url: string;\r\n  isActive?: boolean;\r\n}\r\n\r\nexport interface SidebarNavGroup {\r\n  title: string;\r\n  url: string;\r\n  items: SidebarNavLink[];\r\n}\r\n\r\nexport const SIDEBAR_VERSIONS = ['1.0.1', '1.1.0-alpha', '2.0.0-beta1'];\r\n\r\nexport const SIDEBAR_DOCS_NAV: SidebarNavGroup[] = [\r\n  {\r\n    title: 'Getting Started',\r\n    url: '#getting-started',\r\n    items: [\r\n      { title: 'Installation', url: '#installation' },\r\n      { title: 'Project Structure', url: '#project-structure' },\r\n    ],\r\n  },\r\n  {\r\n    title: 'Building Your Application',\r\n    url: '#building-your-application',\r\n    items: [\r\n      { title: 'Routing', url: '#routing' },\r\n      { title: 'Data Fetching', url: '#data-fetching', isActive: true },\r\n      { title: 'Rendering', url: '#rendering' },\r\n      { title: 'Caching', url: '#caching' },\r\n      { title: 'Styling', url: '#styling' },\r\n      { title: 'Optimizing', url: '#optimizing' },\r\n      { title: 'Configuring', url: '#configuring' },\r\n      { title: 'Testing', url: '#testing' },\r\n      { title: 'Authentication', url: '#authentication' },\r\n      { title: 'Deploying', url: '#deploying' },\r\n    ],\r\n  },\r\n  {\r\n    title: 'API Reference',\r\n    url: '#api-reference',\r\n    items: [\r\n      { title: 'Components', url: '#components' },\r\n      { title: 'File Conventions', url: '#file-conventions' },\r\n      { title: 'Functions', url: '#functions' },\r\n      { title: 'CLI', url: '#cli' },\r\n    ],\r\n  },\r\n  {\r\n    title: 'Architecture',\r\n    url: '#architecture',\r\n    items: [\r\n      { title: 'Accessibility', url: '#accessibility' },\r\n      { title: 'Fast Refresh', url: '#fast-refresh' },\r\n      { title: 'Supported Browsers', url: '#supported-browsers' },\r\n    ],\r\n  },\r\n];\r\n\r\nexport const SIDEBAR_USER = {\r\n  name: 'shadcn',\r\n  email: 'm@example.com',\r\n  avatar: '/avatars/shadcn.svg',\r\n};\r\n\r\nexport const SIDEBAR_TEAMS = [\r\n  { name: 'Acme Inc', plan: 'Enterprise' },\r\n  { name: 'Acme Corp.', plan: 'Startup' },\r\n  { name: 'Evil Corp.', plan: 'Free' },\r\n];\r\n\r\nexport const SIDEBAR_PROJECTS = [\r\n  { name: 'Design Engineering', url: '#design-engineering' },\r\n  { name: 'Sales & Marketing', url: '#sales-marketing' },\r\n  { name: 'Travel', url: '#travel' },\r\n];\r\n"
+    }
+  ],
+  "categories": [
+    "blocks"
+  ]
+}

@@ -6,7 +6,7 @@ const PromptInputPage: NgDocPage = {
   title: 'Prompt Input',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 8,
+  order: 28,
   demos: { PromptInputDemoComponent },
 };
 

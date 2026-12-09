@@ -13,7 +13,7 @@
     {
       "path": "projects/lk/src/lib/utils/cn.ts",
       "type": "registry:lib",
-      "content": "import { clsx, type ClassValue } from 'clsx';\nimport { twMerge } from 'tailwind-merge';\n\nexport { cva, type VariantProps } from 'class-variance-authority';\n\n/**\n * Merges class names using `clsx` and resolves Tailwind utility conflicts via `tailwind-merge`.\n */\nexport function cn(...inputs: ClassValue[]): string {\n  return twMerge(clsx(inputs));\n}\n"
+      "content": "import { clsx, type ClassValue } from 'clsx';\r\nimport { twMerge } from 'tailwind-merge';\r\n\r\nexport { cva, type VariantProps } from 'class-variance-authority';\r\n\r\n/**\r\n * Merges class names using `clsx` and resolves Tailwind utility conflicts via `tailwind-merge`.\r\n */\r\nexport function cn(...inputs: ClassValue[]): string {\r\n  return twMerge(clsx(inputs));\r\n}\r\n"
     }
   ],
   "categories": [

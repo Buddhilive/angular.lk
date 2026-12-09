@@ -6,7 +6,7 @@ const ConfirmationPage: NgDocPage = {
   title: 'Confirmation',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 20,
+  order: 11,
   demos: { ConfirmationDemoComponent },
 };
 

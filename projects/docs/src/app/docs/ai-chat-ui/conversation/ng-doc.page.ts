@@ -6,7 +6,7 @@ const ConversationPage: NgDocPage = {
   title: 'Conversation',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 7,
+  order: 13,
   demos: { ConversationDemoComponent },
 };
 

@@ -6,7 +6,7 @@ const SliderPage: NgDocPage = {
   title: 'Slider',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 22,
+  order: 46,
   demos: { SliderDemoComponent },
 };
 

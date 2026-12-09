@@ -12,7 +12,7 @@ const ToggleGroupPage: NgDocPage = {
   title: 'Toggle Group',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 24,
+  order: 54,
   demos: {
     ToggleGroupDemoComponent,
     ToggleGroupOutlineComponent,

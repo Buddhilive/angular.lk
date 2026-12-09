@@ -6,7 +6,7 @@ const CodeBlockPage: NgDocPage = {
   title: 'Code Block',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 23,
+  order: 9,
   demos: { CodeBlockDemoComponent },
 };
 

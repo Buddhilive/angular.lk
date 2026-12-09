@@ -6,7 +6,7 @@ const BarChartsPage: NgDocPage = {
   title: 'Bar Charts',
   mdFile: './index.md',
   category: DataVisualizationCategory,
-  order: 3,
+  order: 2,
   demos: { BarChartsDemoComponent },
 };
 

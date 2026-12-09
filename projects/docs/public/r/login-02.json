@@ -1,0 +1,27 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "login-02",
+  "type": "registry:block",
+  "title": "Login 02",
+  "description": "Login 02 application block for angular.lk.",
+  "dependencies": [
+    "lucide-angular"
+  ],
+  "registryDependencies": [
+    "button",
+    "field",
+    "icon",
+    "input"
+  ],
+  "files": [
+    {
+      "path": "projects/docs/src/app/docs/blocks/login-02/login-02.component.ts",
+      "type": "registry:block",
+      "content": "import { Component, signal } from '@angular/core';\r\nimport { GalleryVerticalEnd } from 'lucide-angular';\r\nimport {\r\n  LkButton,\r\n  LkField,\r\n  LkFieldDescription,\r\n  LkFieldGroup,\r\n  LkFieldLabel,\r\n  LkFieldSeparator,\r\n  LkIcon,\r\n  LkInput,\r\n} from 'lk';\r\n\r\n@Component({\r\n  selector: 'app-login-02',\r\n  imports: [\r\n    LkButton,\r\n    LkField,\r\n    LkFieldDescription,\r\n    LkFieldGroup,\r\n    LkFieldLabel,\r\n    LkFieldSeparator,\r\n    LkIcon,\r\n    LkInput,\r\n  ],\r\n  template: `\r\n    <main class=\"grid min-h-svh lg:grid-cols-2\">\r\n      <div class=\"flex flex-col gap-4 p-6 md:p-10\">\r\n        <div class=\"flex justify-center gap-2 md:justify-start\">\r\n          <a href=\"#home\" (click)=\"$event.preventDefault()\" class=\"flex items-center gap-2 font-medium\">\r\n            <div class=\"flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground\">\r\n              <lk-icon [icon]=\"BrandIcon\" class=\"size-4\" />\r\n            </div>\r\n            Acme Inc.\r\n          </a>\r\n        </div>\r\n        <div class=\"flex flex-1 items-center justify-center\">\r\n          <div class=\"w-full max-w-xs\">\r\n            <form class=\"flex flex-col gap-6\" (submit)=\"onSubmit($event)\">\r\n              <lk-field-group>\r\n                <div class=\"flex flex-col items-center gap-1 text-center\">\r\n                  <h1 class=\"text-2xl font-bold\">Login to your account</h1>\r\n                  <p class=\"text-sm text-balance text-muted-foreground\">\r\n                    Enter your email below to login to your account\r\n                  </p>\r\n                </div>\r\n                <lk-field>\r\n                  <label lkFieldLabel for=\"login02-email\">Email</label>\r\n                  <input\r\n                    lkInput\r\n                    id=\"login02-email\"\r\n                    type=\"email\"\r\n                    autocomplete=\"email\"\r\n                    placeholder=\"m@example.com\"\r\n                    required\r\n                  />\r\n                </lk-field>\r\n                <lk-field>\r\n                  <div class=\"flex items-center\">\r\n                    <label lkFieldLabel for=\"login02-password\">Password</label>\r\n                    <a\r\n                      href=\"#forgot-password\"\r\n                      (click)=\"$event.preventDefault()\"\r\n                      class=\"ml-auto text-sm underline-offset-4 hover:underline\"\r\n                    >\r\n                      Forgot your password?\r\n                    </a>\r\n                  </div>\r\n                  <input\r\n                    lkInput\r\n                    id=\"login02-password\"\r\n                    type=\"password\"\r\n                    autocomplete=\"current-password\"\r\n                    required\r\n                  />\r\n                </lk-field>\r\n                <lk-field>\r\n                  <button lkButton type=\"submit\" class=\"w-full\">Login</button>\r\n                </lk-field>\r\n                <lk-field-separator>Or continue with</lk-field-separator>\r\n                <lk-field>\r\n                  <button lkButton variant=\"outline\" type=\"button\" class=\"w-full\">\r\n                    Login with GitHub\r\n                  </button>\r\n                  <lk-field-description class=\"text-center\">\r\n                    Don't have an account?\r\n                    <a href=\"#signup\" (click)=\"$event.preventDefault()\" class=\"underline underline-offset-4\">\r\n                      Sign up\r\n                    </a>\r\n                  </lk-field-description>\r\n                </lk-field>\r\n                @if (submitted()) {\r\n                  <p role=\"status\" class=\"text-center text-sm text-muted-foreground\">\r\n                    Sign-in request submitted.\r\n                  </p>\r\n                }\r\n              </lk-field-group>\r\n            </form>\r\n          </div>\r\n        </div>\r\n      </div>\r\n      <div class=\"relative hidden bg-muted lg:block\">\r\n        <img\r\n          src=\"/placeholder.svg\"\r\n          alt=\"Abstract workspace illustration\"\r\n          class=\"absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale\"\r\n        />\r\n      </div>\r\n    </main>\r\n  `,\r\n})\r\nexport class Login02Component {\r\n  protected readonly BrandIcon = GalleryVerticalEnd;\r\n  protected readonly submitted = signal(false);\r\n\r\n  protected onSubmit(event: Event): void {\r\n    event.preventDefault();\r\n    this.submitted.set(true);\r\n  }\r\n}\r\n"
+    }
+  ],
+  "categories": [
+    "blocks",
+    "login"
+  ]
+}

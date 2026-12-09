@@ -7,7 +7,7 @@ const SheetPage: NgDocPage = {
   title: 'Sheet',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 31,
+  order: 43,
   demos: { SheetDemoComponent, SheetSideComponent },
 };
 

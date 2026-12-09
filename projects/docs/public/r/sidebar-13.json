@@ -1,0 +1,28 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "sidebar-13",
+  "type": "registry:block",
+  "title": "Sidebar 13",
+  "description": "Sidebar 13 application block for angular.lk.",
+  "dependencies": [
+    "lucide-angular"
+  ],
+  "registryDependencies": [
+    "breadcrumb",
+    "button",
+    "dialog",
+    "icon",
+    "sidebar"
+  ],
+  "files": [
+    {
+      "path": "projects/docs/src/app/docs/blocks/sidebar-13/sidebar-13.component.ts",
+      "type": "registry:block",
+      "content": "import { Component, signal } from '@angular/core';\r\nimport {\r\n  Bell,\r\n  Check,\r\n  Globe,\r\n  Home,\r\n  Keyboard,\r\n  Link,\r\n  Lock,\r\n  Menu,\r\n  MessageCircle,\r\n  Paintbrush,\r\n  Settings,\r\n  Video,\r\n} from 'lucide-angular';\r\nimport {\r\n  LkBreadcrumb,\r\n  LkBreadcrumbItem,\r\n  LkBreadcrumbLink,\r\n  LkBreadcrumbList,\r\n  LkBreadcrumbPage,\r\n  LkBreadcrumbSeparator,\r\n  LkButton,\r\n  LkDialog,\r\n  LkDialogContent,\r\n  LkDialogDescription,\r\n  LkDialogTitle,\r\n  LkDialogTrigger,\r\n  LkIcon,\r\n  LkSidebar,\r\n  LkSidebarContent,\r\n  LkSidebarGroup,\r\n  LkSidebarGroupContent,\r\n  LkSidebarMenu,\r\n  LkSidebarMenuButton,\r\n  LkSidebarMenuItem,\r\n  LkSidebarProvider,\r\n} from 'lk';\r\n\r\n@Component({\r\n  selector: 'app-sidebar-13',\r\n  imports: [\r\n    LkBreadcrumb,\r\n    LkBreadcrumbItem,\r\n    LkBreadcrumbList,\r\n    LkBreadcrumbLink,\r\n    LkBreadcrumbPage,\r\n    LkBreadcrumbSeparator,\r\n    LkButton,\r\n    LkDialog,\r\n    LkDialogContent,\r\n    LkDialogDescription,\r\n    LkDialogTitle,\r\n    LkDialogTrigger,\r\n    LkIcon,\r\n    LkSidebar,\r\n    LkSidebarContent,\r\n    LkSidebarGroup,\r\n    LkSidebarGroupContent,\r\n    LkSidebarMenu,\r\n    LkSidebarMenuButton,\r\n    LkSidebarMenuItem,\r\n    LkSidebarProvider,\r\n  ],\r\n  template: `\r\n    <main class=\"flex min-h-svh items-center justify-center bg-background p-6\">\r\n      <lk-dialog [(open)]=\"open\">\r\n        <button lkButton type=\"button\" lkDialogTrigger>Open Settings</button>\r\n        <lk-dialog-content class=\"overflow-hidden p-0 md:max-h-[500px] md:max-w-[700px] lg:max-w-[800px]\">\r\n          <lk-dialog-title class=\"sr-only\">Settings</lk-dialog-title>\r\n          <lk-dialog-description class=\"sr-only\">Customize your settings here.</lk-dialog-description>\r\n          <lk-sidebar-provider class=\"items-start\">\r\n            <lk-sidebar collapsible=\"none\" class=\"hidden md:flex\">\r\n              <lk-sidebar-content>\r\n                <lk-sidebar-group>\r\n                  <lk-sidebar-group-content>\r\n                    <ul lkSidebarMenu>\r\n                      @for (item of nav; track item.name) {\r\n                        <li lkSidebarMenuItem>\r\n                          <button\r\n                            lkSidebarMenuButton\r\n                            type=\"button\"\r\n                            [isActive]=\"activeSection() === item.name\"\r\n                            (click)=\"activeSection.set(item.name)\"\r\n                          >\r\n                            <lk-icon [icon]=\"item.icon\" class=\"size-4\" />\r\n                            <span>{{ item.name }}</span>\r\n                          </button>\r\n                        </li>\r\n                      }\r\n                    </ul>\r\n                  </lk-sidebar-group-content>\r\n                </lk-sidebar-group>\r\n              </lk-sidebar-content>\r\n            </lk-sidebar>\r\n            <div class=\"flex h-[480px] flex-1 flex-col overflow-hidden\">\r\n              <header class=\"flex h-16 shrink-0 items-center gap-2 px-4\">\r\n                <lk-breadcrumb>\r\n                  <ol lkBreadcrumbList>\r\n                    <li lkBreadcrumbItem class=\"hidden md:block\">\r\n                      <a lkBreadcrumbLink href=\"#settings\" (click)=\"$event.preventDefault()\">Settings</a>\r\n                    </li>\r\n                    <li lkBreadcrumbSeparator class=\"hidden md:block\"></li>\r\n                    <li lkBreadcrumbItem><span lkBreadcrumbPage>{{ activeSection() }}</span></li>\r\n                  </ol>\r\n                </lk-breadcrumb>\r\n              </header>\r\n              <div class=\"flex flex-1 flex-col gap-4 overflow-y-auto p-4 pt-0\">\r\n                @for (row of [1, 2, 3, 4, 5, 6]; track row) {\r\n                  <div class=\"aspect-video max-w-3xl rounded-xl bg-muted/50\"></div>\r\n                }\r\n              </div>\r\n            </div>\r\n          </lk-sidebar-provider>\r\n        </lk-dialog-content>\r\n      </lk-dialog>\r\n    </main>\r\n  `,\r\n})\r\nexport class Sidebar13Component {\r\n  protected readonly open = signal(true);\r\n  protected readonly activeSection = signal('Messages & media');\r\n\r\n  protected readonly nav = [\r\n    { name: 'Notifications', icon: Bell },\r\n    { name: 'Navigation', icon: Menu },\r\n    { name: 'Home', icon: Home },\r\n    { name: 'Appearance', icon: Paintbrush },\r\n    { name: 'Messages & media', icon: MessageCircle },\r\n    { name: 'Language & region', icon: Globe },\r\n    { name: 'Accessibility', icon: Keyboard },\r\n    { name: 'Mark as read', icon: Check },\r\n    { name: 'Audio & video', icon: Video },\r\n    { name: 'Connected accounts', icon: Link },\r\n    { name: 'Privacy & visibility', icon: Lock },\r\n    { name: 'Advanced', icon: Settings },\r\n  ];\r\n}\r\n"
+    }
+  ],
+  "categories": [
+    "blocks",
+    "sidebar"
+  ]
+}

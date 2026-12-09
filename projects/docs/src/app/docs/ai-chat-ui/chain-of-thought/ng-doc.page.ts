@@ -6,7 +6,7 @@ const ChainOfThoughtPage: NgDocPage = {
   title: 'Chain of Thought',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 15,
+  order: 7,
   demos: { ChainOfThoughtDemoComponent },
 };
 

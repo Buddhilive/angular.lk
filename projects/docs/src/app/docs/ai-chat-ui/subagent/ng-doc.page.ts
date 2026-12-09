@@ -6,7 +6,7 @@ const SubagentPage: NgDocPage = {
   title: 'Subagent',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 22,
+  order: 38,
   demos: { SubagentDemoComponent },
 };
 

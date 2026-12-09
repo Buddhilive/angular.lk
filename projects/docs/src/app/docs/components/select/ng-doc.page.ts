@@ -7,7 +7,7 @@ const SelectPage: NgDocPage = {
   title: 'Select',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 21,
+  order: 41,
   demos: { SelectDemoComponent, SelectScrollableComponent },
 };
 

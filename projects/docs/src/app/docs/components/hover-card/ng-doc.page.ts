@@ -6,7 +6,7 @@ const HoverCardPage: NgDocPage = {
   title: 'Hover Card',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 35,
+  order: 25,
   demos: { HoverCardDemoComponent },
 };
 

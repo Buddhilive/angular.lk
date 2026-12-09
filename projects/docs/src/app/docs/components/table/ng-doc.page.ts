@@ -7,7 +7,7 @@ const TablePage: NgDocPage = {
   title: 'Table',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 51,
+  order: 50,
   demos: { TableDemoComponent, DataTableDemoComponent },
 };
 

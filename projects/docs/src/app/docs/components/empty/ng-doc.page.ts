@@ -12,7 +12,7 @@ const EmptyPage: NgDocPage = {
   title: 'Empty',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 6,
+  order: 22,
   demos: {
     EmptyDemoComponent,
     EmptyOutlineComponent,

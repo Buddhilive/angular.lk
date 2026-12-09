@@ -6,7 +6,7 @@ const CommitPage: NgDocPage = {
   title: 'Commit',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 36,
+  order: 10,
   demos: { CommitDemoComponent },
 };
 
