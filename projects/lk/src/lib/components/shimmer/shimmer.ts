@@ -11,6 +11,7 @@ import { cn } from '../../utils/cn';
     'data-slot': 'shimmer',
     '[class]': 'hostClass()',
     '[style.animation-duration]': 'durationStyle()',
+    '[style.--shimmer-duration]': 'durationStyle()',
   },
   template: `<ng-content />`,
 })

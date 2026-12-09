@@ -33,7 +33,11 @@ describe('LkNativeSelect', () => {
     const fixture = TestBed.configureTestingModule({ imports: [Host] }).createComponent(Host);
     await fixture.whenStable();
 
+    const wrapper = fixture.nativeElement.querySelector(
+      '[data-slot="native-select-wrapper"]',
+    ) as HTMLElement;
     const select = fixture.nativeElement.querySelector('select') as HTMLSelectElement;
+    expect(wrapper.className).toContain('block');
     expect(select.getAttribute('data-slot')).toBe('native-select');
     expect(select.getAttribute('data-size')).toBe('sm');
     expect(select.getAttribute('aria-invalid')).toBe('true');
