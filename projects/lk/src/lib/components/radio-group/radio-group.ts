@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { type ControlValueAccessor } from '@angular/forms';
 import { type FormValueControl } from '@angular/forms/signals';
-import { Circle, LucideAngularModule } from 'lucide-angular';
+import { LucideCircle } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { LK_FIELD_CONTEXT } from '../../utils/field-context';
 import { createCvaAdapter, nextLkId, provideValueAccessor } from '../../utils/form-control';
@@ -111,7 +111,7 @@ export class LkRadioGroup
  */
 @Component({
   selector: 'lk-radio-group-item',
-  imports: [LucideAngularModule],
+  imports: [LucideCircle],
   host: {
     'data-slot': 'radio-group-item',
     '[attr.data-state]': 'isChecked() ? "checked" : "unchecked"',
@@ -136,14 +136,13 @@ export class LkRadioGroup
         aria-hidden="true"
         class="pointer-events-none relative flex items-center justify-center"
       >
-        <lucide-icon [img]="circleIcon" [size]="8" class="fill-primary text-primary" aria-hidden="true" />
+        <svg lucideCircle [size]="8" class="fill-primary text-primary" aria-hidden="true" />
       </span>
     }
   `,
 })
 export class LkRadioGroupItem {
   protected readonly group = inject(LkRadioGroup);
-  protected readonly circleIcon = Circle;
   private readonly fallbackId = nextLkId('lk-radio-item');
 
   readonly value = input.required<string>();

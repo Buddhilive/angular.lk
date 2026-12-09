@@ -14,7 +14,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { LucideAngularModule, Search } from 'lucide-angular';
+import { LucideSearch } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { nextLkId } from '../../utils/form-control';
 import {
@@ -304,13 +304,13 @@ export class LkCommandShortcut {
 
 @Component({
   selector: 'lk-command-input',
-  imports: [LucideAngularModule],
+  imports: [LucideSearch],
   host: {
     'data-slot': 'command-input-wrapper',
     '[class]': 'wrapperClass()',
   },
   template: `
-    <lucide-icon [img]="searchIcon" class="size-4 shrink-0 opacity-50" aria-hidden="true" />
+    <svg lucideSearch class="size-4 shrink-0 opacity-50" aria-hidden="true" />
     <input
       type="text"
       data-slot="command-input"
@@ -336,7 +336,6 @@ export class LkCommandInput {
   readonly disabled = input<boolean>(false);
   readonly class = input<string>('');
 
-  protected readonly searchIcon = Search;
 
   protected readonly wrapperClass = computed(() =>
     cn('flex h-11 items-center gap-2 border-b px-3', this.class()),

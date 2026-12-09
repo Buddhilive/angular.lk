@@ -1,5 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
-import { ArrowUpIcon, ChevronDownIcon, LucideAngularModule, PlusIcon } from 'lucide-angular';
+import { LucideArrowUp, LucideChevronDown, LucidePlus } from '@lucide/angular';
 import {
   LkDropdownMenuContent,
   LkDropdownMenuGroup,
@@ -22,7 +22,9 @@ interface ModelProviderGroup {
 @Component({
   selector: 'app-model-selector-demo',
   imports: [
-    LucideAngularModule,
+    LucideArrowUp,
+    LucideChevronDown,
+    LucidePlus,
     LkInputGroup,
     LkInputGroupTextarea,
     LkInputGroupAddon,
@@ -56,7 +58,7 @@ interface ModelProviderGroup {
               class="rounded-full"
               aria-label="Attach"
             >
-              <lucide-icon [img]="PlusIcon" class="size-4" aria-hidden="true" />
+              <svg lucidePlus class="size-4" aria-hidden="true" />
             </button>
 
             <button
@@ -70,7 +72,7 @@ interface ModelProviderGroup {
               [attr.aria-label]="'Model: ' + currentModel().name"
             >
               <span>{{ currentModel().name }}</span>
-              <lucide-icon [img]="ChevronDownIcon" class="size-3.5 opacity-60" aria-hidden="true" />
+              <svg lucideChevronDown class="size-3.5 opacity-60" aria-hidden="true" />
             </button>
 
             <button
@@ -84,7 +86,7 @@ interface ModelProviderGroup {
             >
               <span class="text-muted-foreground">Effort</span>
               <span>{{ currentEffort().name }}</span>
-              <lucide-icon [img]="ChevronDownIcon" class="size-3.5 opacity-60" aria-hidden="true" />
+              <svg lucideChevronDown class="size-3.5 opacity-60" aria-hidden="true" />
             </button>
 
             <button
@@ -96,7 +98,7 @@ interface ModelProviderGroup {
               [disabled]="!canSend()"
               aria-label="Send message"
             >
-              <lucide-icon [img]="ArrowUpIcon" class="size-4" aria-hidden="true" />
+              <svg lucideArrowUp class="size-4" aria-hidden="true" />
             </button>
           </lk-input-group-addon>
         </lk-input-group>
@@ -140,9 +142,6 @@ interface ModelProviderGroup {
   `,
 })
 export class ModelSelectorDemoComponent {
-  protected readonly ArrowUpIcon = ArrowUpIcon;
-  protected readonly ChevronDownIcon = ChevronDownIcon;
-  protected readonly PlusIcon = PlusIcon;
 
   readonly providers: readonly ModelProviderGroup[] = [
     {

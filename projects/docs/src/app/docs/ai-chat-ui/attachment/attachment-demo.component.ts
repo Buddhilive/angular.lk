@@ -1,15 +1,14 @@
 import { Component, signal } from '@angular/core';
 import {
-  CheckIcon,
-  ClockIcon,
-  FileCodeIcon,
-  FileTextIcon,
-  FileWarningIcon,
-  LoaderCircleIcon,
-  LucideAngularModule,
-  RefreshCwIcon,
-  XIcon,
-} from 'lucide-angular';
+  LucideCheck,
+  LucideClock,
+  LucideFileCode,
+  LucideFileExclamationPoint,
+  LucideFileText,
+  LucideLoaderCircle,
+  LucideRefreshCw,
+  LucideX,
+} from '@lucide/angular';
 import {
   LkAttachment,
   LkAttachmentAction,
@@ -25,7 +24,14 @@ import {
 @Component({
   selector: 'app-attachment-demo',
   imports: [
-    LucideAngularModule,
+    LucideCheck,
+    LucideClock,
+    LucideFileCode,
+    LucideFileExclamationPoint,
+    LucideFileText,
+    LucideLoaderCircle,
+    LucideRefreshCw,
+    LucideX,
     LkAttachmentGroup,
     LkAttachment,
     LkAttachmentMedia,
@@ -52,7 +58,7 @@ import {
               </lk-attachment-content>
               <lk-attachment-actions>
                 <button lkAttachmentAction [attr.aria-label]="'Remove ' + img.name">
-                  <lucide-icon [img]="XIcon" class="size-3.5" />
+                  <svg lucideX class="size-3.5" />
                 </button>
               </lk-attachment-actions>
             </lk-attachment>
@@ -65,7 +71,7 @@ import {
         <div class="flex flex-col gap-2">
           <lk-attachment state="idle" class="w-full">
             <lk-attachment-media>
-              <lucide-icon [img]="ClockIcon" class="size-4" />
+              <svg lucideClock class="size-4" />
             </lk-attachment-media>
             <lk-attachment-content>
               <span lkAttachmentTitle>selected-file.pdf</span>
@@ -73,14 +79,14 @@ import {
             </lk-attachment-content>
             <lk-attachment-actions>
               <button lkAttachmentAction aria-label="Remove selected-file.pdf">
-                <lucide-icon [img]="XIcon" class="size-3.5" />
+                <svg lucideX class="size-3.5" />
               </button>
             </lk-attachment-actions>
           </lk-attachment>
 
           <lk-attachment state="uploading" class="w-full">
             <lk-attachment-media>
-              <lucide-icon [img]="LoaderCircleIcon" class="size-4 animate-spin" />
+              <svg lucideLoaderCircle class="size-4 animate-spin" />
             </lk-attachment-media>
             <lk-attachment-content>
               <span lkAttachmentTitle>design-system.zip</span>
@@ -88,14 +94,14 @@ import {
             </lk-attachment-content>
             <lk-attachment-actions>
               <button lkAttachmentAction aria-label="Cancel upload">
-                <lucide-icon [img]="XIcon" class="size-3.5" />
+                <svg lucideX class="size-3.5" />
               </button>
             </lk-attachment-actions>
           </lk-attachment>
 
           <lk-attachment state="processing" class="w-full">
             <lk-attachment-media>
-              <lucide-icon [img]="FileTextIcon" class="size-4" />
+              <svg lucideFileText class="size-4" />
             </lk-attachment-media>
             <lk-attachment-content>
               <span lkAttachmentTitle>market-research.pdf</span>
@@ -103,14 +109,14 @@ import {
             </lk-attachment-content>
             <lk-attachment-actions>
               <button lkAttachmentAction aria-label="Remove market-research.pdf">
-                <lucide-icon [img]="XIcon" class="size-3.5" />
+                <svg lucideX class="size-3.5" />
               </button>
             </lk-attachment-actions>
           </lk-attachment>
 
           <lk-attachment state="error" class="w-full">
             <lk-attachment-media>
-              <lucide-icon [img]="FileWarningIcon" class="size-4" />
+              <svg lucideFileExclamationPoint class="size-4" />
             </lk-attachment-media>
             <lk-attachment-content>
               <span lkAttachmentTitle>financial-model.xlsx</span>
@@ -118,17 +124,17 @@ import {
             </lk-attachment-content>
             <lk-attachment-actions>
               <button lkAttachmentAction aria-label="Retry upload">
-                <lucide-icon [img]="RefreshCwIcon" class="size-3.5" />
+                <svg lucideRefreshCw class="size-3.5" />
               </button>
               <button lkAttachmentAction aria-label="Remove financial-model.xlsx">
-                <lucide-icon [img]="XIcon" class="size-3.5" />
+                <svg lucideX class="size-3.5" />
               </button>
             </lk-attachment-actions>
           </lk-attachment>
 
           <lk-attachment state="done" class="w-full">
             <lk-attachment-media>
-              <lucide-icon [img]="CheckIcon" class="size-4" />
+              <svg lucideCheck class="size-4" />
             </lk-attachment-media>
             <lk-attachment-content>
               <span lkAttachmentTitle>uploaded-report.pdf</span>
@@ -136,7 +142,7 @@ import {
             </lk-attachment-content>
             <lk-attachment-actions>
               <button lkAttachmentAction aria-label="Remove uploaded-report.pdf">
-                <lucide-icon [img]="XIcon" class="size-3.5" />
+                <svg lucideX class="size-3.5" />
               </button>
             </lk-attachment-actions>
           </lk-attachment>
@@ -149,7 +155,7 @@ import {
           <lk-attachment size="default">
             <button lkAttachmentTrigger aria-label="Preview message-renderer.tsx" (click)="selected.set('default')"></button>
             <lk-attachment-media>
-              <lucide-icon [img]="FileCodeIcon" class="size-4" />
+              <svg lucideFileCode class="size-4" />
             </lk-attachment-media>
             <lk-attachment-content>
               <span lkAttachmentTitle>message-renderer.tsx</span>
@@ -157,14 +163,14 @@ import {
             </lk-attachment-content>
             <lk-attachment-actions>
               <button lkAttachmentAction aria-label="Remove message-renderer.tsx" (click)="selected.set('removed')">
-                <lucide-icon [img]="XIcon" class="size-3.5" />
+                <svg lucideX class="size-3.5" />
               </button>
             </lk-attachment-actions>
           </lk-attachment>
 
           <lk-attachment size="sm">
             <lk-attachment-media>
-              <lucide-icon [img]="FileTextIcon" class="size-4" />
+              <svg lucideFileText class="size-4" />
             </lk-attachment-media>
             <lk-attachment-content>
               <span lkAttachmentTitle>notes.md</span>
@@ -174,7 +180,7 @@ import {
 
           <lk-attachment size="xs">
             <lk-attachment-media>
-              <lucide-icon [img]="FileTextIcon" class="size-3.5" />
+              <svg lucideFileText class="size-3.5" />
             </lk-attachment-media>
             <lk-attachment-content>
               <span lkAttachmentTitle>spec.txt</span>
@@ -186,14 +192,6 @@ import {
   `,
 })
 export class AttachmentDemoComponent {
-  protected readonly CheckIcon = CheckIcon;
-  protected readonly ClockIcon = ClockIcon;
-  protected readonly FileCodeIcon = FileCodeIcon;
-  protected readonly FileTextIcon = FileTextIcon;
-  protected readonly FileWarningIcon = FileWarningIcon;
-  protected readonly LoaderCircleIcon = LoaderCircleIcon;
-  protected readonly RefreshCwIcon = RefreshCwIcon;
-  protected readonly XIcon = XIcon;
   readonly selected = signal<string | null>(null);
 
   protected readonly images = [

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Slash } from 'lucide-angular';
+import { LucideSlash } from '@lucide/angular';
 import {
   LkBreadcrumb,
   LkBreadcrumbItem,
@@ -44,5 +44,5 @@ import {
   `,
 })
 export class BreadcrumbSeparatorComponent {
-  protected readonly Slash = Slash;
+  protected readonly Slash = LucideSlash;
 }

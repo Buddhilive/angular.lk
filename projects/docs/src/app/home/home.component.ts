@@ -1,6 +1,12 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ArrowRight, Check, Copy, RotateCcw, Terminal } from 'lucide-angular';
+import {
+  LucideArrowRight,
+  LucideCheck,
+  LucideCopy,
+  LucideRotateCcw,
+  LucideTerminal,
+} from '@lucide/angular';
 import {
   LkButton,
   LkCard,
@@ -550,11 +556,11 @@ interface ThemeSwatchOption {
 export class HomeComponent {
   protected readonly themeService = inject(ThemeService);
 
-  protected readonly arrowRightIcon = ArrowRight;
-  protected readonly checkIcon = Check;
-  protected readonly copyIcon = Copy;
-  protected readonly resetIcon = RotateCcw;
-  protected readonly terminalIcon = Terminal;
+  protected readonly arrowRightIcon = LucideArrowRight;
+  protected readonly checkIcon = LucideCheck;
+  protected readonly copyIcon = LucideCopy;
+  protected readonly resetIcon = LucideRotateCcw;
+  protected readonly terminalIcon = LucideTerminal;
 
   protected readonly cliInitCommand = 'npx @buddhilive/cli init';
   protected readonly cliAddCommand =

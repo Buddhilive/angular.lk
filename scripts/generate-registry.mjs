@@ -62,7 +62,7 @@ const EXTERNAL_NPM_PACKAGES = new Set([
   'class-variance-authority',
   'clsx',
   'echarts',
-  'lucide-angular',
+  '@lucide/angular',
   'marked',
   'shiki',
   'tailwind-merge',

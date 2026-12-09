@@ -1,5 +1,10 @@
 import { Component } from '@angular/core';
-import { Home, Inbox, LucideAngularModule, Settings } from 'lucide-angular';
+import {
+  LucideDynamicIcon,
+  LucideHouse,
+  LucideInbox,
+  LucideSettings,
+} from '@lucide/angular';
 import {
   LkSidebar,
   LkSidebarContent,
@@ -30,7 +35,7 @@ import {
     LkSidebarTrigger,
     LkSidebarRail,
     LkSidebarInset,
-    LucideAngularModule,
+    LucideDynamicIcon,
   ],
   template: `
     <div class="relative h-[320px] overflow-hidden rounded-lg border">
@@ -44,7 +49,7 @@ import {
                   @for (item of items; track item.title) {
                     <li lkSidebarMenuItem>
                       <a lkSidebarMenuButton [isActive]="item.active" [tooltip]="item.title">
-                        <lucide-icon [img]="item.icon" class="size-4" />
+                        <svg [lucideIcon]="item.icon" class="size-4" />
                         <span>{{ item.title }}</span>
                       </a>
                     </li>
@@ -67,8 +72,8 @@ import {
 })
 export class SidebarDemoComponent {
   readonly items = [
-    { title: 'Home', icon: Home, active: true },
-    { title: 'Inbox', icon: Inbox, active: false },
-    { title: 'Settings', icon: Settings, active: false },
+    { title: 'Home', icon: LucideHouse, active: true },
+    { title: 'Inbox', icon: LucideInbox, active: false },
+    { title: 'Settings', icon: LucideSettings, active: false },
   ];
 }

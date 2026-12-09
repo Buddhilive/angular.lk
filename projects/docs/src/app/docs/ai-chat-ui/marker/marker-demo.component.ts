@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { LucideAngularModule, SparklesIcon } from 'lucide-angular';
+import { LucideSparkles } from '@lucide/angular';
 import { LkMarker, LkMarkerContent, LkMarkerIcon } from 'lk';
 
 @Component({
   selector: 'app-marker-demo',
-  imports: [LucideAngularModule, LkMarker, LkMarkerIcon, LkMarkerContent],
+  imports: [LucideSparkles, LkMarker, LkMarkerIcon, LkMarkerContent],
   template: `
     <div class="flex w-full max-w-md flex-col gap-4">
       <lk-marker variant="separator">
@@ -13,7 +13,7 @@ import { LkMarker, LkMarkerContent, LkMarkerIcon } from 'lk';
 
       <lk-marker>
         <span lkMarkerIcon>
-          <lucide-icon [img]="SparklesIcon" class="size-4" />
+          <svg lucideSparkles class="size-4" />
         </span>
         <span lkMarkerContent>Model switched to Gemini 4</span>
       </lk-marker>
@@ -25,5 +25,4 @@ import { LkMarker, LkMarkerContent, LkMarkerIcon } from 'lk';
   `,
 })
 export class MarkerDemoComponent {
-  protected readonly SparklesIcon = SparklesIcon;
 }

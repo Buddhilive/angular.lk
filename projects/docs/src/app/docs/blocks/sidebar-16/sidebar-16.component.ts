@@ -1,17 +1,17 @@
 import { Component } from '@angular/core';
 import {
-  BookOpen,
-  Bot,
-  Command,
-  Frame,
-  LifeBuoy,
-  Map,
-  PieChart,
-  Search,
-  Send,
-  Settings2,
-  SquareTerminal,
-} from 'lucide-angular';
+  LucideBookOpen,
+  LucideBot,
+  LucideChartPie,
+  LucideCommand,
+  LucideFrame,
+  LucideLifeBuoy,
+  LucideMap,
+  LucideSearch,
+  LucideSend,
+  LucideSettings2,
+  LucideSquareTerminal,
+} from '@lucide/angular';
 import {
   LkAvatar,
   LkAvatarFallback,
@@ -197,23 +197,23 @@ import { SIDEBAR_USER } from '../shared/sidebar-data';
   `,
 })
 export class Sidebar16Component {
-  protected readonly SearchIcon = Search;
-  protected readonly CommandIcon = Command;
+  protected readonly SearchIcon = LucideSearch;
+  protected readonly CommandIcon = LucideCommand;
   protected readonly user = SIDEBAR_USER;
 
   protected readonly navMain = [
-    { title: 'Playground', url: '#playground', icon: SquareTerminal, isActive: true },
-    { title: 'Models', url: '#models', icon: Bot, isActive: false },
-    { title: 'Documentation', url: '#docs', icon: BookOpen, isActive: false },
-    { title: 'Settings', url: '#settings', icon: Settings2, isActive: false },
+    { title: 'Playground', url: '#playground', icon: LucideSquareTerminal, isActive: true },
+    { title: 'Models', url: '#models', icon: LucideBot, isActive: false },
+    { title: 'Documentation', url: '#docs', icon: LucideBookOpen, isActive: false },
+    { title: 'Settings', url: '#settings', icon: LucideSettings2, isActive: false },
   ];
   protected readonly projects = [
-    { name: 'Design Engineering', url: '#design', icon: Frame },
-    { name: 'Sales & Marketing', url: '#sales', icon: PieChart },
-    { name: 'Travel', url: '#travel', icon: Map },
+    { name: 'Design Engineering', url: '#design', icon: LucideFrame },
+    { name: 'Sales & Marketing', url: '#sales', icon: LucideChartPie },
+    { name: 'Travel', url: '#travel', icon: LucideMap },
   ];
   protected readonly navSecondary = [
-    { title: 'Support', url: '#support', icon: LifeBuoy },
-    { title: 'Feedback', url: '#feedback', icon: Send },
+    { title: 'Support', url: '#support', icon: LucideLifeBuoy },
+    { title: 'Feedback', url: '#feedback', icon: LucideSend },
   ];
 }

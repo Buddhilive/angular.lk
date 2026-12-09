@@ -1,23 +1,23 @@
 import { Component, computed, signal } from '@angular/core';
 import {
-  BarChart3,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  Database,
-  FileText,
-  Folder,
-  HelpCircle,
-  LayoutDashboard,
-  ListChecks,
-  Loader2,
-  PlusCircle,
-  Search,
-  Settings,
-  TrendingDown,
-  TrendingUp,
-  Users,
-} from 'lucide-angular';
+  LucideChartColumn,
+  LucideChevronLeft,
+  LucideChevronRight,
+  LucideCircleCheckBig,
+  LucideCirclePlus,
+  LucideCircleQuestionMark,
+  LucideDatabase,
+  LucideFileText,
+  LucideFolder,
+  LucideLayoutDashboard,
+  LucideListChecks,
+  LucideLoaderCircle,
+  LucideSearch,
+  LucideSettings,
+  LucideTrendingDown,
+  LucideTrendingUp,
+  LucideUsers,
+} from '@lucide/angular';
 import {
   LkAvatar,
   LkAvatarFallback,
@@ -445,13 +445,13 @@ type TimeRange = '90d' | '30d' | '7d';
   `,
 })
 export class Dashboard01Component {
-  protected readonly PlusCircleIcon = PlusCircle;
-  protected readonly TrendUpIcon = TrendingUp;
-  protected readonly TrendDownIcon = TrendingDown;
-  protected readonly CheckIcon = CheckCircle2;
-  protected readonly LoaderIcon = Loader2;
-  protected readonly ChevronLeftIcon = ChevronLeft;
-  protected readonly ChevronRightIcon = ChevronRight;
+  protected readonly PlusCircleIcon = LucideCirclePlus;
+  protected readonly TrendUpIcon = LucideTrendingUp;
+  protected readonly TrendDownIcon = LucideTrendingDown;
+  protected readonly CheckIcon = LucideCircleCheckBig;
+  protected readonly LoaderIcon = LucideLoaderCircle;
+  protected readonly ChevronLeftIcon = LucideChevronLeft;
+  protected readonly ChevronRightIcon = LucideChevronRight;
 
   protected readonly user = SIDEBAR_USER;
   protected readonly rows = DASHBOARD_ROWS;
@@ -462,22 +462,22 @@ export class Dashboard01Component {
   private readonly pageSize = 5;
 
   protected readonly navMain = [
-    { title: 'Dashboard', url: '#dashboard', icon: LayoutDashboard },
-    { title: 'Lifecycle', url: '#lifecycle', icon: ListChecks },
-    { title: 'Analytics', url: '#analytics', icon: BarChart3 },
-    { title: 'Projects', url: '#projects', icon: Folder },
-    { title: 'Team', url: '#team', icon: Users },
+    { title: 'Dashboard', url: '#dashboard', icon: LucideLayoutDashboard },
+    { title: 'Lifecycle', url: '#lifecycle', icon: LucideListChecks },
+    { title: 'Analytics', url: '#analytics', icon: LucideChartColumn },
+    { title: 'Projects', url: '#projects', icon: LucideFolder },
+    { title: 'Team', url: '#team', icon: LucideUsers },
   ];
 
   protected readonly documents = [
-    { name: 'Data Library', url: '#data-library', icon: Database },
-    { name: 'Reports', url: '#reports', icon: FileText },
+    { name: 'Data Library', url: '#data-library', icon: LucideDatabase },
+    { name: 'Reports', url: '#reports', icon: LucideFileText },
   ];
 
   protected readonly navSecondary = [
-    { title: 'Settings', url: '#settings', icon: Settings },
-    { title: 'Get Help', url: '#help', icon: HelpCircle },
-    { title: 'Search', url: '#search', icon: Search },
+    { title: 'Settings', url: '#settings', icon: LucideSettings },
+    { title: 'Get Help', url: '#help', icon: LucideCircleQuestionMark },
+    { title: 'Search', url: '#search', icon: LucideSearch },
   ];
 
   protected readonly metricCards = [

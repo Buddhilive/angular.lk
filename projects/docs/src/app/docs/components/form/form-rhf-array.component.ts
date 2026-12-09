@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { X } from 'lucide-angular';
+import { LucideX } from '@lucide/angular';
 import {
   LkButton,
   LkCard,
@@ -127,7 +127,7 @@ import {
 })
 export class FormRhfArrayComponent {
   private readonly fb = inject(FormBuilder);
-  protected readonly xIcon = X;
+  protected readonly xIcon = LucideX;
 
   readonly form = this.fb.group({
     emails: this.fb.array([this.createEmailControl(), this.createEmailControl()]),

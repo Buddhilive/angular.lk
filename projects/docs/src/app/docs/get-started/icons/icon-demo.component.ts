@@ -1,5 +1,11 @@
 import { Component } from '@angular/core';
-import { AlertCircle, Check, Compass, Layers, Sparkles } from 'lucide-angular';
+import {
+  LucideCheck,
+  LucideCircleExclamationPoint,
+  LucideCompass,
+  LucideLayers,
+  LucideSparkles,
+} from '@lucide/angular';
 import { LkIcon } from 'lk';
 
 @Component({
@@ -45,9 +51,9 @@ import { LkIcon } from 'lk';
 })
 export class IconDemoComponent {
   protected readonly sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
-  protected readonly compassIcon = Compass;
-  protected readonly checkIcon = Check;
-  protected readonly layersIcon = Layers;
-  protected readonly alertIcon = AlertCircle;
-  protected readonly sparklesIcon = Sparkles;
+  protected readonly compassIcon = LucideCompass;
+  protected readonly checkIcon = LucideCheck;
+  protected readonly layersIcon = LucideLayers;
+  protected readonly alertIcon = LucideCircleExclamationPoint;
+  protected readonly sparklesIcon = LucideSparkles;
 }

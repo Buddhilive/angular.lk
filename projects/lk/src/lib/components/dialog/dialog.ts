@@ -13,7 +13,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { LucideAngularModule, X } from 'lucide-angular';
+import { LucideX } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import {
   isDialogBackdropClick,
@@ -117,7 +117,7 @@ export class LkDialogClose {
  */
 @Component({
   selector: 'lk-dialog-content',
-  imports: [LucideAngularModule],
+  imports: [LucideX],
   template: `
     <dialog
       #dialogEl
@@ -139,7 +139,7 @@ export class LkDialogClose {
             (click)="ctx.setOpen(false)"
             class="absolute top-4 right-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
           >
-            <lucide-icon [img]="XIcon" class="size-4" aria-hidden="true" />
+            <svg lucideX class="size-4" aria-hidden="true" />
             <span class="sr-only">Close</span>
           </button>
         }
@@ -152,7 +152,6 @@ export class LkDialogClose {
 })
 export class LkDialogContent implements OnDestroy {
   protected readonly ctx = inject(LK_DIALOG_CONTEXT);
-  protected readonly XIcon = X;
 
   readonly showCloseButton = input(true, { transform: booleanAttribute });
   readonly closeOnBackdrop = input(true, { transform: booleanAttribute });

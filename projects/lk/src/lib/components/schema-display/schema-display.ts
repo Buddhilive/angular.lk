@@ -1,5 +1,5 @@
 import { booleanAttribute, Component, computed, Directive, forwardRef, inject, InjectionToken, input, model } from '@angular/core';
-import { ChevronDownIcon, LucideAngularModule } from 'lucide-angular';
+import { LucideChevronDown } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { LkCollapsible, LkCollapsibleContent, LkCollapsibleTrigger } from '../collapsible';
 
@@ -236,7 +236,7 @@ export class LkSchemaDisplayContent {
 
 @Component({
   selector: 'lk-schema-display-parameters',
-  imports: [LkCollapsible, LkCollapsibleTrigger, LkCollapsibleContent, LucideAngularModule],
+  imports: [LkCollapsible, LkCollapsibleTrigger, LkCollapsibleContent, LucideChevronDown],
   host: {
     'data-slot': 'schema-display-parameters',
     class: 'block',
@@ -248,8 +248,8 @@ export class LkSchemaDisplayContent {
         class="flex cursor-pointer items-center justify-between px-4 py-2.5 text-xs font-medium text-foreground hover:bg-muted/30"
       >
         <span>Parameters</span>
-        <lucide-icon
-          [img]="ChevronDownIcon"
+        <svg lucideChevronDown
+         
           class="size-3.5 text-muted-foreground transition-transform duration-200"
           [class.rotate-180]="open()"
           aria-hidden="true"
@@ -264,7 +264,6 @@ export class LkSchemaDisplayContent {
   `,
 })
 export class LkSchemaDisplayParameters {
-  protected readonly ChevronDownIcon = ChevronDownIcon;
   readonly open = model(true);
 }
 
@@ -306,7 +305,7 @@ export class LkSchemaDisplayParameter {
 
 @Component({
   selector: 'lk-schema-display-request',
-  imports: [LkCollapsible, LkCollapsibleTrigger, LkCollapsibleContent, LucideAngularModule],
+  imports: [LkCollapsible, LkCollapsibleTrigger, LkCollapsibleContent, LucideChevronDown],
   host: {
     'data-slot': 'schema-display-request',
     class: 'block',
@@ -318,8 +317,8 @@ export class LkSchemaDisplayParameter {
         class="flex cursor-pointer items-center justify-between px-4 py-2.5 text-xs font-medium text-foreground hover:bg-muted/30"
       >
         <span>Request Body</span>
-        <lucide-icon
-          [img]="ChevronDownIcon"
+        <svg lucideChevronDown
+         
           class="size-3.5 text-muted-foreground transition-transform duration-200"
           [class.rotate-180]="open()"
           aria-hidden="true"
@@ -334,13 +333,12 @@ export class LkSchemaDisplayParameter {
   `,
 })
 export class LkSchemaDisplayRequest {
-  protected readonly ChevronDownIcon = ChevronDownIcon;
   readonly open = model(true);
 }
 
 @Component({
   selector: 'lk-schema-display-response',
-  imports: [LkCollapsible, LkCollapsibleTrigger, LkCollapsibleContent, LucideAngularModule],
+  imports: [LkCollapsible, LkCollapsibleTrigger, LkCollapsibleContent, LucideChevronDown],
   host: {
     'data-slot': 'schema-display-response',
     class: 'block',
@@ -352,8 +350,8 @@ export class LkSchemaDisplayRequest {
         class="flex cursor-pointer items-center justify-between px-4 py-2.5 text-xs font-medium text-foreground hover:bg-muted/30"
       >
         <span>Response Schema</span>
-        <lucide-icon
-          [img]="ChevronDownIcon"
+        <svg lucideChevronDown
+         
           class="size-3.5 text-muted-foreground transition-transform duration-200"
           [class.rotate-180]="open()"
           aria-hidden="true"
@@ -368,7 +366,6 @@ export class LkSchemaDisplayRequest {
   `,
 })
 export class LkSchemaDisplayResponse {
-  protected readonly ChevronDownIcon = ChevronDownIcon;
   readonly open = model(true);
 }
 

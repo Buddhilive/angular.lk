@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { applyEach, email, form, FormField, required } from '@angular/forms/signals';
-import { X } from 'lucide-angular';
+import { LucideX } from '@lucide/angular';
 import {
   LkButton,
   LkCard,
@@ -128,7 +128,7 @@ import {
   `,
 })
 export class FormFormischArrayComponent {
-  protected readonly xIcon = X;
+  protected readonly xIcon = LucideX;
 
   readonly model = signal({ emails: [{ address: '' }, { address: '' }] });
   readonly sf = form(this.model, (p) => {

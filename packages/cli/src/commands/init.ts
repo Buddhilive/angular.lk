@@ -33,7 +33,7 @@ export const CORE_DEPENDENCIES = [
   'clsx',
   'tailwind-merge',
   'class-variance-authority',
-  'lucide-angular',
+  '@lucide/angular',
 ];
 
 export interface InitOptions {
@@ -127,7 +127,7 @@ export async function runInit(options: InitOptions): Promise<RawConfig> {
         baseColor: baseColorDefault,
         cssVariables: true,
       },
-      iconLibrary: 'lucide-angular',
+      iconLibrary: '@lucide/angular',
       aliases: {
         components: `${defaultPrefix}/components`,
         ui: `${defaultPrefix}/components/ui`,
@@ -184,7 +184,7 @@ export async function runInit(options: InitOptions): Promise<RawConfig> {
         baseColor: answers.baseColor ?? baseColorDefault,
         cssVariables: true,
       },
-      iconLibrary: 'lucide-angular',
+      iconLibrary: '@lucide/angular',
       aliases: {
         components: answers.components,
         ui: `${answers.components}/ui`,

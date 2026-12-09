@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { GalleryVerticalEnd } from 'lucide-angular';
+import { LucideGalleryVerticalEnd } from '@lucide/angular';
 import {
   LkBreadcrumb,
   LkBreadcrumbItem,
@@ -132,7 +132,7 @@ import { SIDEBAR_DOCS_NAV } from '../shared/sidebar-data';
   `,
 })
 export class Sidebar03Component {
-  protected readonly BrandIcon = GalleryVerticalEnd;
+  protected readonly BrandIcon = LucideGalleryVerticalEnd;
   protected readonly navGroups = SIDEBAR_DOCS_NAV;
   protected readonly activeItem = signal('Data Fetching');
 }

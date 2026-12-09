@@ -19,7 +19,7 @@ npx @buddhilive/cli add button card dialog tabs switch
 ### Option 2: Library Package
 
 ```bash
-npm install @buddhilive/lk @angular/cdk lucide-angular class-variance-authority clsx tailwind-merge
+npm install @buddhilive/lk @angular/cdk @lucide/angular class-variance-authority clsx tailwind-merge
 ```
 
 Import Tailwind CSS v4 and `@buddhilive/lk` tokens in your global stylesheet (`src/styles.css`):

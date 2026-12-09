@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { ArrowLeftIcon, ArrowRightIcon, LucideAngularModule } from 'lucide-angular';
+import { LucideArrowLeft, LucideArrowRight } from '@lucide/angular';
 import {
   LkWebPreview,
   LkWebPreviewBody,
@@ -13,7 +13,8 @@ import {
 @Component({
   selector: 'app-web-preview-demo',
   imports: [
-    LucideAngularModule,
+    LucideArrowLeft,
+    LucideArrowRight,
     LkWebPreview,
     LkWebPreviewNavigation,
     LkWebPreviewNavigationButton,
@@ -26,10 +27,10 @@ import {
       <lk-web-preview [(consoleOpen)]="consoleOpen">
         <lk-web-preview-navigation>
           <button lkWebPreviewNavigationButton tooltip="Back">
-            <lucide-icon [img]="ArrowLeftIcon" class="size-3.5" aria-hidden="true" />
+            <svg lucideArrowLeft class="size-3.5" aria-hidden="true" />
           </button>
           <button lkWebPreviewNavigationButton tooltip="Forward" [disabled]="true">
-            <lucide-icon [img]="ArrowRightIcon" class="size-3.5" aria-hidden="true" />
+            <svg lucideArrowRight class="size-3.5" aria-hidden="true" />
           </button>
           <lk-web-preview-url placeholder="sandbox://preview/index.html" />
         </lk-web-preview-navigation>
@@ -40,8 +41,6 @@ import {
   `,
 })
 export class WebPreviewDemoComponent {
-  protected readonly ArrowLeftIcon = ArrowLeftIcon;
-  protected readonly ArrowRightIcon = ArrowRightIcon;
   readonly consoleOpen = signal(true);
   readonly logs = signal<WebPreviewLogEntry[]>([
     { level: 'log', message: 'Preview mounted in sandboxed iframe', timestamp: '09:20:01' },

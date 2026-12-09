@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { type ControlValueAccessor } from '@angular/forms';
 import { type FormCheckboxControl } from '@angular/forms/signals';
-import { Check, LucideAngularModule, Minus } from 'lucide-angular';
+import { LucideCheck, LucideMinus } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { LK_FIELD_CONTEXT } from '../../utils/field-context';
 import { createCvaAdapter, nextLkId, provideValueAccessor } from '../../utils/form-control';
@@ -19,7 +19,7 @@ import { createCvaAdapter, nextLkId, provideValueAccessor } from '../../utils/fo
  */
 @Component({
   selector: 'lk-checkbox',
-  imports: [LucideAngularModule],
+  imports: [LucideCheck, LucideMinus],
   providers: [provideValueAccessor(LkCheckbox)],
   host: {
     'data-slot': 'checkbox',
@@ -48,9 +48,9 @@ import { createCvaAdapter, nextLkId, provideValueAccessor } from '../../utils/fo
       class="pointer-events-none grid size-full place-content-center text-current transition-none"
     >
       @if (indeterminate()) {
-        <lucide-icon [img]="minusIcon" [size]="14" strokeWidth="2.5" aria-hidden="true" />
+        <svg lucideMinus [size]="14" strokeWidth="2.5" aria-hidden="true" />
       } @else if (checked()) {
-        <lucide-icon [img]="checkIcon" [size]="14" strokeWidth="2.5" aria-hidden="true" />
+        <svg lucideCheck [size]="14" strokeWidth="2.5" aria-hidden="true" />
       }
     </span>
   `,
@@ -60,8 +60,6 @@ export class LkCheckbox implements FormCheckboxControl, ControlValueAccessor {
   private readonly cva = createCvaAdapter<boolean>();
   private readonly fallbackId = nextLkId('lk-checkbox');
 
-  protected readonly checkIcon = Check;
-  protected readonly minusIcon = Minus;
 
   readonly checked = model<boolean>(false);
   readonly indeterminate = model<boolean>(false);

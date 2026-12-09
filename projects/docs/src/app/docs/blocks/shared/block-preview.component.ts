@@ -1,7 +1,15 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Component, computed, inject, input, PLATFORM_ID, signal } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { Check, Copy, ExternalLink, Monitor, Smartphone, Tablet, Terminal } from 'lucide-angular';
+import {
+  LucideCheck,
+  LucideCopy,
+  LucideExternalLink,
+  LucideMonitor,
+  LucideSmartphone,
+  LucideTablet,
+  LucideTerminal,
+} from '@lucide/angular';
 import { LkButton, LkIcon, cn } from 'lk';
 
 type ViewportSize = 'desktop' | 'tablet' | 'mobile';
@@ -116,13 +124,13 @@ export class BlockPreviewComponent {
   protected readonly copied = signal(false);
   protected readonly isBrowser = isPlatformBrowser(this.platformId);
 
-  protected readonly MonitorIcon = Monitor;
-  protected readonly TabletIcon = Tablet;
-  protected readonly SmartphoneIcon = Smartphone;
-  protected readonly ExternalLinkIcon = ExternalLink;
-  protected readonly TerminalIcon = Terminal;
-  protected readonly CopyIcon = Copy;
-  protected readonly CheckIcon = Check;
+  protected readonly MonitorIcon = LucideMonitor;
+  protected readonly TabletIcon = LucideTablet;
+  protected readonly SmartphoneIcon = LucideSmartphone;
+  protected readonly ExternalLinkIcon = LucideExternalLink;
+  protected readonly TerminalIcon = LucideTerminal;
+  protected readonly CopyIcon = LucideCopy;
+  protected readonly CheckIcon = LucideCheck;
 
   protected readonly cliCommand = computed(() => `npx @buddhilive/cli add ${this.blockName()}`);
   protected readonly rawUrl = computed(() => `/blocks/preview/${this.blockName()}`);

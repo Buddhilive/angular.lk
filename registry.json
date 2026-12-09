@@ -218,7 +218,7 @@
         "ui"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn"
@@ -243,7 +243,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "badge",
@@ -340,7 +340,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -411,7 +411,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -482,7 +482,7 @@
         "ui"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn"
@@ -574,7 +574,7 @@
         "ui"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -604,7 +604,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -653,7 +653,7 @@
         "ui"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn"
@@ -678,7 +678,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -738,7 +738,7 @@
         "ui"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -765,7 +765,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -791,7 +791,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -842,7 +842,7 @@
       ],
       "dependencies": [
         "@angular/cdk",
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -870,7 +870,7 @@
         "ui"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -897,7 +897,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -975,7 +975,7 @@
       ],
       "dependencies": [
         "@angular/cdk",
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -1001,7 +1001,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -1028,7 +1028,7 @@
         "ui"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -1098,7 +1098,7 @@
       ],
       "dependencies": [
         "@angular/cdk",
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -1147,7 +1147,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -1197,7 +1197,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn"
@@ -1267,12 +1267,12 @@
       "name": "icon",
       "type": "registry:ui",
       "title": "Icon",
-      "description": "Accessible wrapper around `lucide-angular` icons. Defaults to decorative (`aria-hidden=\"true\"`) unless a non-empty `label` is provided.",
+      "description": "Accessible wrapper around `@lucide/angular` icons. Defaults to decorative (`aria-hidden=\"true\"`) unless a non-empty `label` is provided.",
       "categories": [
         "ui"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn"
@@ -1293,7 +1293,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "badge",
@@ -1369,7 +1369,7 @@
         "ui"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -1418,7 +1418,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -1529,7 +1529,7 @@
       ],
       "dependencies": [
         "@angular/cdk",
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -1555,7 +1555,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -1583,7 +1583,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -1621,7 +1621,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -1675,7 +1675,7 @@
         "ui"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -1702,7 +1702,7 @@
       ],
       "dependencies": [
         "@angular/cdk",
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -1729,7 +1729,7 @@
       ],
       "dependencies": [
         "@angular/cdk",
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -1756,7 +1756,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn"
@@ -1781,7 +1781,7 @@
         "ui"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -1829,7 +1829,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -1906,7 +1906,7 @@
       ],
       "dependencies": [
         "@angular/cdk",
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -1937,7 +1937,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -1964,7 +1964,7 @@
         "ui"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -1991,7 +1991,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -2019,7 +2019,7 @@
         "ui"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn"
@@ -2044,7 +2044,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -2071,7 +2071,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -2120,7 +2120,7 @@
       ],
       "dependencies": [
         "@angular/cdk",
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -2169,7 +2169,7 @@
         "ui"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -2217,7 +2217,7 @@
         "ui"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -2295,7 +2295,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -2322,7 +2322,7 @@
         "ui"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -2349,7 +2349,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -2376,7 +2376,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -2402,7 +2402,7 @@
         "ui"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn"
@@ -2427,7 +2427,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -2454,7 +2454,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "badge",
@@ -2573,7 +2573,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -2599,7 +2599,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -2627,7 +2627,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "badge",
@@ -2726,7 +2726,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "badge",
@@ -2780,7 +2780,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "cn",
@@ -2828,7 +2828,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -2858,7 +2858,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -2902,7 +2902,7 @@
         "dashboard"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "avatar",
@@ -2961,7 +2961,7 @@
         "login"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -2986,7 +2986,7 @@
         "login"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -3034,7 +3034,7 @@
         "login"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -3059,7 +3059,7 @@
         "sidebar"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "breadcrumb",
@@ -3087,7 +3087,7 @@
         "sidebar"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "breadcrumb",
@@ -3116,7 +3116,7 @@
         "sidebar"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "breadcrumb",
@@ -3142,7 +3142,7 @@
         "sidebar"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "breadcrumb",
@@ -3168,7 +3168,7 @@
         "sidebar"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "breadcrumb",
@@ -3196,7 +3196,7 @@
         "sidebar"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "breadcrumb",
@@ -3226,7 +3226,7 @@
         "sidebar"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "avatar",
@@ -3256,7 +3256,7 @@
         "sidebar"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "avatar",
@@ -3285,7 +3285,7 @@
         "sidebar"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "avatar",
@@ -3314,7 +3314,7 @@
         "sidebar"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "breadcrumb",
@@ -3343,7 +3343,7 @@
         "sidebar"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "breadcrumb",
@@ -3369,7 +3369,7 @@
         "sidebar"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "avatar",
@@ -3399,7 +3399,7 @@
         "sidebar"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "breadcrumb",
@@ -3446,7 +3446,7 @@
         "sidebar"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "avatar",
@@ -3474,7 +3474,7 @@
         "sidebar"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "avatar",
@@ -3525,7 +3525,7 @@
         "signup"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -3550,7 +3550,7 @@
         "signup"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -3598,7 +3598,7 @@
         "signup"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "button",
@@ -3623,7 +3623,7 @@
         "ai-elements"
       ],
       "dependencies": [
-        "lucide-angular"
+        "@lucide/angular"
       ],
       "registryDependencies": [
         "attachment",

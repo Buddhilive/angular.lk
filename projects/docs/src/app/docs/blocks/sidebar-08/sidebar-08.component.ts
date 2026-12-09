@@ -1,20 +1,20 @@
 import { Component } from '@angular/core';
 import {
-  BookOpen,
-  Bot,
-  ChevronRight,
-  ChevronsUpDown,
-  Command,
-  Frame,
-  LifeBuoy,
-  LogOut,
-  Map,
-  PieChart,
-  Send,
-  Settings2,
-  Sparkles,
-  SquareTerminal,
-} from 'lucide-angular';
+  LucideBookOpen,
+  LucideBot,
+  LucideChartPie,
+  LucideChevronRight,
+  LucideChevronsUpDown,
+  LucideCommand,
+  LucideFrame,
+  LucideLifeBuoy,
+  LucideLogOut,
+  LucideMap,
+  LucideSend,
+  LucideSettings2,
+  LucideSparkles,
+  LucideSquareTerminal,
+} from '@lucide/angular';
 import {
   LkAvatar,
   LkAvatarFallback,
@@ -229,18 +229,18 @@ import { SIDEBAR_USER } from '../shared/sidebar-data';
   `,
 })
 export class Sidebar08Component {
-  protected readonly CommandIcon = Command;
-  protected readonly ChevronRightIcon = ChevronRight;
-  protected readonly ChevronsIcon = ChevronsUpDown;
-  protected readonly SparklesIcon = Sparkles;
-  protected readonly LogOutIcon = LogOut;
+  protected readonly CommandIcon = LucideCommand;
+  protected readonly ChevronRightIcon = LucideChevronRight;
+  protected readonly ChevronsIcon = LucideChevronsUpDown;
+  protected readonly SparklesIcon = LucideSparkles;
+  protected readonly LogOutIcon = LucideLogOut;
 
   protected readonly user = SIDEBAR_USER;
   protected readonly navMain = [
     {
       title: 'Playground',
       url: '#playground',
-      icon: SquareTerminal,
+      icon: LucideSquareTerminal,
       isActive: true,
       items: [
         { title: 'History', url: '#history' },
@@ -251,23 +251,23 @@ export class Sidebar08Component {
     {
       title: 'Models',
       url: '#models',
-      icon: Bot,
+      icon: LucideBot,
       isActive: false,
       items: [
         { title: 'Genesis', url: '#genesis' },
         { title: 'Explorer', url: '#explorer' },
       ],
     },
-    { title: 'Documentation', url: '#docs', icon: BookOpen, isActive: false, items: [] },
-    { title: 'Settings', url: '#settings', icon: Settings2, isActive: false, items: [] },
+    { title: 'Documentation', url: '#docs', icon: LucideBookOpen, isActive: false, items: [] },
+    { title: 'Settings', url: '#settings', icon: LucideSettings2, isActive: false, items: [] },
   ];
   protected readonly projects = [
-    { name: 'Design Engineering', url: '#design', icon: Frame },
-    { name: 'Sales & Marketing', url: '#sales', icon: PieChart },
-    { name: 'Travel', url: '#travel', icon: Map },
+    { name: 'Design Engineering', url: '#design', icon: LucideFrame },
+    { name: 'Sales & Marketing', url: '#sales', icon: LucideChartPie },
+    { name: 'Travel', url: '#travel', icon: LucideMap },
   ];
   protected readonly navSecondary = [
-    { title: 'Support', url: '#support', icon: LifeBuoy },
-    { title: 'Feedback', url: '#feedback', icon: Send },
+    { title: 'Support', url: '#support', icon: LucideLifeBuoy },
+    { title: 'Feedback', url: '#feedback', icon: LucideSend },
   ];
 }

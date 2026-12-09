@@ -1,5 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { Calendar, Home, Inbox, Plus, Search, Sparkles } from 'lucide-angular';
+import {
+  LucideCalendar,
+  LucideHouse,
+  LucideInbox,
+  LucidePlus,
+  LucideSearch,
+  LucideSparkles,
+} from '@lucide/angular';
 import {
   LkAvatar,
   LkAvatarFallback,
@@ -152,15 +159,15 @@ import { SIDEBAR_USER } from '../shared/sidebar-data';
   `,
 })
 export class Sidebar15Component {
-  protected readonly PlusIcon = Plus;
+  protected readonly PlusIcon = LucidePlus;
   protected readonly user = SIDEBAR_USER;
   protected readonly selectedDate = signal<Date | null>(new Date());
 
   protected readonly navMain = [
-    { title: 'Search', url: '#search', icon: Search, isActive: false },
-    { title: 'Ask AI', url: '#ai', icon: Sparkles, isActive: false },
-    { title: 'Home', url: '#home', icon: Home, isActive: true },
-    { title: 'Inbox', url: '#inbox', icon: Inbox, isActive: false },
-    { title: 'Calendar', url: '#calendar', icon: Calendar, isActive: false },
+    { title: 'Search', url: '#search', icon: LucideSearch, isActive: false },
+    { title: 'Ask AI', url: '#ai', icon: LucideSparkles, isActive: false },
+    { title: 'Home', url: '#home', icon: LucideHouse, isActive: true },
+    { title: 'Inbox', url: '#inbox', icon: LucideInbox, isActive: false },
+    { title: 'Calendar', url: '#calendar', icon: LucideCalendar, isActive: false },
   ];
 }

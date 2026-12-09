@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Laptop, Moon, Sun } from 'lucide-angular';
+import { LucideLaptop, LucideMoon, LucideSun } from '@lucide/angular';
 import {
   LkButton,
   LkDropdownMenuContent,
@@ -58,7 +58,7 @@ import {
 })
 export class ModeToggleComponent {
   protected readonly themeService = inject(ThemeService);
-  protected readonly sunIcon = Sun;
-  protected readonly moonIcon = Moon;
-  protected readonly laptopIcon = Laptop;
+  protected readonly sunIcon = LucideSun;
+  protected readonly moonIcon = LucideMoon;
+  protected readonly laptopIcon = LucideLaptop;
 }

@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
-import { Calendar } from 'lucide-angular';
+import { LucideCalendar } from '@lucide/angular';
 import {
   LkButton,
   LkCalendar,
@@ -61,7 +61,7 @@ import {
 })
 export class DatePickerWithRangeComponent {
   protected readonly open = signal(false);
-  protected readonly calendarIcon = Calendar;
+  protected readonly calendarIcon = LucideCalendar;
   protected readonly defaultMonth = signal<Date>(new Date(2022, 0, 1));
   protected readonly range = signal<DateRange>({
     from: new Date(2022, 0, 20),

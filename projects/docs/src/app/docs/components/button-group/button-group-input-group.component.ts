@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { AudioLines, Plus } from 'lucide-angular';
+import { LucideAudioLines, LucidePlus } from '@lucide/angular';
 import {
   LkButton,
   LkButtonGroup,
@@ -71,8 +71,8 @@ import {
   `,
 })
 export class ButtonGroupInputGroupComponent {
-  protected readonly plusIcon = Plus;
-  protected readonly audioLinesIcon = AudioLines;
+  protected readonly plusIcon = LucidePlus;
+  protected readonly audioLinesIcon = LucideAudioLines;
   readonly voiceEnabled = signal(false);
 
   toggleVoice(): void {

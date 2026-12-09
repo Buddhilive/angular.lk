@@ -18,7 +18,7 @@ import {
   ViewContainerRef,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { ChevronDown, LucideAngularModule } from 'lucide-angular';
+import { LucideChevronDown } from '@lucide/angular';
 import { cn, cva } from '../../utils/cn';
 import { buildConnectedPositions } from '../../utils/overlay-positions';
 
@@ -300,11 +300,11 @@ export class LkNavigationMenuItem {
  */
 @Component({
   selector: 'button[lkNavigationMenuTrigger]',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronDown],
   template: `
     <ng-content />
-    <lucide-icon
-      [img]="ChevronDown"
+    <svg lucideChevronDown
+     
       aria-hidden="true"
       class="relative top-[1px] ml-1 size-3 transition duration-300 group-data-[state=open]:rotate-180"
     />
@@ -323,7 +323,6 @@ export class LkNavigationMenuTrigger {
   protected readonly nav = inject(LkNavigationMenu);
   protected readonly item = inject(LK_NAVIGATION_MENU_ITEM);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
-  protected readonly ChevronDown = ChevronDown;
 
   readonly class = input<string>('');
   protected readonly hostClasses = computed(() =>

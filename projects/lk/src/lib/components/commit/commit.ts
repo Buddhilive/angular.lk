@@ -13,11 +13,11 @@ import {
   signal,
 } from '@angular/core';
 import {
-  CheckIcon,
-  CopyIcon,
-  GitCommitHorizontalIcon,
-  LucideAngularModule,
-} from 'lucide-angular';
+  LucideCheck,
+  LucideCopy,
+  LucideDynamicIcon,
+  LucideGitCommitHorizontal,
+} from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { buttonVariants } from '../button';
 import { LK_COLLAPSIBLE, LkCollapsibleContent } from '../collapsible';
@@ -110,19 +110,18 @@ export class LkCommitHeader {
 
 @Component({
   selector: 'lk-commit-hash',
-  imports: [LucideAngularModule],
+  imports: [LucideGitCommitHorizontal],
   host: {
     'data-slot': 'commit-hash',
     '[class]': 'hostClass()',
   },
   template: `
-    <lucide-icon [img]="GitCommitHorizontalIcon" class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+    <svg lucideGitCommitHorizontal class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
     <span><ng-content>{{ shortHash() }}</ng-content></span>
   `,
 })
 export class LkCommitHash {
   protected readonly ctx = inject(LK_COMMIT_CONTEXT);
-  protected readonly GitCommitHorizontalIcon = GitCommitHorizontalIcon;
   readonly class = input<string>('');
 
   protected readonly shortHash = computed(() => this.ctx.hash().slice(0, 7));
@@ -203,7 +202,7 @@ export class LkCommitActions {
 
 @Component({
   selector: 'button[lkCommitCopyButton], lk-commit-copy-button',
-  imports: [LucideAngularModule],
+  imports: [LucideDynamicIcon],
   host: {
     'data-slot': 'commit-copy-button',
     type: 'button',
@@ -211,15 +210,15 @@ export class LkCommitActions {
     '[class]': 'hostClass()',
     '(click)': 'copy()',
   },
-  template: `<lucide-icon [img]="copied() ? CheckIcon : CopyIcon" class="size-3.5" aria-hidden="true" />`,
+  template: `<svg [lucideIcon]="copied() ? CheckIcon : CopyIcon" class="size-3.5" aria-hidden="true" />`,
 })
 export class LkCommitCopyButton {
   protected readonly ctx = inject(LK_COMMIT_CONTEXT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly CopyIcon = CopyIcon;
-  protected readonly CheckIcon = CheckIcon;
+  protected readonly CopyIcon = LucideCopy;
+  protected readonly CheckIcon = LucideCheck;
 
   readonly hash = input<string | undefined>(undefined);
   readonly class = input<string>('');

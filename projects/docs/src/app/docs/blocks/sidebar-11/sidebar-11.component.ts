@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { ChevronRight, File, Folder } from 'lucide-angular';
+import { LucideChevronRight, LucideFile, LucideFolder } from '@lucide/angular';
 import {
   LkBreadcrumb,
   LkBreadcrumbItem,
@@ -163,9 +163,9 @@ interface TreeNode {
   `,
 })
 export class Sidebar11Component {
-  protected readonly FileIcon = File;
-  protected readonly FolderIcon = Folder;
-  protected readonly ChevronRightIcon = ChevronRight;
+  protected readonly FileIcon = LucideFile;
+  protected readonly FolderIcon = LucideFolder;
+  protected readonly ChevronRightIcon = LucideChevronRight;
 
   protected readonly activeFile = signal('button.ts');
 

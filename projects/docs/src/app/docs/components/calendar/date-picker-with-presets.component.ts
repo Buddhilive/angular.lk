@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
-import { Calendar } from 'lucide-angular';
+import { LucideCalendar } from '@lucide/angular';
 import {
   LkButton,
   LkCalendar,
@@ -72,7 +72,7 @@ export class DatePickerWithPresetsComponent {
   protected readonly open = signal(false);
   protected readonly selectedDate = signal<Date | null>(null);
   protected readonly preset = signal<string | null>(null);
-  protected readonly calendarIcon = Calendar;
+  protected readonly calendarIcon = LucideCalendar;
 
   protected onPresetChange(value: string | null): void {
     this.preset.set(value);

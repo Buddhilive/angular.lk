@@ -1,5 +1,12 @@
 import { Component } from '@angular/core';
-import { Check, CreditCard, Info, Mail, Search, Star } from 'lucide-angular';
+import {
+  LucideCheck,
+  LucideCreditCard,
+  LucideInfo,
+  LucideMail,
+  LucideSearch,
+  LucideStar,
+} from '@lucide/angular';
 import { LkIcon, LkInputGroup, LkInputGroupAddon, LkInputGroupInput } from 'lk';
 
 @Component({
@@ -42,10 +49,10 @@ import { LkIcon, LkInputGroup, LkInputGroupAddon, LkInputGroupInput } from 'lk';
   `,
 })
 export class InputGroupIconComponent {
-  protected readonly searchIcon = Search;
-  protected readonly mailIcon = Mail;
-  protected readonly creditCardIcon = CreditCard;
-  protected readonly checkIcon = Check;
-  protected readonly starIcon = Star;
-  protected readonly infoIcon = Info;
+  protected readonly searchIcon = LucideSearch;
+  protected readonly mailIcon = LucideMail;
+  protected readonly creditCardIcon = LucideCreditCard;
+  protected readonly checkIcon = LucideCheck;
+  protected readonly starIcon = LucideStar;
+  protected readonly infoIcon = LucideInfo;
 }

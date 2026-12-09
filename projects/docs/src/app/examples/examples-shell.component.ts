@@ -2,20 +2,20 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Component, inject, PLATFORM_ID, viewChild } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import {
-  BookOpen,
-  ChevronRight,
-  ChevronsUpDown,
-  Download,
-  Layers,
-  LayoutTemplate,
-  MessageCircle,
-  MessageSquare,
-  MoreHorizontal,
-  Plus,
-  PlusCircle,
-  Sparkles,
-  Trash2,
-} from 'lucide-angular';
+  LucideBookOpen,
+  LucideChevronRight,
+  LucideChevronsUpDown,
+  LucideCirclePlus,
+  LucideDownload,
+  LucideEllipsis,
+  LucideLayers,
+  LucideLayoutTemplate,
+  LucideMessageCircle,
+  LucideMessageSquare,
+  LucidePlus,
+  LucideSparkles,
+  LucideTrash,
+} from '@lucide/angular';
 import {
   injectIsMobile,
   LkAvatar,
@@ -393,19 +393,19 @@ export class ExamplesShellComponent {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly sidebarProvider = viewChild(LkSidebarProvider);
 
-  protected readonly ChevronsIcon = ChevronsUpDown;
-  protected readonly ChevronRightIcon = ChevronRight;
-  protected readonly PlusIcon = Plus;
-  protected readonly PlusCircleIcon = PlusCircle;
-  protected readonly MoreIcon = MoreHorizontal;
-  protected readonly MessageSquareIcon = MessageSquare;
-  protected readonly MessageCircleIcon = MessageCircle;
-  protected readonly Trash2Icon = Trash2;
-  protected readonly BookOpenIcon = BookOpen;
-  protected readonly LayersIcon = Layers;
-  protected readonly LayoutTemplateIcon = LayoutTemplate;
-  protected readonly SparklesIcon = Sparkles;
-  protected readonly DownloadIcon = Download;
+  protected readonly ChevronsIcon = LucideChevronsUpDown;
+  protected readonly ChevronRightIcon = LucideChevronRight;
+  protected readonly PlusIcon = LucidePlus;
+  protected readonly PlusCircleIcon = LucideCirclePlus;
+  protected readonly MoreIcon = LucideEllipsis;
+  protected readonly MessageSquareIcon = LucideMessageSquare;
+  protected readonly MessageCircleIcon = LucideMessageCircle;
+  protected readonly Trash2Icon = LucideTrash;
+  protected readonly BookOpenIcon = LucideBookOpen;
+  protected readonly LayersIcon = LucideLayers;
+  protected readonly LayoutTemplateIcon = LucideLayoutTemplate;
+  protected readonly SparklesIcon = LucideSparkles;
+  protected readonly DownloadIcon = LucideDownload;
   protected readonly user = SIDEBAR_USER;
 
   protected onNewChat(): void {

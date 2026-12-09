@@ -1,5 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { Check, ChevronRight, ChevronsUpDown, Plus } from 'lucide-angular';
+import {
+  LucideCheck,
+  LucideChevronRight,
+  LucideChevronsUpDown,
+  LucidePlus,
+} from '@lucide/angular';
 import {
   LkAvatar,
   LkAvatarFallback,
@@ -172,10 +177,10 @@ import { SIDEBAR_USER } from '../shared/sidebar-data';
   `,
 })
 export class Sidebar12Component {
-  protected readonly ChevronsIcon = ChevronsUpDown;
-  protected readonly ChevronRightIcon = ChevronRight;
-  protected readonly CheckIcon = Check;
-  protected readonly PlusIcon = Plus;
+  protected readonly ChevronsIcon = LucideChevronsUpDown;
+  protected readonly ChevronRightIcon = LucideChevronRight;
+  protected readonly CheckIcon = LucideCheck;
+  protected readonly PlusIcon = LucidePlus;
 
   protected readonly user = SIDEBAR_USER;
   protected readonly selectedDate = signal<Date | null>(new Date());

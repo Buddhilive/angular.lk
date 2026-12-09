@@ -1,5 +1,5 @@
 import { booleanAttribute, Component, computed, Directive, inject, input } from '@angular/core';
-import { ChevronDown, LucideAngularModule } from 'lucide-angular';
+import { LucideChevronDown } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { LK_FIELD_CONTEXT } from '../../utils/field-context';
 
@@ -10,7 +10,7 @@ export type NativeSelectSize = 'sm' | 'default';
  */
 @Component({
   selector: 'lk-native-select-wrapper',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronDown],
   host: {
     'data-slot': 'native-select-wrapper',
     '[class]': 'hostClasses()',
@@ -22,12 +22,11 @@ export type NativeSelectSize = 'sm' | 'default';
       aria-hidden="true"
       data-slot="native-select-icon"
     >
-      <lucide-icon [img]="chevronDownIcon" [size]="16" class="inline-flex size-4 items-center justify-center" />
+      <svg lucideChevronDown [size]="16" class="inline-flex size-4 items-center justify-center" />
     </span>
   `,
 })
 export class LkNativeSelectWrapper {
-  protected readonly chevronDownIcon = ChevronDown;
   readonly class = input<string>('');
 
   protected readonly hostClasses = computed(() =>

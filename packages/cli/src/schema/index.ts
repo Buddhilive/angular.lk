@@ -121,7 +121,7 @@ export const rawConfigSchema = z.object({
     cssVariables: z.boolean().default(true),
     prefix: z.string().optional(),
   }),
-  iconLibrary: z.string().default('lucide-angular'),
+  iconLibrary: z.string().default('@lucide/angular'),
   aliases: z.object({
     components: z.string().min(1),
     utils: z.string().min(1),

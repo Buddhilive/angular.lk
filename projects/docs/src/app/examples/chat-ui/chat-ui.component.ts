@@ -2,19 +2,19 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Component, computed, inject, PLATFORM_ID, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
-  CheckIcon,
-  ChevronDownIcon,
-  CopyIcon,
-  DownloadIcon,
-  FileTextIcon,
-  GlobeIcon,
-  LucideAngularModule,
-  MessageSquarePlusIcon,
-  RefreshCwIcon,
-  RotateCcwIcon,
-  ThumbsDownIcon,
-  ThumbsUpIcon,
-} from 'lucide-angular';
+  LucideCheck,
+  LucideChevronDown,
+  LucideCopy,
+  LucideDownload,
+  LucideDynamicIcon,
+  LucideFileText,
+  LucideGlobe,
+  LucideMessageSquarePlus,
+  LucideRefreshCw,
+  LucideRotateCcw,
+  LucideThumbsDown,
+  LucideThumbsUp,
+} from '@lucide/angular';
 import {
   LkAttachment,
   LkAttachmentContent,
@@ -99,7 +99,16 @@ import { ExamplesChatStore } from './chat-ui.store';
   selector: 'app-chat-ui',
   imports: [
     RouterLink,
-    LucideAngularModule,
+    LucideCheck,
+    LucideChevronDown,
+    LucideDownload,
+    LucideDynamicIcon,
+    LucideGlobe,
+    LucideMessageSquarePlus,
+    LucideRefreshCw,
+    LucideRotateCcw,
+    LucideThumbsDown,
+    LucideThumbsUp,
     LkAttachment,
     LkAttachmentContent,
     LkAttachmentDescription,
@@ -211,7 +220,7 @@ import { ExamplesChatStore } from './chat-ui.store';
           class="gap-1.5 whitespace-nowrap"
           (click)="store.createNewChat()"
         >
-          <lucide-icon [img]="MessageSquarePlusIcon" class="size-3.5" aria-hidden="true" />
+          <svg lucideMessageSquarePlus class="size-3.5" aria-hidden="true" />
           <span class="hidden sm:inline">New chat</span>
         </button>
         <button
@@ -223,7 +232,7 @@ import { ExamplesChatStore } from './chat-ui.store';
           [disabled]="store.activeThread().messages.length === 0"
           (click)="downloadTranscript()"
         >
-          <lucide-icon [img]="DownloadIcon" class="size-3.5" aria-hidden="true" />
+          <svg lucideDownload class="size-3.5" aria-hidden="true" />
           <span class="hidden md:inline">Export</span>
         </button>
         <button
@@ -235,7 +244,7 @@ import { ExamplesChatStore } from './chat-ui.store';
           [disabled]="store.activeThread().messages.length === 0"
           (click)="store.clearActiveThread()"
         >
-          <lucide-icon [img]="RotateCcwIcon" class="size-3.5" aria-hidden="true" />
+          <svg lucideRotateCcw class="size-3.5" aria-hidden="true" />
           <span class="hidden md:inline">Clear</span>
         </button>
       </div>
@@ -354,8 +363,8 @@ import { ExamplesChatStore } from './chat-ui.store';
                               tooltip="Copy response"
                               (click)="copyActiveBranch(msg)"
                             >
-                              <lucide-icon
-                                [img]="store.copiedMessageId() === msg.id ? CheckIcon : CopyIcon"
+                              <svg [lucideIcon]="store.copiedMessageId() === msg.id ? CheckIcon : CopyIcon"
+                               
                                 class="size-3.5"
                                 aria-hidden="true"
                               />
@@ -366,8 +375,8 @@ import { ExamplesChatStore } from './chat-ui.store';
                               [disabled]="store.chatStatus() === 'streaming'"
                               (click)="store.regenerateResponse(msg.id)"
                             >
-                              <lucide-icon
-                                [img]="RefreshCwIcon"
+                              <svg lucideRefreshCw
+                               
                                 class="size-3.5"
                                 aria-hidden="true"
                               />
@@ -382,8 +391,8 @@ import { ExamplesChatStore } from './chat-ui.store';
                               "
                               (click)="store.setFeedback(msg.id, 'up')"
                             >
-                              <lucide-icon
-                                [img]="ThumbsUpIcon"
+                              <svg lucideThumbsUp
+                               
                                 class="size-3.5"
                                 aria-hidden="true"
                               />
@@ -398,8 +407,8 @@ import { ExamplesChatStore } from './chat-ui.store';
                               "
                               (click)="store.setFeedback(msg.id, 'down')"
                             >
-                              <lucide-icon
-                                [img]="ThumbsDownIcon"
+                              <svg lucideThumbsDown
+                               
                                 class="size-3.5"
                                 aria-hidden="true"
                               />
@@ -481,7 +490,7 @@ import { ExamplesChatStore } from './chat-ui.store';
                 [pressed]="store.webSearchEnabled()"
                 (click)="store.toggleWebSearch()"
               >
-                <lucide-icon [img]="GlobeIcon" class="size-3.5" aria-hidden="true" />
+                <svg lucideGlobe class="size-3.5" aria-hidden="true" />
                 <span>Search</span>
               </button>
 
@@ -499,8 +508,8 @@ import { ExamplesChatStore } from './chat-ui.store';
                     class="size-4 text-[9px]"
                   />
                   <span class="max-w-32 truncate">{{ store.activeModel().name }}</span>
-                  <lucide-icon
-                    [img]="ChevronDownIcon"
+                  <svg lucideChevronDown
+                   
                     class="size-3 opacity-60"
                     aria-hidden="true"
                   />
@@ -529,8 +538,8 @@ import { ExamplesChatStore } from './chat-ui.store';
                               <lk-model-selector-shortcut>{{ m.shortcut }}</lk-model-selector-shortcut>
                             }
                             @if (store.selectedModelId() === m.id) {
-                              <lucide-icon
-                                [img]="CheckIcon"
+                              <svg lucideCheck
+                               
                                 class="size-3.5 text-primary"
                                 aria-hidden="true"
                               />
@@ -556,17 +565,9 @@ export class ChatUiComponent {
   private readonly doc = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
-  protected readonly CheckIcon = CheckIcon;
-  protected readonly ChevronDownIcon = ChevronDownIcon;
-  protected readonly CopyIcon = CopyIcon;
-  protected readonly DownloadIcon = DownloadIcon;
-  protected readonly FileTextIcon = FileTextIcon;
-  protected readonly GlobeIcon = GlobeIcon;
-  protected readonly MessageSquarePlusIcon = MessageSquarePlusIcon;
-  protected readonly RefreshCwIcon = RefreshCwIcon;
-  protected readonly RotateCcwIcon = RotateCcwIcon;
-  protected readonly ThumbsDownIcon = ThumbsDownIcon;
-  protected readonly ThumbsUpIcon = ThumbsUpIcon;
+  protected readonly CheckIcon = LucideCheck;
+  protected readonly CopyIcon = LucideCopy;
+  protected readonly FileTextIcon = LucideFileText;
 
   protected readonly modelSelectorOpen = signal(false);
   protected readonly micListening = signal(false);

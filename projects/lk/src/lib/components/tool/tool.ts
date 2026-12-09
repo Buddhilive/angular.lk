@@ -1,13 +1,12 @@
 import { booleanAttribute, Component, computed, inject, input, model } from '@angular/core';
 import {
-  CheckCircle2Icon,
-  ChevronDownIcon,
-  CircleIcon,
-  ClockIcon,
-  LucideAngularModule,
-  WrenchIcon,
-  XCircleIcon,
-} from 'lucide-angular';
+  LucideChevronDown,
+  LucideCircle,
+  LucideCircleCheckBig,
+  LucideCircleX,
+  LucideClock,
+  LucideWrench,
+} from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { LkBadge } from '../badge';
 import { LkCodeBlock } from '../code-block';
@@ -68,7 +67,7 @@ export class LkTool {
  */
 @Component({
   selector: 'lk-tool-header',
-  imports: [LkBadge, LucideAngularModule],
+  imports: [LkBadge, LucideChevronDown, LucideCircle, LucideCircleCheckBig, LucideCircleX, LucideClock, LucideWrench],
   template: `
     <button
       type="button"
@@ -79,37 +78,37 @@ export class LkTool {
       (click)="collapsible.toggle()"
     >
       <div class="flex min-w-0 items-center gap-2">
-        <lucide-icon [img]="WrenchIcon" class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <svg lucideWrench class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         <span class="truncate text-sm font-medium text-foreground">{{ displayTitle() }}</span>
         <lk-badge variant="secondary" class="gap-1 rounded-full text-xs">
           @switch (state()) {
             @case ('input-streaming') {
-              <lucide-icon [img]="CircleIcon" class="size-3" aria-hidden="true" />
+              <svg lucideCircle class="size-3" aria-hidden="true" />
             }
             @case ('input-available') {
-              <lucide-icon [img]="ClockIcon" class="size-3 animate-pulse" aria-hidden="true" />
+              <svg lucideClock class="size-3 animate-pulse" aria-hidden="true" />
             }
             @case ('approval-requested') {
-              <lucide-icon [img]="ClockIcon" class="size-3 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+              <svg lucideClock class="size-3 text-amber-600 dark:text-amber-400" aria-hidden="true" />
             }
             @case ('approval-responded') {
-              <lucide-icon [img]="CheckCircle2Icon" class="size-3 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+              <svg lucideCircleCheckBig class="size-3 text-blue-600 dark:text-blue-400" aria-hidden="true" />
             }
             @case ('output-available') {
-              <lucide-icon [img]="CheckCircle2Icon" class="size-3 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+              <svg lucideCircleCheckBig class="size-3 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
             }
             @case ('output-error') {
-              <lucide-icon [img]="XCircleIcon" class="size-3 text-destructive" aria-hidden="true" />
+              <svg lucideCircleX class="size-3 text-destructive" aria-hidden="true" />
             }
             @case ('output-denied') {
-              <lucide-icon [img]="XCircleIcon" class="size-3 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+              <svg lucideCircleX class="size-3 text-amber-600 dark:text-amber-400" aria-hidden="true" />
             }
           }
           <span>{{ stateLabel() }}</span>
         </lk-badge>
       </div>
-      <lucide-icon
-        [img]="ChevronDownIcon"
+      <svg lucideChevronDown
+       
         class="size-4 shrink-0 text-muted-foreground transition-transform duration-200"
         [class.rotate-180]="collapsible.open()"
         aria-hidden="true"
@@ -119,12 +118,6 @@ export class LkTool {
 })
 export class LkToolHeader {
   protected readonly collapsible = inject(LK_COLLAPSIBLE);
-  protected readonly WrenchIcon = WrenchIcon;
-  protected readonly CircleIcon = CircleIcon;
-  protected readonly ClockIcon = ClockIcon;
-  protected readonly CheckCircle2Icon = CheckCircle2Icon;
-  protected readonly XCircleIcon = XCircleIcon;
-  protected readonly ChevronDownIcon = ChevronDownIcon;
 
   readonly type = input<string>('tool-call');
   readonly title = input<string | undefined>(undefined);

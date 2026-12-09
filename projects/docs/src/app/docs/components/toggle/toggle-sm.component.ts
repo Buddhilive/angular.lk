@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Italic } from 'lucide-angular';
+import { LucideItalic } from '@lucide/angular';
 import { LkIcon, LkToggle } from 'lk';
 
 @Component({
@@ -12,5 +12,5 @@ import { LkIcon, LkToggle } from 'lk';
   `,
 })
 export class ToggleSmComponent {
-  protected readonly italicIcon = Italic;
+  protected readonly italicIcon = LucideItalic;
 }

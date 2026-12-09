@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { GlobeIcon, LucideAngularModule } from 'lucide-angular';
+import { LucideGlobe } from '@lucide/angular';
 import {
   LkPromptInput,
   LkPromptInputActionAddAttachments,
@@ -22,7 +22,7 @@ import {
 @Component({
   selector: 'app-prompt-input-demo',
   imports: [
-    LucideAngularModule,
+    LucideGlobe,
     LkPromptInput,
     LkPromptInputHeader,
     LkPromptInputAttachments,
@@ -69,7 +69,7 @@ import {
               [class]="webSearch() ? 'bg-accent text-accent-foreground' : ''"
               (click)="webSearch.set(!webSearch())"
             >
-              <lucide-icon [img]="GlobeIcon" class="size-3.5" aria-hidden="true" />
+              <svg lucideGlobe class="size-3.5" aria-hidden="true" />
               <span>Search</span>
             </button>
             <button lkPromptInputSpeechButton></button>
@@ -87,7 +87,6 @@ import {
   `,
 })
 export class PromptInputDemoComponent {
-  protected readonly GlobeIcon = GlobeIcon;
   readonly status = signal<ChatSubmitStatus>('ready');
   readonly webSearch = signal(false);
   readonly lastMessage = signal<PromptSubmitMessage | null>(null);

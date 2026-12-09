@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { GalleryVerticalEnd } from 'lucide-angular';
+import { LucideGalleryVerticalEnd } from '@lucide/angular';
 import {
   LkButton,
   LkField,
@@ -110,7 +110,7 @@ import {
   `,
 })
 export class Login02Component {
-  protected readonly BrandIcon = GalleryVerticalEnd;
+  protected readonly BrandIcon = LucideGalleryVerticalEnd;
   protected readonly submitted = signal(false);
 
   protected onSubmit(event: Event): void {

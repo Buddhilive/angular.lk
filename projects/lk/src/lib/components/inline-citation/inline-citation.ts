@@ -10,7 +10,7 @@ import {
   type OnDestroy,
   signal,
 } from '@angular/core';
-import { ArrowLeftIcon, ArrowRightIcon, LucideAngularModule } from 'lucide-angular';
+import { LucideArrowLeft, LucideArrowRight } from '@lucide/angular';
 import { isSafeUrl } from '../../services/ai-markdown.service';
 import { cn } from '../../utils/cn';
 import { badgeVariants } from '../badge';
@@ -313,7 +313,7 @@ export class LkInlineCitationCarouselHeader {
 
 @Component({
   selector: 'button[lkInlineCitationCarouselPrev], lk-inline-citation-carousel-prev',
-  imports: [LucideAngularModule],
+  imports: [LucideArrowLeft],
   host: {
     'data-slot': 'inline-citation-carousel-prev',
     type: 'button',
@@ -322,11 +322,10 @@ export class LkInlineCitationCarouselHeader {
     '[class]': 'hostClass()',
     '(click)': 'onPrev()',
   },
-  template: `<lucide-icon [img]="ArrowLeftIcon" [size]="16" class="inline-flex size-4 items-center justify-center text-muted-foreground" aria-hidden="true" />`,
+  template: `<svg lucideArrowLeft [size]="16" class="inline-flex size-4 items-center justify-center text-muted-foreground" aria-hidden="true" />`,
 })
 export class LkInlineCitationCarouselPrev {
   protected readonly ctx = inject(LK_CAROUSEL_CONTEXT);
-  protected readonly ArrowLeftIcon = ArrowLeftIcon;
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
     cn(
@@ -344,7 +343,7 @@ export class LkInlineCitationCarouselPrev {
 
 @Component({
   selector: 'button[lkInlineCitationCarouselNext], lk-inline-citation-carousel-next',
-  imports: [LucideAngularModule],
+  imports: [LucideArrowRight],
   host: {
     'data-slot': 'inline-citation-carousel-next',
     type: 'button',
@@ -353,11 +352,10 @@ export class LkInlineCitationCarouselPrev {
     '[class]': 'hostClass()',
     '(click)': 'onNext()',
   },
-  template: `<lucide-icon [img]="ArrowRightIcon" [size]="16" class="inline-flex size-4 items-center justify-center text-muted-foreground" aria-hidden="true" />`,
+  template: `<svg lucideArrowRight [size]="16" class="inline-flex size-4 items-center justify-center text-muted-foreground" aria-hidden="true" />`,
 })
 export class LkInlineCitationCarouselNext {
   protected readonly ctx = inject(LK_CAROUSEL_CONTEXT);
-  protected readonly ArrowRightIcon = ArrowRightIcon;
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
     cn(

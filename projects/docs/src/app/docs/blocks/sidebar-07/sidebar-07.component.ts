@@ -1,28 +1,28 @@
 import { Component, signal } from '@angular/core';
 import {
-  AudioWaveform,
-  BadgeCheck,
-  Bell,
-  BookOpen,
-  Bot,
-  ChevronRight,
-  ChevronsUpDown,
-  Command,
-  CreditCard,
-  Folder,
-  Forward,
-  Frame,
-  GalleryVerticalEnd,
-  LogOut,
-  Map,
-  MoreHorizontal,
-  PieChart,
-  Plus,
-  Settings2,
-  Sparkles,
-  SquareTerminal,
-  Trash2,
-} from 'lucide-angular';
+  LucideAudioWaveform,
+  LucideBadgeCheck,
+  LucideBell,
+  LucideBookOpen,
+  LucideBot,
+  LucideChartPie,
+  LucideChevronRight,
+  LucideChevronsUpDown,
+  LucideCommand,
+  LucideCreditCard,
+  LucideEllipsis,
+  LucideFolder,
+  LucideForward,
+  LucideFrame,
+  LucideGalleryVerticalEnd,
+  LucideLogOut,
+  LucideMap,
+  LucidePlus,
+  LucideSettings2,
+  LucideSparkles,
+  LucideSquareTerminal,
+  LucideTrash,
+} from '@lucide/angular';
 import {
   injectIsMobile,
   LkAvatar,
@@ -316,31 +316,31 @@ import { SIDEBAR_USER } from '../shared/sidebar-data';
 export class Sidebar07Component {
   protected readonly isMobile = injectIsMobile();
 
-  protected readonly ChevronsIcon = ChevronsUpDown;
-  protected readonly ChevronRightIcon = ChevronRight;
-  protected readonly PlusIcon = Plus;
-  protected readonly MoreIcon = MoreHorizontal;
-  protected readonly FolderIcon = Folder;
-  protected readonly ForwardIcon = Forward;
-  protected readonly TrashIcon = Trash2;
-  protected readonly SparklesIcon = Sparkles;
-  protected readonly BadgeCheckIcon = BadgeCheck;
-  protected readonly CreditCardIcon = CreditCard;
-  protected readonly BellIcon = Bell;
-  protected readonly LogOutIcon = LogOut;
+  protected readonly ChevronsIcon = LucideChevronsUpDown;
+  protected readonly ChevronRightIcon = LucideChevronRight;
+  protected readonly PlusIcon = LucidePlus;
+  protected readonly MoreIcon = LucideEllipsis;
+  protected readonly FolderIcon = LucideFolder;
+  protected readonly ForwardIcon = LucideForward;
+  protected readonly TrashIcon = LucideTrash;
+  protected readonly SparklesIcon = LucideSparkles;
+  protected readonly BadgeCheckIcon = LucideBadgeCheck;
+  protected readonly CreditCardIcon = LucideCreditCard;
+  protected readonly BellIcon = LucideBell;
+  protected readonly LogOutIcon = LucideLogOut;
 
   protected readonly user = SIDEBAR_USER;
   protected readonly teams = [
-    { name: 'Acme Inc', logo: GalleryVerticalEnd, plan: 'Enterprise' },
-    { name: 'Acme Corp.', logo: AudioWaveform, plan: 'Startup' },
-    { name: 'Evil Corp.', logo: Command, plan: 'Free' },
+    { name: 'Acme Inc', logo: LucideGalleryVerticalEnd, plan: 'Enterprise' },
+    { name: 'Acme Corp.', logo: LucideAudioWaveform, plan: 'Startup' },
+    { name: 'Evil Corp.', logo: LucideCommand, plan: 'Free' },
   ];
   protected readonly activeTeam = signal(this.teams[0]);
 
   protected readonly navMain = [
     {
       title: 'Playground',
-      icon: SquareTerminal,
+      icon: LucideSquareTerminal,
       isActive: true,
       items: [
         { title: 'History', url: '#history' },
@@ -350,7 +350,7 @@ export class Sidebar07Component {
     },
     {
       title: 'Models',
-      icon: Bot,
+      icon: LucideBot,
       isActive: false,
       items: [
         { title: 'Genesis', url: '#genesis' },
@@ -360,7 +360,7 @@ export class Sidebar07Component {
     },
     {
       title: 'Documentation',
-      icon: BookOpen,
+      icon: LucideBookOpen,
       isActive: false,
       items: [
         { title: 'Introduction', url: '#intro' },
@@ -371,7 +371,7 @@ export class Sidebar07Component {
     },
     {
       title: 'Settings',
-      icon: Settings2,
+      icon: LucideSettings2,
       isActive: false,
       items: [
         { title: 'General', url: '#general' },
@@ -383,8 +383,8 @@ export class Sidebar07Component {
   ];
 
   protected readonly projects = [
-    { name: 'Design Engineering', url: '#design', icon: Frame },
-    { name: 'Sales & Marketing', url: '#sales', icon: PieChart },
-    { name: 'Travel', url: '#travel', icon: Map },
+    { name: 'Design Engineering', url: '#design', icon: LucideFrame },
+    { name: 'Sales & Marketing', url: '#sales', icon: LucideChartPie },
+    { name: 'Travel', url: '#travel', icon: LucideMap },
   ];
 }

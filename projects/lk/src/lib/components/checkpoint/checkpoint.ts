@@ -7,7 +7,7 @@ import {
   input,
   output,
 } from '@angular/core';
-import { BookmarkIcon, LucideAngularModule } from 'lucide-angular';
+import { LucideBookmark } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { buttonVariants, type ButtonSize, type ButtonVariant } from '../button';
 
@@ -40,7 +40,7 @@ export class LkCheckpoint {
  */
 @Component({
   selector: 'lk-checkpoint-icon',
-  imports: [LucideAngularModule],
+  imports: [LucideBookmark],
   host: {
     'data-slot': 'checkpoint-icon',
     'aria-hidden': 'true',
@@ -48,12 +48,11 @@ export class LkCheckpoint {
   },
   template: `
     <ng-content>
-      <lucide-icon [img]="BookmarkIcon" class="size-3.5 shrink-0" />
+      <svg lucideBookmark class="size-3.5 shrink-0" />
     </ng-content>
   `,
 })
 export class LkCheckpointIcon {
-  protected readonly BookmarkIcon = BookmarkIcon;
   readonly class = input<string>('');
 
   protected readonly hostClass = computed(() =>

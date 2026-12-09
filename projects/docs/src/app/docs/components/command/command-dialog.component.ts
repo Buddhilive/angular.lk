@@ -1,5 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { Calculator, Calendar, CreditCard, Settings, Smile, User } from 'lucide-angular';
+import {
+  LucideCalculator,
+  LucideCalendar,
+  LucideCreditCard,
+  LucideFaceSlightlySmiling,
+  LucideSettings,
+  LucideUser,
+} from '@lucide/angular';
 import {
   LkButton,
   LkCommandDialog,
@@ -83,12 +90,12 @@ import {
 })
 export class CommandDialogComponent {
   protected readonly open = signal(false);
-  protected readonly calendarIcon = Calendar;
-  protected readonly smileIcon = Smile;
-  protected readonly calculatorIcon = Calculator;
-  protected readonly userIcon = User;
-  protected readonly creditCardIcon = CreditCard;
-  protected readonly settingsIcon = Settings;
+  protected readonly calendarIcon = LucideCalendar;
+  protected readonly smileIcon = LucideFaceSlightlySmiling;
+  protected readonly calculatorIcon = LucideCalculator;
+  protected readonly userIcon = LucideUser;
+  protected readonly creditCardIcon = LucideCreditCard;
+  protected readonly settingsIcon = LucideSettings;
 
   protected onKeydown(event: KeyboardEvent): void {
     if (event.key === 'j' && (event.metaKey || event.ctrlKey)) {

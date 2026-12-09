@@ -5,7 +5,7 @@
   "title": "Spinner",
   "description": "Accessible loading spinner with `role=\"status\"` and reduced-motion support.",
   "dependencies": [
-    "lucide-angular"
+    "@lucide/angular"
   ],
   "registryDependencies": [
     "cn"
@@ -19,7 +19,7 @@
     {
       "path": "projects/lk/src/lib/components/spinner/spinner.ts",
       "type": "registry:ui",
-      "content": "import { Component, computed, input } from '@angular/core';\r\nimport { LoaderCircle, LucideAngularModule } from 'lucide-angular';\r\nimport { cn } from '../../utils/cn';\r\n\r\n/**\r\n * Accessible loading spinner with `role=\"status\"` and reduced-motion support.\r\n */\r\n@Component({\r\n  selector: 'lk-spinner',\r\n  imports: [LucideAngularModule],\r\n  host: {\r\n    '[class]': 'hostClasses()',\r\n    role: 'status',\r\n    '[attr.aria-label]': 'ariaLabel()',\r\n  },\r\n  template: `\r\n    <lucide-icon\r\n      [img]=\"loaderIcon\"\r\n      class=\"size-full\"\r\n      aria-hidden=\"true\"\r\n      focusable=\"false\"\r\n    />\r\n  `,\r\n})\r\nexport class LkSpinner {\r\n  protected readonly loaderIcon = LoaderCircle;\r\n\r\n  readonly ariaLabel = input<string>('Loading');\r\n  readonly class = input<string>('');\r\n\r\n  protected readonly hostClasses = computed(() =>\r\n    cn('inline-flex size-4 shrink-0 motion-safe:animate-spin', this.class()),\r\n  );\r\n}\r\n"
+      "content": "import { Component, computed, input } from '@angular/core';\r\nimport { LucideLoaderCircle } from '@lucide/angular';\r\nimport { cn } from '../../utils/cn';\r\n\r\n/**\r\n * Accessible loading spinner with `role=\"status\"` and reduced-motion support.\r\n */\r\n@Component({\r\n  selector: 'lk-spinner',\r\n  imports: [LucideLoaderCircle],\r\n  host: {\r\n    '[class]': 'hostClasses()',\r\n    role: 'status',\r\n    '[attr.aria-label]': 'ariaLabel()',\r\n  },\r\n  template: `\r\n    <svg lucideLoaderCircle\r\n     \r\n      class=\"size-full\"\r\n      aria-hidden=\"true\"\r\n      focusable=\"false\"\r\n    />\r\n  `,\r\n})\r\nexport class LkSpinner {\r\n\r\n  readonly ariaLabel = input<string>('Loading');\r\n  readonly class = input<string>('');\r\n\r\n  protected readonly hostClasses = computed(() =>\r\n    cn('inline-flex size-4 shrink-0 motion-safe:animate-spin', this.class()),\r\n  );\r\n}\r\n"
     }
   ],
   "categories": [

@@ -1,5 +1,12 @@
 import { Component, computed, signal } from '@angular/core';
-import { ArchiveX, Command, File, Inbox, Send, Trash2 } from 'lucide-angular';
+import {
+  LucideArchiveX,
+  LucideCommand,
+  LucideFile,
+  LucideInbox,
+  LucideSend,
+  LucideTrash,
+} from '@lucide/angular';
 import {
   LkAvatar,
   LkAvatarFallback,
@@ -176,18 +183,18 @@ import { SIDEBAR_USER } from '../shared/sidebar-data';
   `,
 })
 export class Sidebar09Component {
-  protected readonly CommandIcon = Command;
+  protected readonly CommandIcon = LucideCommand;
   protected readonly user = SIDEBAR_USER;
   protected readonly activeFolder = signal('Inbox');
   protected readonly unreadsOnly = signal(false);
   protected readonly query = signal('');
 
   protected readonly navItems = [
-    { title: 'Inbox', icon: Inbox },
-    { title: 'Drafts', icon: File },
-    { title: 'Sent', icon: Send },
-    { title: 'Junk', icon: ArchiveX },
-    { title: 'Trash', icon: Trash2 },
+    { title: 'Inbox', icon: LucideInbox },
+    { title: 'Drafts', icon: LucideFile },
+    { title: 'Sent', icon: LucideSend },
+    { title: 'Junk', icon: LucideArchiveX },
+    { title: 'Trash', icon: LucideTrash },
   ];
 
   protected readonly mails = [

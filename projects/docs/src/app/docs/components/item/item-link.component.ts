@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ChevronRight, ExternalLink } from 'lucide-angular';
+import { LucideChevronRight, LucideExternalLink } from '@lucide/angular';
 import {
   LkIcon,
   LkItem,
@@ -38,6 +38,6 @@ import {
   `,
 })
 export class ItemLinkComponent {
-  protected readonly chevronRightIcon = ChevronRight;
-  protected readonly externalLinkIcon = ExternalLink;
+  protected readonly chevronRightIcon = LucideChevronRight;
+  protected readonly externalLinkIcon = LucideExternalLink;
 }

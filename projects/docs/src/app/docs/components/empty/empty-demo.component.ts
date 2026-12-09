@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FolderOpen } from 'lucide-angular';
+import { LucideFolderOpen } from '@lucide/angular';
 import {
   LkButton,
   LkEmpty,
@@ -41,5 +41,5 @@ import {
   `,
 })
 export class EmptyDemoComponent {
-  protected readonly folderIcon = FolderOpen;
+  protected readonly folderIcon = LucideFolderOpen;
 }

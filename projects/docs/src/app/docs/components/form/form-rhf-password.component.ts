@@ -6,7 +6,7 @@ import {
   ReactiveFormsModule,
   ValidationErrors,
 } from '@angular/forms';
-import { Check } from 'lucide-angular';
+import { LucideCheck } from '@lucide/angular';
 import {
   LkButton,
   LkCard,
@@ -140,7 +140,7 @@ function passwordValidator(control: AbstractControl<string>): ValidationErrors |
 })
 export class FormRhfPasswordComponent {
   private readonly fb = inject(FormBuilder);
-  protected readonly checkIcon = Check;
+  protected readonly checkIcon = LucideCheck;
   protected readonly requirements = PASSWORD_REQUIREMENTS;
 
   readonly form = this.fb.nonNullable.group({

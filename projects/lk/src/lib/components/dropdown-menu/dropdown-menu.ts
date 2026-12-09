@@ -19,7 +19,7 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Check, ChevronRight, Circle, LucideAngularModule } from 'lucide-angular';
+import { LucideCheck, LucideChevronRight, LucideCircle } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import {
   buildConnectedPositions,
@@ -169,7 +169,7 @@ export class LkDropdownMenuItem {
  */
 @Component({
   selector: 'button[lkDropdownMenuCheckboxItem], [lkDropdownMenuCheckboxItem]',
-  imports: [LucideAngularModule],
+  imports: [LucideCheck],
   hostDirectives: [
     {
       directive: CdkMenuItemCheckbox,
@@ -179,7 +179,7 @@ export class LkDropdownMenuItem {
   template: `
     <span class="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
       @if (checked()) {
-        <lucide-icon [img]="Check" aria-hidden="true" class="size-4" />
+        <svg lucideCheck aria-hidden="true" class="size-4" />
       }
     </span>
     <ng-content />
@@ -192,7 +192,6 @@ export class LkDropdownMenuItem {
 })
 export class LkDropdownMenuCheckboxItem {
   private readonly cdkCheckbox = inject(CdkMenuItemCheckbox, { self: true });
-  protected readonly Check = Check;
 
   readonly checked = model(false);
   readonly disabled = input(false, { transform: booleanAttribute });
@@ -232,7 +231,7 @@ export class LkDropdownMenuRadioGroup {
  */
 @Component({
   selector: 'button[lkDropdownMenuRadioItem], [lkDropdownMenuRadioItem]',
-  imports: [LucideAngularModule],
+  imports: [LucideCircle],
   hostDirectives: [
     {
       directive: CdkMenuItemRadio,
@@ -242,7 +241,7 @@ export class LkDropdownMenuRadioGroup {
   template: `
     <span class="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
       @if (isChecked()) {
-        <lucide-icon [img]="Circle" aria-hidden="true" class="size-2 fill-current" />
+        <svg lucideCircle aria-hidden="true" class="size-2 fill-current" />
       }
     </span>
     <ng-content />
@@ -256,7 +255,6 @@ export class LkDropdownMenuRadioGroup {
 export class LkDropdownMenuRadioItem {
   private readonly cdkRadio = inject(CdkMenuItemRadio, { self: true });
   private readonly group = inject(LK_DROPDOWN_MENU_RADIO_GROUP);
-  protected readonly Circle = Circle;
 
   readonly value = input.required<string>();
   readonly disabled = input(false, { transform: booleanAttribute });
@@ -282,7 +280,7 @@ export class LkDropdownMenuRadioItem {
  */
 @Component({
   selector: 'button[lkDropdownMenuSubTrigger], [lkDropdownMenuSubTrigger]',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronRight],
   hostDirectives: [
     {
       directive: CdkMenuItem,
@@ -295,7 +293,7 @@ export class LkDropdownMenuRadioItem {
   ],
   template: `
     <ng-content />
-    <lucide-icon [img]="ChevronRight" aria-hidden="true" class="ml-auto size-4" />
+    <svg lucideChevronRight aria-hidden="true" class="ml-auto size-4" />
   `,
   host: {
     'data-slot': 'dropdown-menu-sub-trigger',
@@ -304,7 +302,6 @@ export class LkDropdownMenuRadioItem {
   },
 })
 export class LkDropdownMenuSubTrigger {
-  protected readonly ChevronRight = ChevronRight;
   readonly inset = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly class = input<string>('');

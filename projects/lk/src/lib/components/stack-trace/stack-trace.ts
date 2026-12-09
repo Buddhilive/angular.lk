@@ -14,12 +14,12 @@ import {
   signal,
 } from '@angular/core';
 import {
-  AlertTriangleIcon,
-  CheckIcon,
-  ChevronDownIcon,
-  CopyIcon,
-  LucideAngularModule,
-} from 'lucide-angular';
+  LucideCheck,
+  LucideChevronDown,
+  LucideCopy,
+  LucideDynamicIcon,
+  LucideTriangleExclamationPoint,
+} from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { buttonVariants } from '../button';
 import {
@@ -179,7 +179,7 @@ export class LkStackTraceHeader {
 
 @Component({
   selector: 'lk-stack-trace-error',
-  imports: [LucideAngularModule],
+  imports: [LucideTriangleExclamationPoint],
   template: `
     <button
       type="button"
@@ -188,7 +188,7 @@ export class LkStackTraceHeader {
       [attr.data-state]="collapsible.open() ? 'open' : 'closed'"
       (click)="collapsible.toggle()"
     >
-      <lucide-icon [img]="AlertTriangleIcon" class="size-4 shrink-0 text-destructive" aria-hidden="true" />
+      <svg lucideTriangleExclamationPoint class="size-4 shrink-0 text-destructive" aria-hidden="true" />
       <div class="flex min-w-0 flex-1 flex-wrap items-baseline gap-1.5">
         <ng-content />
       </div>
@@ -197,7 +197,6 @@ export class LkStackTraceHeader {
 })
 export class LkStackTraceError {
   protected readonly collapsible = inject(LK_COLLAPSIBLE);
-  protected readonly AlertTriangleIcon = AlertTriangleIcon;
 }
 
 @Component({
@@ -244,7 +243,7 @@ export class LkStackTraceActions {
 
 @Component({
   selector: 'button[lkStackTraceCopyButton], lk-stack-trace-copy-button',
-  imports: [LucideAngularModule],
+  imports: [LucideDynamicIcon],
   host: {
     'data-slot': 'stack-trace-copy-button',
     type: 'button',
@@ -252,15 +251,15 @@ export class LkStackTraceActions {
     '[class]': 'hostClass()',
     '(click)': 'copy()',
   },
-  template: `<lucide-icon [img]="copied() ? CheckIcon : CopyIcon" class="size-3.5" aria-hidden="true" />`,
+  template: `<svg [lucideIcon]="copied() ? CheckIcon : CopyIcon" class="size-3.5" aria-hidden="true" />`,
 })
 export class LkStackTraceCopyButton {
   protected readonly ctx = inject(LK_STACK_TRACE_CONTEXT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly CopyIcon = CopyIcon;
-  protected readonly CheckIcon = CheckIcon;
+  protected readonly CopyIcon = LucideCopy;
+  protected readonly CheckIcon = LucideCheck;
 
   readonly class = input<string>('');
   readonly copied = signal(false);
@@ -294,7 +293,7 @@ export class LkStackTraceCopyButton {
 
 @Component({
   selector: 'button[lkStackTraceExpandButton], lk-stack-trace-expand-button',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronDown],
   host: {
     'data-slot': 'stack-trace-expand-button',
     type: 'button',
@@ -304,8 +303,8 @@ export class LkStackTraceCopyButton {
     '(click)': 'collapsible.toggle()',
   },
   template: `
-    <lucide-icon
-      [img]="ChevronDownIcon"
+    <svg lucideChevronDown
+     
       class="size-3.5 transition-transform duration-200"
       [class.rotate-180]="ctx.open()"
       aria-hidden="true"
@@ -315,7 +314,6 @@ export class LkStackTraceCopyButton {
 export class LkStackTraceExpandButton {
   protected readonly ctx = inject(LK_STACK_TRACE_CONTEXT);
   protected readonly collapsible = inject(LK_COLLAPSIBLE);
-  protected readonly ChevronDownIcon = ChevronDownIcon;
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
     cn(buttonVariants({ variant: 'ghost', size: 'icon-xs' }), this.class()),

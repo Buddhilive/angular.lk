@@ -1,5 +1,5 @@
 import { Component, computed, Directive, input } from '@angular/core';
-import { ChevronRight, LucideAngularModule, MoreHorizontal } from 'lucide-angular';
+import { LucideChevronRight, LucideEllipsis } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 
 /**
@@ -99,14 +99,14 @@ export class LkBreadcrumbPage {
  */
 @Component({
   selector: 'li[lkBreadcrumbSeparator], lk-breadcrumb-separator',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronRight],
   template: `
     <span class="contents empty:hidden"><ng-content /></span>
     <span
       aria-hidden="true"
       class="hidden items-center justify-center [[data-slot=breadcrumb-separator]>span:empty+&]:flex"
     >
-      <lucide-icon [img]="ChevronRight" [size]="14" class="block size-3.5" aria-hidden="true" />
+      <svg lucideChevronRight [size]="14" class="block size-3.5" aria-hidden="true" />
     </span>
   `,
   host: {
@@ -117,7 +117,6 @@ export class LkBreadcrumbPage {
   },
 })
 export class LkBreadcrumbSeparator {
-  protected readonly ChevronRight = ChevronRight;
   readonly class = input<string>('');
   protected readonly hostClasses = computed(() =>
     cn('inline-flex items-center [&_svg]:size-3.5', this.class()),
@@ -129,9 +128,9 @@ export class LkBreadcrumbSeparator {
  */
 @Component({
   selector: 'span[lkBreadcrumbEllipsis], lk-breadcrumb-ellipsis',
-  imports: [LucideAngularModule],
+  imports: [LucideEllipsis],
   template: `
-    <lucide-icon [img]="MoreHorizontal" aria-hidden="true" class="size-4" />
+    <svg lucideEllipsis aria-hidden="true" class="size-4" />
     <span class="sr-only">More</span>
   `,
   host: {
@@ -142,7 +141,6 @@ export class LkBreadcrumbSeparator {
   },
 })
 export class LkBreadcrumbEllipsis {
-  protected readonly MoreHorizontal = MoreHorizontal;
   readonly class = input<string>('');
   protected readonly hostClasses = computed(() =>
     cn('flex size-9 items-center justify-center', this.class()),

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Plus } from 'lucide-angular';
+import { LucidePlus } from '@lucide/angular';
 import {
   LkAvatar,
   LkAvatarFallback,
@@ -88,6 +88,6 @@ const PEOPLE = [
   `,
 })
 export class ItemGroupComponent {
-  protected readonly plusIcon = Plus;
+  protected readonly plusIcon = LucidePlus;
   protected readonly people = PEOPLE;
 }

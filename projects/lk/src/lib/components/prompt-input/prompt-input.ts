@@ -20,15 +20,15 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
-  CornerDownLeftIcon,
-  FileIcon,
-  ImageIcon,
-  LucideAngularModule,
-  MicIcon,
-  PlusIcon,
-  SquareIcon,
-  XIcon,
-} from 'lucide-angular';
+  LucideCornerDownLeft,
+  LucideDynamicIcon,
+  LucideFile,
+  LucideImage,
+  LucideMic,
+  LucidePlus,
+  LucideSquare,
+  LucideX,
+} from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import {
   buildConnectedPositions,
@@ -583,7 +583,7 @@ export class LkPromptInputButton {
  */
 @Component({
   selector: 'button[lkPromptInputSubmit], lk-prompt-input-submit',
-  imports: [LucideAngularModule, LkSpinner],
+  imports: [LucideCornerDownLeft, LucideSquare, LucideX, LkSpinner],
   host: {
     'data-slot': 'prompt-input-submit',
     '[attr.type]': 'promptInput.status() === "streaming" ? "button" : "submit"',
@@ -598,22 +598,19 @@ export class LkPromptInputButton {
         <lk-spinner class="size-4" />
       }
       @case ('streaming') {
-        <lucide-icon [img]="SquareIcon" class="size-3.5 fill-current" aria-hidden="true" />
+        <svg lucideSquare class="size-3.5 fill-current" aria-hidden="true" />
       }
       @case ('error') {
-        <lucide-icon [img]="XIcon" class="size-4" aria-hidden="true" />
+        <svg lucideX class="size-4" aria-hidden="true" />
       }
       @default {
-        <lucide-icon [img]="CornerDownLeftIcon" class="size-4" aria-hidden="true" />
+        <svg lucideCornerDownLeft class="size-4" aria-hidden="true" />
       }
     }
   `,
 })
 export class LkPromptInputSubmit {
   protected readonly promptInput = inject(LK_PROMPT_INPUT_CONTEXT);
-  protected readonly CornerDownLeftIcon = CornerDownLeftIcon;
-  protected readonly SquareIcon = SquareIcon;
-  protected readonly XIcon = XIcon;
 
   readonly variant = input<ButtonVariant>('default');
   readonly size = input<ButtonSize>('icon-sm');
@@ -653,7 +650,7 @@ export class LkPromptInputSubmit {
  */
 @Component({
   selector: 'lk-prompt-input-attachments',
-  imports: [LucideAngularModule],
+  imports: [LucideDynamicIcon, LucideX],
   host: {
     'data-slot': 'prompt-input-attachments',
     '[attr.hidden]': 'controller.files().length === 0 ? "" : null',
@@ -672,8 +669,8 @@ export class LkPromptInputSubmit {
             class="size-6 rounded-sm object-cover"
           />
         } @else {
-          <lucide-icon
-            [img]="file.mediaType.startsWith('image/') ? ImageIcon : FileIcon"
+          <svg [lucideIcon]="file.mediaType.startsWith('image/') ? ImageIcon : FileIcon"
+           
             class="size-3.5 shrink-0 text-muted-foreground"
             aria-hidden="true"
           />
@@ -685,7 +682,7 @@ export class LkPromptInputSubmit {
           [attr.aria-label]="'Remove ' + file.filename"
           (click)="controller.removeFile(file.id)"
         >
-          <lucide-icon [img]="XIcon" class="size-3" aria-hidden="true" />
+          <svg lucideX class="size-3" aria-hidden="true" />
         </button>
       </div>
     }
@@ -693,9 +690,8 @@ export class LkPromptInputSubmit {
 })
 export class LkPromptInputAttachments {
   protected readonly controller = inject(LkPromptInputController);
-  protected readonly FileIcon = FileIcon;
-  protected readonly ImageIcon = ImageIcon;
-  protected readonly XIcon = XIcon;
+  protected readonly FileIcon = LucideFile;
+  protected readonly ImageIcon = LucideImage;
 
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
@@ -720,7 +716,7 @@ export class LkPromptInputActionMenu {}
 
 @Component({
   selector: 'button[lkPromptInputActionMenuTrigger], lk-prompt-input-action-menu-trigger',
-  imports: [LucideAngularModule],
+  imports: [LucidePlus],
   hostDirectives: [
     {
       directive: CdkMenuTrigger,
@@ -736,13 +732,12 @@ export class LkPromptInputActionMenu {}
   },
   template: `
     <ng-content>
-      <lucide-icon [img]="PlusIcon" class="size-4" aria-hidden="true" />
+      <svg lucidePlus class="size-4" aria-hidden="true" />
     </ng-content>
   `,
 })
 export class LkPromptInputActionMenuTrigger {
   private readonly cdkTrigger = inject(CdkMenuTrigger, { self: true });
-  protected readonly PlusIcon = PlusIcon;
   readonly lkPromptInputActionMenuTrigger = input.required<TemplateRef<unknown>>();
   readonly side = input<OverlaySide>('top');
   readonly align = input<OverlayAlign>('start');
@@ -799,14 +794,14 @@ export class LkPromptInputActionMenuItem {
  */
 @Component({
   selector: 'button[lkPromptInputActionAddAttachments], lk-prompt-input-action-add-attachments',
-  imports: [LucideAngularModule],
+  imports: [LucideImage],
   hostDirectives: [LkDropdownMenuItem],
   host: {
     'data-slot': 'prompt-input-action-add-attachments',
     '[attr.type]': 'isNativeButton ? "button" : null',
   },
   template: `
-    <lucide-icon [img]="ImageIcon" class="size-4" aria-hidden="true" />
+    <svg lucideImage class="size-4" aria-hidden="true" />
     <span>{{ label() }}</span>
   `,
 })
@@ -814,7 +809,6 @@ export class LkPromptInputActionAddAttachments {
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly cdkMenuItem = inject(CdkMenuItem, { self: true });
   protected readonly controller = inject(LkPromptInputController);
-  protected readonly ImageIcon = ImageIcon;
   protected readonly isNativeButton = this.el.nativeElement.tagName === 'BUTTON';
   readonly label = input<string>('Add photos or files');
 
@@ -830,7 +824,7 @@ export class LkPromptInputActionAddAttachments {
  */
 @Component({
   selector: 'button[lkPromptInputSpeechButton], lk-prompt-input-speech-button',
-  imports: [LucideAngularModule],
+  imports: [LucideMic],
   host: {
     'data-slot': 'prompt-input-speech-button',
     type: 'button',
@@ -841,7 +835,7 @@ export class LkPromptInputActionAddAttachments {
     '(click)': 'toggleListening()',
   },
   template: `
-    <lucide-icon [img]="MicIcon" class="size-4" aria-hidden="true" />
+    <svg lucideMic class="size-4" aria-hidden="true" />
     <span class="sr-only">{{ listening() ? 'Stop dictation' : 'Start dictation' }}</span>
   `,
 })
@@ -849,7 +843,6 @@ export class LkPromptInputSpeechButton {
   private readonly controller = inject(LkPromptInputController);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly destroyRef = inject(DestroyRef);
-  protected readonly MicIcon = MicIcon;
 
   readonly lang = input<string>('en-US');
   readonly class = input<string>('');

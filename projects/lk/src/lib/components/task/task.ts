@@ -1,5 +1,5 @@
 import { booleanAttribute, Component, computed, Directive, inject, input, model } from '@angular/core';
-import { ChevronDownIcon, FileIcon, LucideAngularModule, SearchIcon } from 'lucide-angular';
+import { LucideChevronDown, LucideFile, LucideSearch } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import {
   LK_COLLAPSIBLE,
@@ -37,7 +37,7 @@ export class LkTask {
  */
 @Component({
   selector: 'lk-task-trigger',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronDown, LucideSearch],
   template: `
     <button
       type="button"
@@ -48,10 +48,10 @@ export class LkTask {
       (click)="collapsible.toggle()"
     >
       <ng-content>
-        <lucide-icon [img]="SearchIcon" class="size-4 shrink-0" aria-hidden="true" />
+        <svg lucideSearch class="size-4 shrink-0" aria-hidden="true" />
         <span class="flex-1 text-left">{{ title() }}</span>
-        <lucide-icon
-          [img]="ChevronDownIcon"
+        <svg lucideChevronDown
+         
           class="size-4 shrink-0 transition-transform duration-200"
           [class.rotate-180]="collapsible.open()"
           aria-hidden="true"
@@ -62,8 +62,6 @@ export class LkTask {
 })
 export class LkTaskTrigger {
   protected readonly collapsible = inject(LK_COLLAPSIBLE);
-  protected readonly SearchIcon = SearchIcon;
-  protected readonly ChevronDownIcon = ChevronDownIcon;
 
   readonly title = input<string>('Task');
   readonly class = input<string>('');
@@ -119,18 +117,17 @@ export class LkTaskItem {
  */
 @Component({
   selector: 'lk-task-item-file, span[lkTaskItemFile]',
-  imports: [LucideAngularModule],
+  imports: [LucideFile],
   host: {
     'data-slot': 'task-item-file',
     '[class]': 'hostClass()',
   },
   template: `
-    <lucide-icon [img]="FileIcon" class="size-3 shrink-0" aria-hidden="true" />
+    <svg lucideFile class="size-3 shrink-0" aria-hidden="true" />
     <span><ng-content /></span>
   `,
 })
 export class LkTaskItemFile {
-  protected readonly FileIcon = FileIcon;
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
     cn(

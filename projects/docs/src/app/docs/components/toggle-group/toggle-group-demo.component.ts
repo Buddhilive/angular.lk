@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { AlignCenter, AlignLeft, AlignRight } from 'lucide-angular';
+import { LucideTextAlignCenter, LucideTextAlignEnd, LucideTextAlignStart } from '@lucide/angular';
 import { LkIcon, LkToggleGroup, LkToggleGroupItem } from 'lk';
 
 @Component({
@@ -23,8 +23,8 @@ import { LkIcon, LkToggleGroup, LkToggleGroupItem } from 'lk';
   `,
 })
 export class ToggleGroupDemoComponent {
-  protected readonly leftIcon = AlignLeft;
-  protected readonly centerIcon = AlignCenter;
-  protected readonly rightIcon = AlignRight;
+  protected readonly leftIcon = LucideTextAlignStart;
+  protected readonly centerIcon = LucideTextAlignCenter;
+  protected readonly rightIcon = LucideTextAlignEnd;
   readonly align = signal<string | null>('left');
 }

@@ -15,7 +15,7 @@ import {
   PLATFORM_ID,
   signal,
 } from '@angular/core';
-import { GripVertical, LucideAngularModule } from 'lucide-angular';
+import { LucideGripVertical } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 
 export type ResizableDirection = 'horizontal' | 'vertical';
@@ -64,14 +64,14 @@ export class LkResizablePanel {
  */
 @Component({
   selector: 'lk-resizable-handle',
-  imports: [LucideAngularModule],
+  imports: [LucideGripVertical],
   template: `
     @if (withHandle()) {
       <div
         class="bg-border z-10 flex h-4 w-3 items-center justify-center rounded-xs border"
       >
-        <lucide-icon
-          [img]="GripVertical"
+        <svg lucideGripVertical
+         
           aria-hidden="true"
           [class]="gripClasses()"
         />
@@ -99,7 +99,6 @@ export class LkResizableHandle {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
-  protected readonly GripVertical = GripVertical;
 
   readonly withHandle = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });

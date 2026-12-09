@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ArrowLeft, ArrowRight } from 'lucide-angular';
+import { LucideArrowLeft, LucideArrowRight } from '@lucide/angular';
 import { LkButton, LkButtonGroup, LkIcon } from 'lk';
 
 @Component({
@@ -26,6 +26,6 @@ import { LkButton, LkButtonGroup, LkIcon } from 'lk';
   `,
 })
 export class ButtonGroupNestedComponent {
-  protected readonly arrowLeftIcon = ArrowLeft;
-  protected readonly arrowRightIcon = ArrowRight;
+  protected readonly arrowLeftIcon = LucideArrowLeft;
+  protected readonly arrowRightIcon = LucideArrowRight;
 }

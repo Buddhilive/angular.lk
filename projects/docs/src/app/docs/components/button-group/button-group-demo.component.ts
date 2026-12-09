@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ChevronDown, Copy, Scissors } from 'lucide-angular';
+import { LucideChevronDown, LucideCopy, LucideScissors } from '@lucide/angular';
 import {
   LkButton,
   LkButtonGroup,
@@ -42,7 +42,7 @@ import {
   `,
 })
 export class ButtonGroupDemoComponent {
-  protected readonly copyIcon = Copy;
-  protected readonly scissorsIcon = Scissors;
-  protected readonly chevronDownIcon = ChevronDown;
+  protected readonly copyIcon = LucideCopy;
+  protected readonly scissorsIcon = LucideScissors;
+  protected readonly chevronDownIcon = LucideChevronDown;
 }

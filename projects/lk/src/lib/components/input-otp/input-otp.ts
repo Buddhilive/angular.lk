@@ -14,7 +14,7 @@ import {
 } from '@angular/core';
 import { type ControlValueAccessor } from '@angular/forms';
 import { type FormValueControl } from '@angular/forms/signals';
-import { LucideAngularModule, Minus } from 'lucide-angular';
+import { LucideMinus } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { LK_FIELD_CONTEXT } from '../../utils/field-context';
 import { createCvaAdapter, provideValueAccessor } from '../../utils/form-control';
@@ -249,16 +249,15 @@ export class LkInputOtpSlot {
 
 @Component({
   selector: 'lk-input-otp-separator',
-  imports: [LucideAngularModule],
+  imports: [LucideMinus],
   host: {
     role: 'separator',
     'data-slot': 'input-otp-separator',
     '[class]': 'hostClasses()',
   },
-  template: `<lucide-icon [img]="minusIcon" [size]="16" aria-hidden="true" />`,
+  template: `<svg lucideMinus [size]="16" aria-hidden="true" />`,
 })
 export class LkInputOtpSeparator {
-  protected readonly minusIcon = Minus;
   readonly class = input<string>('');
   protected readonly hostClasses = computed(() => cn('flex items-center text-muted-foreground', this.class()));
 }

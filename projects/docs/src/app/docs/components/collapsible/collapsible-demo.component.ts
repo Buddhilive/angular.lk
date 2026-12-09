@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { ChevronsUpDown, LucideAngularModule } from 'lucide-angular';
+import { LucideChevronsUpDown } from '@lucide/angular';
 import {
   LkCollapsible,
   LkCollapsibleContent,
@@ -12,7 +12,7 @@ import {
     LkCollapsible,
     LkCollapsibleTrigger,
     LkCollapsibleContent,
-    LucideAngularModule,
+    LucideChevronsUpDown,
   ],
   template: `
     <lk-collapsible [(open)]="isOpen" class="w-full max-w-sm space-y-2">
@@ -22,7 +22,7 @@ import {
           type="button"
           class="inline-flex size-8 items-center justify-center rounded-md hover:bg-accent"
         >
-          <lucide-icon [img]="ChevronsUpDown" class="size-4" />
+          <svg lucideChevronsUpDown class="size-4" />
           <span class="sr-only">Toggle</span>
         </button>
       </div>
@@ -35,6 +35,5 @@ import {
   `,
 })
 export class CollapsibleDemoComponent {
-  protected readonly ChevronsUpDown = ChevronsUpDown;
   readonly isOpen = signal(false);
 }

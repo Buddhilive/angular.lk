@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Bookmark, Heart, Star } from 'lucide-angular';
+import { LucideBookmark, LucideHeart, LucideStar } from '@lucide/angular';
 import { LkIcon, LkToggleGroup, LkToggleGroupItem } from 'lk';
 
 @Component({
@@ -38,7 +38,7 @@ import { LkIcon, LkToggleGroup, LkToggleGroupItem } from 'lk';
   `,
 })
 export class ToggleGroupSpacingComponent {
-  protected readonly starIcon = Star;
-  protected readonly heartIcon = Heart;
-  protected readonly bookmarkIcon = Bookmark;
+  protected readonly starIcon = LucideStar;
+  protected readonly heartIcon = LucideHeart;
+  protected readonly bookmarkIcon = LucideBookmark;
 }

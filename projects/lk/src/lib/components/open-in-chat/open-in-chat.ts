@@ -10,7 +10,7 @@ import {
   PLATFORM_ID,
   type TemplateRef,
 } from '@angular/core';
-import { ChevronDownIcon, ExternalLinkIcon, LucideAngularModule } from 'lucide-angular';
+import { LucideChevronDown, LucideExternalLink } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { buttonVariants, type ButtonSize, type ButtonVariant } from '../button';
 import {
@@ -71,7 +71,7 @@ export class LkOpenIn {
  */
 @Component({
   selector: 'button[lkOpenInTrigger], lk-open-in-trigger',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronDown],
   hostDirectives: [
     {
       directive: CdkMenuTrigger,
@@ -86,12 +86,11 @@ export class LkOpenIn {
   template: `
     <ng-content>
       <span>Open in chat</span>
-      <lucide-icon [img]="ChevronDownIcon" class="size-3.5 opacity-60" aria-hidden="true" />
+      <svg lucideChevronDown class="size-3.5 opacity-60" aria-hidden="true" />
     </ng-content>
   `,
 })
 export class LkOpenInTrigger {
-  protected readonly ChevronDownIcon = ChevronDownIcon;
   readonly lkOpenInTrigger = input.required<TemplateRef<unknown>>();
   readonly variant = input<ButtonVariant>('outline');
   readonly size = input<ButtonSize>('sm');
@@ -148,7 +147,7 @@ export class LkOpenInSeparator {}
  */
 @Component({
   selector: 'a[lkOpenInItem], button[lkOpenInItem], lk-open-in-item',
-  imports: [LucideAngularModule],
+  imports: [LucideExternalLink],
   hostDirectives: [LkDropdownMenuItem],
   host: {
     'data-slot': 'open-in-item',
@@ -157,13 +156,12 @@ export class LkOpenInSeparator {}
   },
   template: `
     <span class="flex flex-1 items-center gap-2"><ng-content /></span>
-    <lucide-icon [img]="ExternalLinkIcon" class="size-3.5 text-muted-foreground" aria-hidden="true" />
+    <svg lucideExternalLink class="size-3.5 text-muted-foreground" aria-hidden="true" />
   `,
 })
 export class LkOpenInItem {
   protected readonly ctx = inject(LK_OPEN_IN_CONTEXT, { optional: true });
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  protected readonly ExternalLinkIcon = ExternalLinkIcon;
 
   readonly href = input<string | undefined>(undefined);
   readonly provider = input<keyof OpenInProviderUrls | undefined>(undefined);

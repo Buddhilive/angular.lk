@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Search } from 'lucide-angular';
+import { LucideSearch } from '@lucide/angular';
 import {
   LkIcon,
   LkInputGroup,
@@ -41,5 +41,5 @@ import {
   `,
 })
 export class InputGroupDemoComponent {
-  protected readonly searchIcon = Search;
+  protected readonly searchIcon = LucideSearch;
 }

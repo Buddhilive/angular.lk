@@ -1,5 +1,11 @@
 import { Component, signal } from '@angular/core';
-import { Check, ChevronRight, ChevronsUpDown, GalleryVerticalEnd, Search } from 'lucide-angular';
+import {
+  LucideCheck,
+  LucideChevronRight,
+  LucideChevronsUpDown,
+  LucideGalleryVerticalEnd,
+  LucideSearch,
+} from '@lucide/angular';
 import {
   LkBreadcrumb,
   LkBreadcrumbItem,
@@ -174,11 +180,11 @@ import { SIDEBAR_DOCS_NAV, SIDEBAR_VERSIONS } from '../shared/sidebar-data';
   `,
 })
 export class Sidebar02Component {
-  protected readonly BrandIcon = GalleryVerticalEnd;
-  protected readonly ChevronsIcon = ChevronsUpDown;
-  protected readonly CheckIcon = Check;
-  protected readonly SearchIcon = Search;
-  protected readonly ChevronIcon = ChevronRight;
+  protected readonly BrandIcon = LucideGalleryVerticalEnd;
+  protected readonly ChevronsIcon = LucideChevronsUpDown;
+  protected readonly CheckIcon = LucideCheck;
+  protected readonly SearchIcon = LucideSearch;
+  protected readonly ChevronIcon = LucideChevronRight;
 
   protected readonly versions = SIDEBAR_VERSIONS;
   protected readonly navGroups = SIDEBAR_DOCS_NAV;

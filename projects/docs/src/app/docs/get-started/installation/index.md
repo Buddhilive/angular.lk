@@ -18,7 +18,7 @@ Initialize `components.json`, the `cn()` helper, and Tailwind v4 `oklch` design 
 npx @buddhilive/cli init
 ```
 
-The `init` command detects your Angular project (`angular.json`), installs the core styling utilities (`clsx`, `tailwind-merge`, `class-variance-authority`, `lucide-angular`), scaffolds `cn()`, and injects the base `oklch` CSS variables into your global stylesheet.
+The `init` command detects your Angular project (`angular.json`), installs the core styling utilities (`clsx`, `tailwind-merge`, `class-variance-authority`, `@lucide/angular`), scaffolds `cn()`, and injects the base `oklch` CSS variables into your global stylesheet.
 
 Add components or blocks directly into your source tree with automatic transitive dependency resolution:
 
@@ -40,7 +40,7 @@ Useful CLI commands:
 Install `@buddhilive/lk` alongside its peer and styling dependencies:
 
 ```bash
-npm install @buddhilive/lk @angular/cdk lucide-angular class-variance-authority clsx tailwind-merge
+npm install @buddhilive/lk @angular/cdk @lucide/angular class-variance-authority clsx tailwind-merge
 ```
 
 ### 2. Import Stylesheets

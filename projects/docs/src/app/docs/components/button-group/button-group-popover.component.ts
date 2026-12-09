@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { Bot, ChevronDown } from 'lucide-angular';
+import { LucideBot, LucideChevronDown } from '@lucide/angular';
 import {
   LkButton,
   LkButtonGroup,
@@ -64,7 +64,7 @@ import {
   `,
 })
 export class ButtonGroupPopoverComponent {
-  protected readonly botIcon = Bot;
-  protected readonly chevronDownIcon = ChevronDown;
+  protected readonly botIcon = LucideBot;
+  protected readonly chevronDownIcon = LucideChevronDown;
   readonly open = signal(false);
 }

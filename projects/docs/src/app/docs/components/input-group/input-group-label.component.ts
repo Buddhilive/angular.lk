@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Info } from 'lucide-angular';
+import { LucideInfo } from '@lucide/angular';
 import {
   LkIcon,
   LkInputGroup,
@@ -67,5 +67,5 @@ import {
   `,
 })
 export class InputGroupLabelComponent {
-  protected readonly infoIcon = Info;
+  protected readonly infoIcon = LucideInfo;
 }

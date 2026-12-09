@@ -1,5 +1,10 @@
 import { Component } from '@angular/core';
-import { Copy, CornerDownLeft, FileCode, RefreshCw } from 'lucide-angular';
+import {
+  LucideCopy,
+  LucideCornerDownLeft,
+  LucideFileCode,
+  LucideRefreshCw,
+} from '@lucide/angular';
 import {
   LkIcon,
   LkInputGroup,
@@ -64,8 +69,8 @@ import {
   `,
 })
 export class InputGroupTextareaComponent {
-  protected readonly enterIcon = CornerDownLeft;
-  protected readonly codeIcon = FileCode;
-  protected readonly refreshIcon = RefreshCw;
-  protected readonly copyIcon = Copy;
+  protected readonly enterIcon = LucideCornerDownLeft;
+  protected readonly codeIcon = LucideFileCode;
+  protected readonly refreshIcon = LucideRefreshCw;
+  protected readonly copyIcon = LucideCopy;
 }

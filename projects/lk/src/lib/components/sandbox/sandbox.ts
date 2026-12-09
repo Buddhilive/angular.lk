@@ -1,5 +1,5 @@
 import { booleanAttribute, Component, computed, Directive, inject, input, model } from '@angular/core';
-import { ChevronDownIcon, Code2Icon, LucideAngularModule } from 'lucide-angular';
+import { LucideChevronDown, LucideCodeXml } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import {
   LK_COLLAPSIBLE,
@@ -46,7 +46,7 @@ export class LkSandbox {
 
 @Component({
   selector: 'lk-sandbox-header',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronDown, LucideCodeXml],
   template: `
     <button
       type="button"
@@ -57,14 +57,14 @@ export class LkSandbox {
       (click)="collapsible.toggle()"
     >
       <div class="flex min-w-0 items-center gap-2">
-        <lucide-icon [img]="Code2Icon" class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <svg lucideCodeXml class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         <span class="truncate text-sm font-medium text-foreground">{{ title() }}</span>
         @if (state()) {
           <span class="font-mono text-xs text-muted-foreground">· {{ state() }}</span>
         }
       </div>
-      <lucide-icon
-        [img]="ChevronDownIcon"
+      <svg lucideChevronDown
+       
         class="size-4 shrink-0 text-muted-foreground transition-transform duration-200"
         [class.rotate-180]="collapsible.open()"
         aria-hidden="true"
@@ -74,8 +74,6 @@ export class LkSandbox {
 })
 export class LkSandboxHeader {
   protected readonly collapsible = inject(LK_COLLAPSIBLE);
-  protected readonly Code2Icon = Code2Icon;
-  protected readonly ChevronDownIcon = ChevronDownIcon;
 
   readonly title = input<string>('Sandbox');
   readonly state = input<string | undefined>(undefined);

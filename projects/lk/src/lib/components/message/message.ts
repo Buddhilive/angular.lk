@@ -12,7 +12,7 @@ import {
   signal,
 } from '@angular/core';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
-import { ChevronLeftIcon, ChevronRightIcon, LucideAngularModule } from 'lucide-angular';
+import { LucideChevronLeft, LucideChevronRight } from '@lucide/angular';
 import { AiMarkdownService } from '../../services/ai-markdown.service';
 import { ThemeService } from '../../services/theme.service';
 import { cn } from '../../utils/cn';
@@ -418,7 +418,7 @@ export class LkMessageBranchSelector {
  */
 @Component({
   selector: 'button[lkMessageBranchPrevious], lk-message-branch-previous',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronLeft],
   host: {
     'data-slot': 'message-branch-previous',
     type: 'button',
@@ -429,13 +429,12 @@ export class LkMessageBranchSelector {
   },
   template: `
     <ng-content>
-      <lucide-icon [img]="ChevronLeftIcon" class="size-3.5" aria-hidden="true" />
+      <svg lucideChevronLeft class="size-3.5" aria-hidden="true" />
     </ng-content>
   `,
 })
 export class LkMessageBranchPrevious {
   protected readonly ctx = inject(LK_MESSAGE_BRANCH_CONTEXT);
-  protected readonly ChevronLeftIcon = ChevronLeftIcon;
   readonly class = input<string>('');
 
   protected readonly hostClass = computed(() =>
@@ -448,7 +447,7 @@ export class LkMessageBranchPrevious {
  */
 @Component({
   selector: 'button[lkMessageBranchNext], lk-message-branch-next',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronRight],
   host: {
     'data-slot': 'message-branch-next',
     type: 'button',
@@ -459,13 +458,12 @@ export class LkMessageBranchPrevious {
   },
   template: `
     <ng-content>
-      <lucide-icon [img]="ChevronRightIcon" class="size-3.5" aria-hidden="true" />
+      <svg lucideChevronRight class="size-3.5" aria-hidden="true" />
     </ng-content>
   `,
 })
 export class LkMessageBranchNext {
   protected readonly ctx = inject(LK_MESSAGE_BRANCH_CONTEXT);
-  protected readonly ChevronRightIcon = ChevronRightIcon;
   readonly class = input<string>('');
 
   protected readonly hostClass = computed(() =>

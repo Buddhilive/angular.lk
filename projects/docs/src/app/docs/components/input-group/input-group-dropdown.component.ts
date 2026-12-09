@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ChevronDown, MoreHorizontal } from 'lucide-angular';
+import { LucideChevronDown, LucideEllipsis } from '@lucide/angular';
 import {
   LkDropdownMenuContent,
   LkDropdownMenuItem,
@@ -73,6 +73,6 @@ import {
   `,
 })
 export class InputGroupDropdownComponent {
-  protected readonly moreIcon = MoreHorizontal;
-  protected readonly chevronDownIcon = ChevronDown;
+  protected readonly moreIcon = LucideEllipsis;
+  protected readonly chevronDownIcon = LucideChevronDown;
 }

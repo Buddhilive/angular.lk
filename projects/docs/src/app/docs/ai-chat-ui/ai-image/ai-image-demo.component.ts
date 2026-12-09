@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { DownloadIcon, LucideAngularModule } from 'lucide-angular';
+import { LucideDownload } from '@lucide/angular';
 import { LkAiImage, LkAiImageActions, LkAiImageCaption, LkButton } from 'lk';
 
 const SAMPLE_SVG_B64 = btoa(
@@ -8,7 +8,7 @@ const SAMPLE_SVG_B64 = btoa(
 
 @Component({
   selector: 'app-ai-image-demo',
-  imports: [LucideAngularModule, LkButton, LkAiImage, LkAiImageActions, LkAiImageCaption],
+  imports: [LucideDownload, LkButton, LkAiImage, LkAiImageActions, LkAiImageCaption],
   template: `
     <lk-ai-image
       [base64]="sampleBase64"
@@ -18,7 +18,7 @@ const SAMPLE_SVG_B64 = btoa(
     >
       <div lkAiImageActions>
         <button lkButton size="icon-xs" variant="secondary" aria-label="Download image">
-          <lucide-icon [img]="DownloadIcon" class="size-3.5" aria-hidden="true" />
+          <svg lucideDownload class="size-3.5" aria-hidden="true" />
         </button>
       </div>
       <span lkAiImageCaption>1024 × 576 · Prompt: minimalist monochrome geometry</span>
@@ -26,6 +26,5 @@ const SAMPLE_SVG_B64 = btoa(
   `,
 })
 export class AiImageDemoComponent {
-  protected readonly DownloadIcon = DownloadIcon;
   readonly sampleBase64 = SAMPLE_SVG_B64;
 }
