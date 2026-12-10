@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Check } from 'lucide-angular';
+import { LucideCheck } from '@lucide/angular';
 import { LkBadge, LkIcon } from 'lk';
 
 @Component({
@@ -21,5 +21,5 @@ import { LkBadge, LkIcon } from 'lk';
   `,
 })
 export class BadgeDemoComponent {
-  protected readonly checkIcon = Check;
+  protected readonly checkIcon = LucideCheck;
 }

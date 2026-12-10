@@ -19,7 +19,7 @@ import {
 } from '@angular/core';
 import { type ControlValueAccessor } from '@angular/forms';
 import { type FormValueControl } from '@angular/forms/signals';
-import { Check, ChevronDown, LucideAngularModule, X } from 'lucide-angular';
+import { LucideCheck, LucideChevronDown, LucideX } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { LK_FIELD_CONTEXT } from '../../utils/field-context';
 import { createCvaAdapter, nextLkId, provideValueAccessor } from '../../utils/form-control';
@@ -53,7 +53,7 @@ export const LK_COMBOBOX_CONTEXT = new InjectionToken<LkComboboxContext>('LK_COM
 
 @Component({
   selector: 'lk-combobox-item',
-  imports: [LucideAngularModule],
+  imports: [LucideCheck],
   host: {
     'data-slot': 'combobox-item',
     '[id]': 'itemId',
@@ -71,7 +71,7 @@ export const LK_COMBOBOX_CONTEXT = new InjectionToken<LkComboboxContext>('LK_COM
   template: `
     <span class="flex-1 truncate"><ng-content /></span>
     @if (isSelected()) {
-      <lucide-icon [img]="checkIcon" class="ml-auto size-4 shrink-0" aria-hidden="true" />
+      <svg lucideCheck class="ml-auto size-4 shrink-0" aria-hidden="true" />
     }
   `,
 })
@@ -85,7 +85,6 @@ export class LkComboboxItem {
   readonly class = input<string>('');
 
   readonly itemId = nextLkId('lk-cb-item');
-  protected readonly checkIcon = Check;
 
   readonly textLabel = computed(
     () => this.label() ?? this.el.nativeElement.textContent?.trim() ?? this.value(),
@@ -217,7 +216,7 @@ export class LkComboboxContent {
 
 @Component({
   selector: 'lk-combobox-input',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronDown, LucideX],
   host: {
     'data-slot': 'combobox-input-wrapper',
     '[class]': 'wrapperClass()',
@@ -252,7 +251,7 @@ export class LkComboboxContent {
         class="inline-flex size-7 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
         (click)="onClear($event)"
       >
-        <lucide-icon [img]="xIcon" class="size-3.5" aria-hidden="true" />
+        <svg lucideX class="size-3.5" aria-hidden="true" />
       </button>
     }
     @if (showTrigger()) {
@@ -265,7 +264,7 @@ export class LkComboboxContent {
         class="inline-flex size-7 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground"
         (click)="onToggle($event)"
       >
-        <lucide-icon [img]="chevronIcon" class="size-4" aria-hidden="true" />
+        <svg lucideChevronDown class="size-4" aria-hidden="true" />
       </button>
     }
   `,
@@ -280,8 +279,6 @@ export class LkComboboxInput {
   readonly showClear = input<boolean>(false);
   readonly class = input<string>('');
 
-  protected readonly xIcon = X;
-  protected readonly chevronIcon = ChevronDown;
 
   protected readonly inputId = computed(() => this.fieldCtx?.controlId() ?? this.ctx.id);
 

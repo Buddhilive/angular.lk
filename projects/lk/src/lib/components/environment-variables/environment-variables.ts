@@ -12,7 +12,13 @@ import {
   PLATFORM_ID,
   signal,
 } from '@angular/core';
-import { CheckIcon, CopyIcon, EyeIcon, EyeOffIcon, LucideAngularModule } from 'lucide-angular';
+import {
+  LucideCheck,
+  LucideCopy,
+  LucideDynamicIcon,
+  LucideEye,
+  LucideEyeOff,
+} from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { buttonVariants } from '../button';
 
@@ -100,7 +106,7 @@ export class LkEnvironmentVariablesTitle {
 
 @Component({
   selector: 'button[lkEnvironmentVariablesToggle], lk-environment-variables-toggle',
-  imports: [LucideAngularModule],
+  imports: [LucideDynamicIcon],
   host: {
     'data-slot': 'environment-variables-toggle',
     type: 'button',
@@ -109,14 +115,14 @@ export class LkEnvironmentVariablesTitle {
     '(click)': 'ctx.toggleShowValues()',
   },
   template: `
-    <lucide-icon [img]="ctx.showValues() ? EyeOffIcon : EyeIcon" class="size-3.5" aria-hidden="true" />
+    <svg [lucideIcon]="ctx.showValues() ? EyeOffIcon : EyeIcon" class="size-3.5" aria-hidden="true" />
     <span>{{ ctx.showValues() ? 'Hide values' : 'Reveal values' }}</span>
   `,
 })
 export class LkEnvironmentVariablesToggle {
   protected readonly ctx = inject(LK_ENVIRONMENT_VARIABLES_CONTEXT);
-  protected readonly EyeIcon = EyeIcon;
-  protected readonly EyeOffIcon = EyeOffIcon;
+  protected readonly EyeIcon = LucideEye;
+  protected readonly EyeOffIcon = LucideEyeOff;
 
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
@@ -224,7 +230,7 @@ export class LkEnvironmentVariableValue {
 
 @Component({
   selector: 'button[lkEnvironmentVariableCopyButton], lk-environment-variable-copy-button',
-  imports: [LucideAngularModule],
+  imports: [LucideDynamicIcon],
   host: {
     'data-slot': 'environment-variable-copy-button',
     type: 'button',
@@ -232,15 +238,15 @@ export class LkEnvironmentVariableValue {
     '[class]': 'hostClass()',
     '(click)': 'copy()',
   },
-  template: `<lucide-icon [img]="copied() ? CheckIcon : CopyIcon" class="size-3.5" aria-hidden="true" />`,
+  template: `<svg [lucideIcon]="copied() ? CheckIcon : CopyIcon" class="size-3.5" aria-hidden="true" />`,
 })
 export class LkEnvironmentVariableCopyButton {
   protected readonly itemCtx = inject(LK_ENVIRONMENT_VARIABLE_ITEM_CONTEXT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly CopyIcon = CopyIcon;
-  protected readonly CheckIcon = CheckIcon;
+  protected readonly CopyIcon = LucideCopy;
+  protected readonly CheckIcon = LucideCheck;
 
   readonly copyFormat = input<'value' | 'env'>('value');
   readonly class = input<string>('');

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Loader } from 'lucide-angular';
+import { LucideLoader } from '@lucide/angular';
 import { LkIcon } from 'lk';
 
 @Component({
@@ -12,5 +12,5 @@ import { LkIcon } from 'lk';
   `,
 })
 export class SpinnerCustomComponent {
-  protected readonly loaderIcon = Loader;
+  protected readonly loaderIcon = LucideLoader;
 }

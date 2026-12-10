@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { SquareTerminal } from 'lucide-angular';
+import { LucideSquareTerminal } from '@lucide/angular';
 import { MobileService } from '../../services/mobile.service';
 import {
   LkCollapsible,
@@ -154,7 +154,7 @@ describe('LkSidebar', () => {
       `,
     })
     class Host {
-      readonly TerminalIcon = SquareTerminal;
+      readonly TerminalIcon = LucideSquareTerminal;
     }
 
     const fixture = TestBed.createComponent(Host);

@@ -1,14 +1,14 @@
 import { Component } from '@angular/core';
 import {
-  AlertTriangle,
-  Check,
-  ChevronDown,
-  Copy,
-  Share,
-  Trash,
-  UserRoundX,
-  VolumeOff,
-} from 'lucide-angular';
+  LucideCheck,
+  LucideChevronDown,
+  LucideCopy,
+  LucideShare,
+  LucideTrash,
+  LucideTriangleExclamationPoint,
+  LucideUserRoundX,
+  LucideVolumeOff,
+} from '@lucide/angular';
 import {
   LkButton,
   LkButtonGroup,
@@ -86,12 +86,12 @@ import {
   `,
 })
 export class ButtonGroupDropdownComponent {
-  protected readonly chevronDownIcon = ChevronDown;
-  protected readonly volumeOffIcon = VolumeOff;
-  protected readonly checkIcon = Check;
-  protected readonly alertTriangleIcon = AlertTriangle;
-  protected readonly userRoundXIcon = UserRoundX;
-  protected readonly shareIcon = Share;
-  protected readonly copyIcon = Copy;
-  protected readonly trashIcon = Trash;
+  protected readonly chevronDownIcon = LucideChevronDown;
+  protected readonly volumeOffIcon = LucideVolumeOff;
+  protected readonly checkIcon = LucideCheck;
+  protected readonly alertTriangleIcon = LucideTriangleExclamationPoint;
+  protected readonly userRoundXIcon = LucideUserRoundX;
+  protected readonly shareIcon = LucideShare;
+  protected readonly copyIcon = LucideCopy;
+  protected readonly trashIcon = LucideTrash;
 }

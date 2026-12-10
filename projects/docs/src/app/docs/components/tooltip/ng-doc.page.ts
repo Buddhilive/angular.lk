@@ -6,7 +6,7 @@ const TooltipPage: NgDocPage = {
   title: 'Tooltip',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 34,
+  order: 55,
   demos: { TooltipDemoComponent },
 };
 

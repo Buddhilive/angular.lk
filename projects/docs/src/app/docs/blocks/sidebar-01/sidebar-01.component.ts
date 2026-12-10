@@ -1,5 +1,10 @@
 import { Component, computed, signal } from '@angular/core';
-import { Check, ChevronsUpDown, GalleryVerticalEnd, Search } from 'lucide-angular';
+import {
+  LucideCheck,
+  LucideChevronsUpDown,
+  LucideGalleryVerticalEnd,
+  LucideSearch,
+} from '@lucide/angular';
 import {
   LkBreadcrumb,
   LkBreadcrumbItem,
@@ -176,10 +181,10 @@ import { SIDEBAR_DOCS_NAV, SIDEBAR_VERSIONS } from '../shared/sidebar-data';
   `,
 })
 export class Sidebar01Component {
-  protected readonly BrandIcon = GalleryVerticalEnd;
-  protected readonly ChevronsIcon = ChevronsUpDown;
-  protected readonly CheckIcon = Check;
-  protected readonly SearchIcon = Search;
+  protected readonly BrandIcon = LucideGalleryVerticalEnd;
+  protected readonly ChevronsIcon = LucideChevronsUpDown;
+  protected readonly CheckIcon = LucideCheck;
+  protected readonly SearchIcon = LucideSearch;
 
   protected readonly versions = SIDEBAR_VERSIONS;
   protected readonly selectedVersion = signal(SIDEBAR_VERSIONS[0]);

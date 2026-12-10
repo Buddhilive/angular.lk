@@ -15,14 +15,14 @@ import {
   viewChild,
 } from '@angular/core';
 import {
-  LucideAngularModule,
-  PauseIcon,
-  PlayIcon,
-  RotateCcwIcon,
-  RotateCwIcon,
-  Volume2Icon,
-  VolumeXIcon,
-} from 'lucide-angular';
+  LucideDynamicIcon,
+  LucidePause,
+  LucidePlay,
+  LucideRotateCcw,
+  LucideRotateCw,
+  LucideVolume2,
+  LucideVolumeX,
+} from '@lucide/angular';
 import { isSafeUrl } from '../../services/ai-markdown.service';
 import { cn } from '../../utils/cn';
 import { buttonVariants } from '../button';
@@ -237,7 +237,7 @@ export class LkAudioPlayerControlBar {
 
 @Component({
   selector: 'button[lkAudioPlayerPlayButton], lk-audio-player-play-button',
-  imports: [LucideAngularModule],
+  imports: [LucideDynamicIcon],
   host: {
     'data-slot': 'audio-player-play-button',
     type: 'button',
@@ -245,12 +245,12 @@ export class LkAudioPlayerControlBar {
     '[class]': 'hostClass()',
     '(click)': 'ctx.togglePlay()',
   },
-  template: `<lucide-icon [img]="ctx.isPlaying() ? PauseIcon : PlayIcon" class="size-4" aria-hidden="true" />`,
+  template: `<svg [lucideIcon]="ctx.isPlaying() ? PauseIcon : PlayIcon" class="size-4" aria-hidden="true" />`,
 })
 export class LkAudioPlayerPlayButton {
   protected readonly ctx = inject(LK_AUDIO_PLAYER_CONTEXT);
-  protected readonly PlayIcon = PlayIcon;
-  protected readonly PauseIcon = PauseIcon;
+  protected readonly PlayIcon = LucidePlay;
+  protected readonly PauseIcon = LucidePause;
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
     cn(buttonVariants({ variant: 'ghost', size: 'icon-sm' }), 'shrink-0', this.class()),
@@ -259,7 +259,7 @@ export class LkAudioPlayerPlayButton {
 
 @Component({
   selector: 'button[lkAudioPlayerSeekBackwardButton], lk-audio-player-seek-backward-button',
-  imports: [LucideAngularModule],
+  imports: [LucideRotateCcw],
   host: {
     'data-slot': 'audio-player-seek-backward-button',
     type: 'button',
@@ -267,11 +267,10 @@ export class LkAudioPlayerPlayButton {
     '[class]': 'hostClass()',
     '(click)': 'ctx.seekBy(-seekOffset())',
   },
-  template: `<lucide-icon [img]="RotateCcwIcon" class="size-3.5" aria-hidden="true" />`,
+  template: `<svg lucideRotateCcw class="size-3.5" aria-hidden="true" />`,
 })
 export class LkAudioPlayerSeekBackwardButton {
   protected readonly ctx = inject(LK_AUDIO_PLAYER_CONTEXT);
-  protected readonly RotateCcwIcon = RotateCcwIcon;
   readonly seekOffset = input<number>(10);
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
@@ -281,7 +280,7 @@ export class LkAudioPlayerSeekBackwardButton {
 
 @Component({
   selector: 'button[lkAudioPlayerSeekForwardButton], lk-audio-player-seek-forward-button',
-  imports: [LucideAngularModule],
+  imports: [LucideRotateCw],
   host: {
     'data-slot': 'audio-player-seek-forward-button',
     type: 'button',
@@ -289,11 +288,10 @@ export class LkAudioPlayerSeekBackwardButton {
     '[class]': 'hostClass()',
     '(click)': 'ctx.seekBy(seekOffset())',
   },
-  template: `<lucide-icon [img]="RotateCwIcon" class="size-3.5" aria-hidden="true" />`,
+  template: `<svg lucideRotateCw class="size-3.5" aria-hidden="true" />`,
 })
 export class LkAudioPlayerSeekForwardButton {
   protected readonly ctx = inject(LK_AUDIO_PLAYER_CONTEXT);
-  protected readonly RotateCwIcon = RotateCwIcon;
   readonly seekOffset = input<number>(10);
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
@@ -371,7 +369,7 @@ export class LkAudioPlayerTimeRange {
 
 @Component({
   selector: 'button[lkAudioPlayerMuteButton], lk-audio-player-mute-button',
-  imports: [LucideAngularModule],
+  imports: [LucideDynamicIcon],
   host: {
     'data-slot': 'audio-player-mute-button',
     type: 'button',
@@ -379,12 +377,12 @@ export class LkAudioPlayerTimeRange {
     '[class]': 'hostClass()',
     '(click)': 'ctx.toggleMute()',
   },
-  template: `<lucide-icon [img]="ctx.muted() || ctx.volume() === 0 ? VolumeXIcon : Volume2Icon" class="size-4" aria-hidden="true" />`,
+  template: `<svg [lucideIcon]="ctx.muted() || ctx.volume() === 0 ? VolumeXIcon : Volume2Icon" class="size-4" aria-hidden="true" />`,
 })
 export class LkAudioPlayerMuteButton {
   protected readonly ctx = inject(LK_AUDIO_PLAYER_CONTEXT);
-  protected readonly Volume2Icon = Volume2Icon;
-  protected readonly VolumeXIcon = VolumeXIcon;
+  protected readonly Volume2Icon = LucideVolume2;
+  protected readonly VolumeXIcon = LucideVolumeX;
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
     cn(buttonVariants({ variant: 'ghost', size: 'icon-xs' }), 'shrink-0', this.class()),

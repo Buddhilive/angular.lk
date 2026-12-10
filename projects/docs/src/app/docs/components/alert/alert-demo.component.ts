@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { AlertCircle, Terminal } from 'lucide-angular';
+import { LucideCircleExclamationPoint, LucideTerminal } from '@lucide/angular';
 import { LkAlert, LkAlertDescription, LkAlertTitle, LkIcon } from 'lk';
 
 @Component({
@@ -26,6 +26,6 @@ import { LkAlert, LkAlertDescription, LkAlertTitle, LkIcon } from 'lk';
   `,
 })
 export class AlertDemoComponent {
-  protected readonly TerminalIcon = Terminal;
-  protected readonly AlertIcon = AlertCircle;
+  protected readonly TerminalIcon = LucideTerminal;
+  protected readonly AlertIcon = LucideCircleExclamationPoint;
 }

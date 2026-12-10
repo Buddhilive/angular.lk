@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Search } from 'lucide-angular';
+import { LucideSearch } from '@lucide/angular';
 import {
   LkEmpty,
   LkEmptyContent,
@@ -58,5 +58,5 @@ import {
   `,
 })
 export class EmptyInputGroupComponent {
-  protected readonly searchIcon = Search;
+  protected readonly searchIcon = LucideSearch;
 }

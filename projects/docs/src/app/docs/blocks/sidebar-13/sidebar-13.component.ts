@@ -1,18 +1,18 @@
 import { Component, signal } from '@angular/core';
 import {
-  Bell,
-  Check,
-  Globe,
-  Home,
-  Keyboard,
-  Link,
-  Lock,
-  Menu,
-  MessageCircle,
-  Paintbrush,
-  Settings,
-  Video,
-} from 'lucide-angular';
+  LucideBell,
+  LucideCheck,
+  LucideGlobe,
+  LucideHouse,
+  LucideKeyboard,
+  LucideLink,
+  LucideLock,
+  LucideMenu,
+  LucideMessageCircle,
+  LucidePaintbrush,
+  LucideSettings,
+  LucideVideo,
+} from '@lucide/angular';
 import {
   LkBreadcrumb,
   LkBreadcrumbItem,
@@ -122,17 +122,17 @@ export class Sidebar13Component {
   protected readonly activeSection = signal('Messages & media');
 
   protected readonly nav = [
-    { name: 'Notifications', icon: Bell },
-    { name: 'Navigation', icon: Menu },
-    { name: 'Home', icon: Home },
-    { name: 'Appearance', icon: Paintbrush },
-    { name: 'Messages & media', icon: MessageCircle },
-    { name: 'Language & region', icon: Globe },
-    { name: 'Accessibility', icon: Keyboard },
-    { name: 'Mark as read', icon: Check },
-    { name: 'Audio & video', icon: Video },
-    { name: 'Connected accounts', icon: Link },
-    { name: 'Privacy & visibility', icon: Lock },
-    { name: 'Advanced', icon: Settings },
+    { name: 'Notifications', icon: LucideBell },
+    { name: 'Navigation', icon: LucideMenu },
+    { name: 'Home', icon: LucideHouse },
+    { name: 'Appearance', icon: LucidePaintbrush },
+    { name: 'Messages & media', icon: LucideMessageCircle },
+    { name: 'Language & region', icon: LucideGlobe },
+    { name: 'Accessibility', icon: LucideKeyboard },
+    { name: 'Mark as read', icon: LucideCheck },
+    { name: 'Audio & video', icon: LucideVideo },
+    { name: 'Connected accounts', icon: LucideLink },
+    { name: 'Privacy & visibility', icon: LucideLock },
+    { name: 'Advanced', icon: LucideSettings },
   ];
 }

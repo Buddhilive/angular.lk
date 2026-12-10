@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ChevronDown, Slash } from 'lucide-angular';
+import { LucideChevronDown, LucideSlash } from '@lucide/angular';
 import {
   LkBreadcrumb,
   LkBreadcrumbItem,
@@ -64,6 +64,6 @@ import {
   `,
 })
 export class BreadcrumbDropdownComponent {
-  protected readonly Slash = Slash;
-  protected readonly ChevronDown = ChevronDown;
+  protected readonly Slash = LucideSlash;
+  protected readonly ChevronDown = LucideChevronDown;
 }

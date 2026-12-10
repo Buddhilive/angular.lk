@@ -6,7 +6,7 @@ const MicSelectorPage: NgDocPage = {
   title: 'Mic Selector',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 43,
+  order: 22,
   demos: { MicSelectorDemoComponent },
 };
 

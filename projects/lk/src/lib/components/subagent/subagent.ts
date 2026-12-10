@@ -1,5 +1,5 @@
 import { booleanAttribute, Component, computed, input, model } from '@angular/core';
-import { BotIcon, LucideAngularModule } from 'lucide-angular';
+import { LucideBot } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { LkBadge } from '../badge';
 import { LK_COLLAPSIBLE } from '../collapsible';
@@ -40,10 +40,10 @@ export class LkSubagent {
  */
 @Component({
   selector: 'lk-subagent-trigger',
-  imports: [LkTraceTrigger, LkBadge, LucideAngularModule],
+  imports: [LkTraceTrigger, LkBadge, LucideBot],
   template: `
     <lk-trace-trigger [status]="status()" [duration]="duration()">
-      <lucide-icon [img]="BotIcon" class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+      <svg lucideBot class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
       <span class="truncate font-medium text-foreground">{{ name() }}</span>
       @if (modelName()) {
         <lk-badge variant="outline" class="font-mono text-[10px]">{{ modelName() }}</lk-badge>
@@ -53,7 +53,6 @@ export class LkSubagent {
   `,
 })
 export class LkSubagentTrigger {
-  protected readonly BotIcon = BotIcon;
   readonly name = input.required<string>();
   readonly modelName = input<string | undefined>(undefined);
   readonly status = input<TraceStatus>('complete');

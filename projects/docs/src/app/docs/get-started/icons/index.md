@@ -2,7 +2,7 @@
 keyword: IconsPage
 ---
 
-`LkIcon` wraps `lucide-angular` with `cva` size presets (`xs`, `sm`, `md`, `lg`, `xl`), `cn()` host class merging, and automatic WCAG 2.2 accessibility attributes.
+`LkIcon` wraps `@lucide/angular` with `cva` size presets (`xs`, `sm`, `md`, `lg`, `xl`), `cn()` host class merging, and automatic WCAG 2.2 accessibility attributes.
 
 ## Live Demo
 

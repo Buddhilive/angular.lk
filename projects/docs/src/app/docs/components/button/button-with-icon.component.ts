@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { GitBranch } from 'lucide-angular';
+import { LucideGitBranch } from '@lucide/angular';
 import { LkButton, LkIcon } from 'lk';
 
 @Component({
@@ -13,5 +13,5 @@ import { LkButton, LkIcon } from 'lk';
   `,
 })
 export class ButtonWithIconComponent {
-  protected readonly gitBranchIcon = GitBranch;
+  protected readonly gitBranchIcon = LucideGitBranch;
 }

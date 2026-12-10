@@ -6,7 +6,7 @@ const SchemaDisplayPage: NgDocPage = {
   title: 'Schema Display',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 33,
+  order: 32,
   demos: { SchemaDisplayDemoComponent },
 };
 

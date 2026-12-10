@@ -14,7 +14,7 @@ import {
   PLATFORM_ID,
   viewChild,
 } from '@angular/core';
-import { LucideAngularModule, PanelLeft } from 'lucide-angular';
+import { LucidePanelLeft } from '@lucide/angular';
 import {
   LkSidebarService,
   SIDEBAR_COOKIE_NAME,
@@ -278,7 +278,7 @@ export class LkSidebar {
  */
 @Component({
   selector: 'lk-sidebar-trigger',
-  imports: [LkButton, LucideAngularModule],
+  imports: [LkButton, LucidePanelLeft],
   template: `
     <button
       lkButton
@@ -292,7 +292,7 @@ export class LkSidebar {
       [class]="buttonClasses()"
       (click)="sidebar.toggleSidebar()"
     >
-      <lucide-icon [img]="PanelLeft" aria-hidden="true" class="size-4" />
+      <svg lucidePanelLeft aria-hidden="true" class="size-4" />
       <span class="sr-only">Toggle Sidebar</span>
     </button>
   `,
@@ -302,7 +302,6 @@ export class LkSidebar {
 })
 export class LkSidebarTrigger {
   protected readonly sidebar = inject(LkSidebarService);
-  protected readonly PanelLeft = PanelLeft;
   readonly class = input<string>('');
   protected readonly buttonClasses = computed(() => cn('size-7', this.class()));
 }

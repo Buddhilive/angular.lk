@@ -7,7 +7,7 @@ const ScrollAreaPage: NgDocPage = {
   title: 'Scroll Area',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 46,
+  order: 40,
   demos: {
     ScrollAreaDemoComponent,
     ScrollAreaHorizontalDemoComponent,

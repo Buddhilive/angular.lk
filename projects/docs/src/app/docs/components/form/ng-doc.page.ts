@@ -36,7 +36,7 @@ const FormPage: NgDocPage = {
   title: 'Form',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 26,
+  order: 24,
   demos: {
     FormDemoComponent,
     FormNextDemoComponent,

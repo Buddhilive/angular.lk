@@ -1,5 +1,5 @@
 import { Component, computed, Directive, forwardRef, inject, InjectionToken, input } from '@angular/core';
-import { ArrowRightIcon, LucideAngularModule, PackageIcon } from 'lucide-angular';
+import { LucideArrowRight, LucidePackage } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 
 export type PackageChangeType = 'major' | 'minor' | 'patch' | 'added' | 'removed';
@@ -124,13 +124,13 @@ export class LkPackageInfoHeader {
 
 @Component({
   selector: 'lk-package-info-name',
-  imports: [LucideAngularModule],
+  imports: [LucidePackage],
   host: {
     'data-slot': 'package-info-name',
     '[class]': 'hostClass()',
   },
   template: `
-    <lucide-icon [img]="PackageIcon" class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+    <svg lucidePackage class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
     <span class="truncate font-mono text-sm font-semibold text-foreground">
       <ng-content>{{ ctx.name() }}</ng-content>
     </span>
@@ -138,7 +138,6 @@ export class LkPackageInfoHeader {
 })
 export class LkPackageInfoName {
   protected readonly ctx = inject(LK_PACKAGE_INFO_CONTEXT);
-  protected readonly PackageIcon = PackageIcon;
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
     cn('inline-flex min-w-0 items-center gap-2', this.class()),
@@ -172,7 +171,7 @@ export class LkPackageInfoChangeType {
 
 @Component({
   selector: 'lk-package-info-version',
-  imports: [LucideAngularModule],
+  imports: [LucideArrowRight],
   host: {
     'data-slot': 'package-info-version',
     '[class]': 'hostClass()',
@@ -182,7 +181,7 @@ export class LkPackageInfoChangeType {
       <span class="font-mono text-xs text-muted-foreground">{{ ctx.currentVersion() }}</span>
     }
     @if (ctx.currentVersion() && ctx.newVersion()) {
-      <lucide-icon [img]="ArrowRightIcon" class="size-3 text-muted-foreground" aria-hidden="true" />
+      <svg lucideArrowRight class="size-3 text-muted-foreground" aria-hidden="true" />
     }
     @if (ctx.newVersion()) {
       <span class="font-mono text-xs font-medium text-foreground">{{ ctx.newVersion() }}</span>
@@ -191,7 +190,6 @@ export class LkPackageInfoChangeType {
 })
 export class LkPackageInfoVersion {
   protected readonly ctx = inject(LK_PACKAGE_INFO_CONTEXT);
-  protected readonly ArrowRightIcon = ArrowRightIcon;
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
     cn('flex items-center gap-1.5', this.class()),

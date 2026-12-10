@@ -1,20 +1,19 @@
 import { Component, signal } from '@angular/core';
 import {
-  Blocks,
-  Calendar,
-  ChevronDown,
-  ChevronRight,
-  Home,
-  Inbox,
-  MessageCircleQuestion,
-  MoreHorizontal,
-  Plus,
-  Search,
-  Settings2,
-  Sparkles,
-  Star,
-  Trash2,
-} from 'lucide-angular';
+  LucideBlocks,
+  LucideCalendar,
+  LucideChevronDown,
+  LucideChevronRight,
+  LucideEllipsis,
+  LucideHouse,
+  LucideInbox,
+  LucideMessageCircleQuestionMark,
+  LucideSearch,
+  LucideSettings2,
+  LucideSparkles,
+  LucideStar,
+  LucideTrash,
+} from '@lucide/angular';
 import {
   LkBreadcrumb,
   LkBreadcrumbItem,
@@ -225,26 +224,26 @@ import {
   `,
 })
 export class Sidebar10Component {
-  protected readonly ChevronDownIcon = ChevronDown;
-  protected readonly ChevronRightIcon = ChevronRight;
-  protected readonly StarIcon = Star;
-  protected readonly MoreIcon = MoreHorizontal;
+  protected readonly ChevronDownIcon = LucideChevronDown;
+  protected readonly ChevronRightIcon = LucideChevronRight;
+  protected readonly StarIcon = LucideStar;
+  protected readonly MoreIcon = LucideEllipsis;
 
   protected readonly activeWorkspace = signal('Acme Inc');
   protected readonly starred = signal(false);
 
   protected readonly navMain = [
-    { title: 'Search', url: '#search', icon: Search, isActive: false },
-    { title: 'Ask AI', url: '#ai', icon: Sparkles, isActive: false },
-    { title: 'Home', url: '#home', icon: Home, isActive: true },
-    { title: 'Inbox', url: '#inbox', icon: Inbox, isActive: false },
+    { title: 'Search', url: '#search', icon: LucideSearch, isActive: false },
+    { title: 'Ask AI', url: '#ai', icon: LucideSparkles, isActive: false },
+    { title: 'Home', url: '#home', icon: LucideHouse, isActive: true },
+    { title: 'Inbox', url: '#inbox', icon: LucideInbox, isActive: false },
   ];
   protected readonly navSecondary = [
-    { title: 'Calendar', url: '#calendar', icon: Calendar },
-    { title: 'Settings', url: '#settings', icon: Settings2 },
-    { title: 'Templates', url: '#templates', icon: Blocks },
-    { title: 'Trash', url: '#trash', icon: Trash2 },
-    { title: 'Help', url: '#help', icon: MessageCircleQuestion },
+    { title: 'Calendar', url: '#calendar', icon: LucideCalendar },
+    { title: 'Settings', url: '#settings', icon: LucideSettings2 },
+    { title: 'Templates', url: '#templates', icon: LucideBlocks },
+    { title: 'Trash', url: '#trash', icon: LucideTrash },
+    { title: 'Help', url: '#help', icon: LucideMessageCircleQuestionMark },
   ];
   protected readonly favorites = [
     { name: 'Project Management & Task Tracking', url: '#pm', emoji: '📊' },

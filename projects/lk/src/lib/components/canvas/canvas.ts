@@ -9,7 +9,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { LucideAngularModule, Maximize2Icon, MinusIcon, PlusIcon } from 'lucide-angular';
+import { LucideMaximize2, LucideMinus, LucidePlus } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { buttonVariants } from '../button';
 import {
@@ -196,7 +196,7 @@ export class LkCanvas {
 
 @Component({
   selector: 'lk-canvas-controls',
-  imports: [LucideAngularModule],
+  imports: [LucideMaximize2, LucideMinus, LucidePlus],
   host: {
     'data-slot': 'canvas-controls',
     '[class]': 'hostClass()',
@@ -208,7 +208,7 @@ export class LkCanvas {
       aria-label="Zoom out"
       (click)="ctx.zoomOut()"
     >
-      <lucide-icon [img]="MinusIcon" class="size-3.5" aria-hidden="true" />
+      <svg lucideMinus class="size-3.5" aria-hidden="true" />
     </button>
     <span class="px-1.5 font-mono text-[11px] text-muted-foreground tabular-nums">
       {{ zoomPercent() }}%
@@ -219,7 +219,7 @@ export class LkCanvas {
       aria-label="Zoom in"
       (click)="ctx.zoomIn()"
     >
-      <lucide-icon [img]="PlusIcon" class="size-3.5" aria-hidden="true" />
+      <svg lucidePlus class="size-3.5" aria-hidden="true" />
     </button>
     <button
       type="button"
@@ -227,15 +227,12 @@ export class LkCanvas {
       aria-label="Reset view"
       (click)="ctx.resetView()"
     >
-      <lucide-icon [img]="Maximize2Icon" class="size-3.5" aria-hidden="true" />
+      <svg lucideMaximize2 class="size-3.5" aria-hidden="true" />
     </button>
   `,
 })
 export class LkCanvasControls {
   protected readonly ctx = inject(LK_CANVAS_CONTEXT);
-  protected readonly PlusIcon = PlusIcon;
-  protected readonly MinusIcon = MinusIcon;
-  protected readonly Maximize2Icon = Maximize2Icon;
 
   readonly class = input<string>('');
   protected readonly zoomPercent = computed(() => Math.round(this.ctx.zoom() * 100));

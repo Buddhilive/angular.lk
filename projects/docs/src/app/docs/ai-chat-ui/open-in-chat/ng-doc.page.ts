@@ -6,7 +6,7 @@ const OpenInChatPage: NgDocPage = {
   title: 'Open In Chat',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 12,
+  order: 24,
   demos: { OpenInChatDemoComponent },
 };
 

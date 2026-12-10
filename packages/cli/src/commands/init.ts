@@ -10,9 +10,10 @@ import {
 } from '../schema/index.js';
 import { updateTailwindCss } from '../transformers/css-updater.js';
 import { updateDependencies } from '../updaters/update-dependencies.js';
-import { COMPONENTS_CONFIG_FILE, resolveConfigPaths } from '../utils/get-config.js';
+import { COMPONENTS_CONFIG_FILE, getRawConfig, resolveConfigPaths } from '../utils/get-config.js';
 import { getProjectInfo } from '../utils/get-project-info.js';
 import { logger } from '../utils/logger.js';
+import { runUpdate } from './update.js';
 
 export const CN_HELPER_TEMPLATE = `import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -32,7 +33,7 @@ export const CORE_DEPENDENCIES = [
   'clsx',
   'tailwind-merge',
   'class-variance-authority',
-  'lucide-angular',
+  '@lucide/angular',
 ];
 
 export interface InitOptions {
@@ -55,16 +56,26 @@ export async function runInit(options: InitOptions): Promise<RawConfig> {
     if (options.yes || options.defaults) {
       throw new RegistryError(`${COMPONENTS_CONFIG_FILE} already exists in ${cwd}.`, {
         code: 'WORKSPACE_ERROR',
-        suggestion: 'Pass --force to overwrite the existing components.json.',
+        suggestion:
+          'Pass --force to overwrite the existing components.json, or run `lk update` to update installed components.',
       });
     }
-    const { proceed } = await prompts({
-      type: 'confirm',
-      name: 'proceed',
-      message: `${COMPONENTS_CONFIG_FILE} already exists. Overwrite it?`,
-      initial: false,
+    const { action } = await prompts({
+      type: 'select',
+      name: 'action',
+      message: `${COMPONENTS_CONFIG_FILE} already exists. What would you like to do?`,
+      choices: [
+        { title: 'Update installed components (lk update)', value: 'update' },
+        { title: 'Overwrite components.json', value: 'overwrite' },
+        { title: 'Cancel', value: 'cancel' },
+      ],
+      initial: 0,
     });
-    if (!proceed) {
+    if (action === 'update') {
+      await runUpdate([], { cwd, skipInstall: options.skipInstall });
+      return getRawConfig(cwd)!;
+    }
+    if (action !== 'overwrite') {
       throw new RegistryError('Initialization cancelled.', {
         code: 'WORKSPACE_ERROR',
       });
@@ -116,7 +127,7 @@ export async function runInit(options: InitOptions): Promise<RawConfig> {
         baseColor: baseColorDefault,
         cssVariables: true,
       },
-      iconLibrary: 'lucide-angular',
+      iconLibrary: '@lucide/angular',
       aliases: {
         components: `${defaultPrefix}/components`,
         ui: `${defaultPrefix}/components/ui`,
@@ -173,7 +184,7 @@ export async function runInit(options: InitOptions): Promise<RawConfig> {
         baseColor: answers.baseColor ?? baseColorDefault,
         cssVariables: true,
       },
-      iconLibrary: 'lucide-angular',
+      iconLibrary: '@lucide/angular',
       aliases: {
         components: answers.components,
         ui: `${answers.components}/ui`,

@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { GalleryVerticalEnd, MoreHorizontal } from 'lucide-angular';
+import { LucideEllipsis, LucideGalleryVerticalEnd } from '@lucide/angular';
 import {
   LkBreadcrumb,
   LkBreadcrumbItem,
@@ -169,8 +169,8 @@ import { SIDEBAR_DOCS_NAV } from '../shared/sidebar-data';
   `,
 })
 export class Sidebar06Component {
-  protected readonly BrandIcon = GalleryVerticalEnd;
-  protected readonly MoreIcon = MoreHorizontal;
+  protected readonly BrandIcon = LucideGalleryVerticalEnd;
+  protected readonly MoreIcon = LucideEllipsis;
   protected readonly navGroups = SIDEBAR_DOCS_NAV;
   protected readonly activeItem = signal('Data Fetching');
   protected readonly subscribed = signal(false);

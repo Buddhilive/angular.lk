@@ -12,7 +12,7 @@ import {
   PLATFORM_ID,
   signal,
 } from '@angular/core';
-import { CheckIcon, ChevronsUpDownIcon, LucideAngularModule, MicIcon } from 'lucide-angular';
+import { LucideCheck, LucideChevronsUpDown, LucideMic } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { buttonVariants } from '../button';
 import {
@@ -150,7 +150,7 @@ export class LkMicSelector implements OnInit {
 
 @Component({
   selector: 'button[lkMicSelectorTrigger], lk-mic-selector-trigger',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronsUpDown, LucideMic],
   hostDirectives: [LkPopoverTrigger],
   host: {
     'data-slot': 'mic-selector-trigger',
@@ -158,19 +158,17 @@ export class LkMicSelector implements OnInit {
     '[class]': 'hostClass()',
   },
   template: `
-    <lucide-icon [img]="MicIcon" class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+    <svg lucideMic class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
     <span class="min-w-0 flex-1 truncate text-left">
       <ng-content>
         {{ ctx.selectedDevice()?.label ?? 'Select microphone...' }}
       </ng-content>
     </span>
-    <lucide-icon [img]="ChevronsUpDownIcon" class="size-3.5 shrink-0 opacity-50" aria-hidden="true" />
+    <svg lucideChevronsUpDown class="size-3.5 shrink-0 opacity-50" aria-hidden="true" />
   `,
 })
 export class LkMicSelectorTrigger {
   protected readonly ctx = inject(LK_MIC_SELECTOR_CONTEXT);
-  protected readonly MicIcon = MicIcon;
-  protected readonly ChevronsUpDownIcon = ChevronsUpDownIcon;
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
     cn(
@@ -251,14 +249,14 @@ export class LkMicSelectorEmpty {}
 
 @Component({
   selector: 'lk-mic-selector-item',
-  imports: [LkCommandItem, LucideAngularModule],
+  imports: [LkCommandItem, LucideCheck],
   template: `
     <lk-command-item [value]="value()" (select)="onSelect()">
       <span class="min-w-0 flex-1 truncate">
         <ng-content />
       </span>
       @if (isSelected()) {
-        <lucide-icon [img]="CheckIcon" class="ml-auto size-4 shrink-0" aria-hidden="true" />
+        <svg lucideCheck class="ml-auto size-4 shrink-0" aria-hidden="true" />
       }
     </lk-command-item>
   `,
@@ -266,7 +264,6 @@ export class LkMicSelectorEmpty {}
 export class LkMicSelectorItem {
   protected readonly ctx = inject(LK_MIC_SELECTOR_CONTEXT);
   private readonly popoverCtx = inject(LK_POPOVER_CONTEXT, { optional: true });
-  protected readonly CheckIcon = CheckIcon;
 
   readonly value = input.required<string>();
   protected readonly isSelected = computed(() => this.ctx.value() === this.value());

@@ -6,7 +6,7 @@ const AreaChartsPage: NgDocPage = {
   title: 'Area Charts',
   mdFile: './index.md',
   category: DataVisualizationCategory,
-  order: 2,
+  order: 1,
   demos: { AreaChartsDemoComponent },
 };
 

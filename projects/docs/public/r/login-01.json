@@ -1,0 +1,24 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "login-01",
+  "type": "registry:block",
+  "title": "Login 01",
+  "description": "Login 01 application block for angular.lk.",
+  "registryDependencies": [
+    "button",
+    "card",
+    "field",
+    "input"
+  ],
+  "files": [
+    {
+      "path": "projects/docs/src/app/docs/blocks/login-01/login-01.component.ts",
+      "type": "registry:block",
+      "content": "import { Component, signal } from '@angular/core';\r\nimport {\r\n  LkButton,\r\n  LkCard,\r\n  LkCardContent,\r\n  LkCardDescription,\r\n  LkCardHeader,\r\n  LkCardTitle,\r\n  LkField,\r\n  LkFieldDescription,\r\n  LkFieldGroup,\r\n  LkFieldLabel,\r\n  LkInput,\r\n} from 'lk';\r\n\r\n@Component({\r\n  selector: 'app-login-01',\r\n  imports: [\r\n    LkButton,\r\n    LkCard,\r\n    LkCardContent,\r\n    LkCardDescription,\r\n    LkCardHeader,\r\n    LkCardTitle,\r\n    LkField,\r\n    LkFieldDescription,\r\n    LkFieldGroup,\r\n    LkFieldLabel,\r\n    LkInput,\r\n  ],\r\n  template: `\r\n    <main class=\"flex min-h-svh w-full items-center justify-center bg-background p-6 md:p-10\">\r\n      <div class=\"w-full max-w-sm\">\r\n        <lk-card>\r\n          <lk-card-header>\r\n            <lk-card-title>\r\n              <h1 class=\"text-lg font-semibold leading-none tracking-tight\">Login to your account</h1>\r\n            </lk-card-title>\r\n            <lk-card-description>\r\n              Enter your email below to login to your account\r\n            </lk-card-description>\r\n          </lk-card-header>\r\n          <lk-card-content>\r\n            <form (submit)=\"onSubmit($event)\">\r\n              <lk-field-group>\r\n                <lk-field>\r\n                  <label lkFieldLabel for=\"login01-email\">Email</label>\r\n                  <input\r\n                    lkInput\r\n                    id=\"login01-email\"\r\n                    type=\"email\"\r\n                    autocomplete=\"email\"\r\n                    placeholder=\"m@example.com\"\r\n                    required\r\n                  />\r\n                </lk-field>\r\n                <lk-field>\r\n                  <div class=\"flex items-center\">\r\n                    <label lkFieldLabel for=\"login01-password\">Password</label>\r\n                    <a\r\n                      href=\"#forgot-password\"\r\n                      (click)=\"$event.preventDefault()\"\r\n                      class=\"ml-auto inline-block text-sm underline-offset-4 hover:underline\"\r\n                    >\r\n                      Forgot your password?\r\n                    </a>\r\n                  </div>\r\n                  <input\r\n                    lkInput\r\n                    id=\"login01-password\"\r\n                    type=\"password\"\r\n                    autocomplete=\"current-password\"\r\n                    required\r\n                  />\r\n                </lk-field>\r\n                <lk-field>\r\n                  <button lkButton type=\"submit\" class=\"w-full\">Login</button>\r\n                  <button lkButton variant=\"outline\" type=\"button\" class=\"w-full\">\r\n                    Login with Google\r\n                  </button>\r\n                  <lk-field-description class=\"text-center\">\r\n                    Don't have an account?\r\n                    <a href=\"#signup\" (click)=\"$event.preventDefault()\">Sign up</a>\r\n                  </lk-field-description>\r\n                </lk-field>\r\n                @if (submitted()) {\r\n                  <p role=\"status\" class=\"text-center text-sm text-muted-foreground\">\r\n                    Sign-in request submitted.\r\n                  </p>\r\n                }\r\n              </lk-field-group>\r\n            </form>\r\n          </lk-card-content>\r\n        </lk-card>\r\n      </div>\r\n    </main>\r\n  `,\r\n})\r\nexport class Login01Component {\r\n  protected readonly submitted = signal(false);\r\n\r\n  protected onSubmit(event: Event): void {\r\n    event.preventDefault();\r\n    this.submitted.set(true);\r\n  }\r\n}\r\n"
+    }
+  ],
+  "categories": [
+    "blocks",
+    "login"
+  ]
+}

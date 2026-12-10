@@ -6,7 +6,7 @@ const QueuePage: NgDocPage = {
   title: 'Queue',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 18,
+  order: 29,
   demos: { QueueDemoComponent },
 };
 

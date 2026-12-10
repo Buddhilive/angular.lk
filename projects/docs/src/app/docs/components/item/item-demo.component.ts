@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { BadgeCheck, ChevronRight } from 'lucide-angular';
+import { LucideBadgeCheck, LucideChevronRight } from '@lucide/angular';
 import {
   LkButton,
   LkIcon,
@@ -58,6 +58,6 @@ import {
   `,
 })
 export class ItemDemoComponent {
-  protected readonly verifiedIcon = BadgeCheck;
-  protected readonly chevronRightIcon = ChevronRight;
+  protected readonly verifiedIcon = LucideBadgeCheck;
+  protected readonly chevronRightIcon = LucideChevronRight;
 }

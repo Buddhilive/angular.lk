@@ -12,13 +12,20 @@ import { LkButton, LkShimmer } from 'lk';
         <button lkButton size="sm" variant="outline" (click)="duration.set(3.5)">Calm (3.5s)</button>
       </div>
       <div class="space-y-2 rounded-lg border border-border bg-card p-4">
-        <lk-shimmer [duration]="duration()" class="text-sm font-medium">
-          Generating architectural plan and indexing repository files...
-        </lk-shimmer>
         <div>
-          <lk-shimmer [duration]="duration()" class="text-xs">
+          <lk-shimmer [duration]="duration()" class="text-sm text-muted-foreground">
+            Generating response&hellip;
+          </lk-shimmer>
+        </div>
+        <div>
+          <lk-shimmer [duration]="duration()" class="shimmer-spread-24 text-xs text-muted-foreground">
             Synthesizing TypeScript interfaces ({{ duration() }}s cycle)
           </lk-shimmer>
+        </div>
+        <div>
+          <p class="shimmer shimmer-color-blue-500/60 text-xs font-medium text-muted-foreground">
+            Custom highlight color utility
+          </p>
         </div>
       </div>
     </div>

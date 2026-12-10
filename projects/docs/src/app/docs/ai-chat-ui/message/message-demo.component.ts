@@ -1,5 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { CopyIcon, CheckIcon, LucideAngularModule, RefreshCwIcon } from 'lucide-angular';
+import {
+  LucideCheck,
+  LucideCopy,
+  LucideDynamicIcon,
+  LucideRefreshCw,
+} from '@lucide/angular';
 import {
   LkBubble,
   LkBubbleContent,
@@ -25,7 +30,8 @@ import {
 @Component({
   selector: 'app-message-demo',
   imports: [
-    LucideAngularModule,
+    LucideDynamicIcon,
+    LucideRefreshCw,
     LkMessageGroup,
     LkMessage,
     LkMessageAvatar,
@@ -83,10 +89,10 @@ import {
                   </lk-message-branch-selector>
                   <lk-message-actions>
                     <button lkMessageAction tooltip="Copy response" (click)="copyActive()">
-                      <lucide-icon [img]="copied() ? CheckIcon : CopyIcon" class="size-3.5" aria-hidden="true" />
+                      <svg [lucideIcon]="copied() ? CheckIcon : CopyIcon" class="size-3.5" aria-hidden="true" />
                     </button>
                     <button lkMessageAction tooltip="Switch alternative" (click)="cycleBranch()">
-                      <lucide-icon [img]="RefreshCwIcon" class="size-3.5" aria-hidden="true" />
+                      <svg lucideRefreshCw class="size-3.5" aria-hidden="true" />
                     </button>
                   </lk-message-actions>
                 </lk-message-toolbar>
@@ -100,9 +106,8 @@ import {
   `,
 })
 export class MessageDemoComponent {
-  protected readonly CopyIcon = CopyIcon;
-  protected readonly CheckIcon = CheckIcon;
-  protected readonly RefreshCwIcon = RefreshCwIcon;
+  protected readonly CopyIcon = LucideCopy;
+  protected readonly CheckIcon = LucideCheck;
   readonly branch = signal(0);
   readonly copied = signal(false);
 

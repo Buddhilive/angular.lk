@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ShieldAlert } from 'lucide-angular';
+import { LucideShieldExclamationPoint } from '@lucide/angular';
 import {
   LkButton,
   LkIcon,
@@ -41,5 +41,5 @@ import {
   `,
 })
 export class ItemIconComponent {
-  protected readonly shieldAlertIcon = ShieldAlert;
+  protected readonly shieldAlertIcon = LucideShieldExclamationPoint;
 }

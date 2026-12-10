@@ -27,7 +27,7 @@ import {
 } from '@angular/core';
 import { type ControlValueAccessor } from '@angular/forms';
 import { type FormValueControl } from '@angular/forms/signals';
-import { Check, ChevronDown, ChevronUp, LucideAngularModule } from 'lucide-angular';
+import { LucideCheck, LucideChevronDown, LucideChevronUp } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { LK_FIELD_CONTEXT } from '../../utils/field-context';
 import { createCvaAdapter, nextLkId, provideValueAccessor } from '../../utils/form-control';
@@ -168,7 +168,7 @@ export class LkSelect
 
 @Component({
   selector: 'button[lkSelectTrigger]',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronDown],
   host: {
     type: 'button',
     role: 'combobox',
@@ -189,7 +189,7 @@ export class LkSelect
   },
   template: `
     <ng-content />
-    <lucide-icon [img]="chevronDownIcon" [size]="16" class="opacity-50" aria-hidden="true" />
+    <svg lucideChevronDown [size]="16" class="opacity-50" aria-hidden="true" />
   `,
 })
 export class LkSelectTrigger {
@@ -197,7 +197,6 @@ export class LkSelectTrigger {
   private readonly fieldCtx = inject(LK_FIELD_CONTEXT, { optional: true });
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  protected readonly chevronDownIcon = ChevronDown;
 
   readonly size = input<SelectSize>('default');
   readonly id = input<string | undefined>(undefined);
@@ -256,7 +255,7 @@ export class LkSelectValue {
 
 @Component({
   selector: 'lk-select-content',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronDown, LucideChevronUp],
   template: `
     <ng-template #panelTpl>
       <div
@@ -274,7 +273,7 @@ export class LkSelectValue {
             aria-label="Scroll up"
             (click)="scrollListbox(-120)"
           >
-            <lucide-icon [img]="chevronUpIcon" [size]="14" />
+            <svg lucideChevronUp [size]="14" />
           </button>
         }
         <div
@@ -296,7 +295,7 @@ export class LkSelectValue {
             aria-label="Scroll down"
             (click)="scrollListbox(120)"
           >
-            <lucide-icon [img]="chevronDownIcon" [size]="14" />
+            <svg lucideChevronDown [size]="14" />
           </button>
         }
       </div>
@@ -310,8 +309,6 @@ export class LkSelectContent {
   private readonly destroyRef = inject(DestroyRef);
   private readonly platformId = inject(PLATFORM_ID);
 
-  protected readonly chevronUpIcon = ChevronUp;
-  protected readonly chevronDownIcon = ChevronDown;
 
   private readonly panelTpl = viewChild.required<TemplateRef<unknown>>('panelTpl');
   private readonly listboxEl = viewChild<ElementRef<HTMLElement>>('listboxEl');
@@ -511,7 +508,7 @@ export class LkSelectSeparator {
 
 @Component({
   selector: 'lk-select-item',
-  imports: [LucideAngularModule],
+  imports: [LucideCheck],
   host: {
     role: 'option',
     'data-slot': 'select-item',
@@ -530,7 +527,7 @@ export class LkSelectSeparator {
       aria-hidden="true"
     >
       @if (isSelected()) {
-        <lucide-icon [img]="checkIcon" [size]="16" />
+        <svg lucideCheck [size]="16" />
       }
     </span>
     <span class="flex items-center gap-2"><ng-content /></span>
@@ -541,7 +538,6 @@ export class LkSelectItem {
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly checkIcon = Check;
 
   readonly value = input.required<string>();
   readonly label = input<string | undefined>(undefined);

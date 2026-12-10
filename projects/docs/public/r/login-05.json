@@ -1,0 +1,27 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "login-05",
+  "type": "registry:block",
+  "title": "Login 05",
+  "description": "Login 05 application block for angular.lk.",
+  "dependencies": [
+    "@lucide/angular"
+  ],
+  "registryDependencies": [
+    "button",
+    "field",
+    "icon",
+    "input"
+  ],
+  "files": [
+    {
+      "path": "projects/docs/src/app/docs/blocks/login-05/login-05.component.ts",
+      "type": "registry:block",
+      "content": "import { Component, signal } from '@angular/core';\r\nimport { LucideGalleryVerticalEnd } from '@lucide/angular';\r\nimport {\r\n  LkButton,\r\n  LkField,\r\n  LkFieldDescription,\r\n  LkFieldGroup,\r\n  LkFieldLabel,\r\n  LkFieldSeparator,\r\n  LkIcon,\r\n  LkInput,\r\n} from 'lk';\r\n\r\n@Component({\r\n  selector: 'app-login-05',\r\n  imports: [\r\n    LkButton,\r\n    LkField,\r\n    LkFieldDescription,\r\n    LkFieldGroup,\r\n    LkFieldLabel,\r\n    LkFieldSeparator,\r\n    LkIcon,\r\n    LkInput,\r\n  ],\r\n  template: `\r\n    <main class=\"flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 md:p-10\">\r\n      <div class=\"w-full max-w-sm\">\r\n        <form (submit)=\"onSubmit($event)\">\r\n          <lk-field-group>\r\n            <div class=\"flex flex-col items-center gap-2 text-center\">\r\n              <a\r\n                href=\"#home\"\r\n                (click)=\"$event.preventDefault()\"\r\n                class=\"flex flex-col items-center gap-2 font-medium\"\r\n              >\r\n                <div class=\"flex size-8 items-center justify-center rounded-md\">\r\n                  <lk-icon [icon]=\"BrandIcon\" class=\"size-6\" />\r\n                </div>\r\n                <span class=\"sr-only\">Acme Inc.</span>\r\n              </a>\r\n              <h1 class=\"text-xl font-bold\">Welcome to Acme Inc.</h1>\r\n              <lk-field-description>\r\n                Don't have an account?\r\n                <a href=\"#signup\" (click)=\"$event.preventDefault()\">Sign up</a>\r\n              </lk-field-description>\r\n            </div>\r\n            <lk-field>\r\n              <label lkFieldLabel for=\"login05-email\">Email</label>\r\n              <input\r\n                lkInput\r\n                id=\"login05-email\"\r\n                type=\"email\"\r\n                autocomplete=\"email\"\r\n                placeholder=\"m@example.com\"\r\n                required\r\n              />\r\n            </lk-field>\r\n            <lk-field>\r\n              <button lkButton type=\"submit\" class=\"w-full\">Login</button>\r\n            </lk-field>\r\n            <lk-field-separator>Or</lk-field-separator>\r\n            <lk-field class=\"grid gap-4 sm:grid-cols-2\">\r\n              <button lkButton variant=\"outline\" type=\"button\" class=\"w-full\">\r\n                Continue with Apple\r\n              </button>\r\n              <button lkButton variant=\"outline\" type=\"button\" class=\"w-full\">\r\n                Continue with Google\r\n              </button>\r\n            </lk-field>\r\n            @if (submitted()) {\r\n              <p role=\"status\" class=\"text-center text-sm text-muted-foreground\">\r\n                Magic link sent to your email.\r\n              </p>\r\n            }\r\n          </lk-field-group>\r\n        </form>\r\n        <p class=\"mt-6 px-6 text-center text-xs text-muted-foreground\">\r\n          By clicking continue, you agree to our\r\n          <a href=\"#terms\" (click)=\"$event.preventDefault()\" class=\"underline underline-offset-4 hover:text-primary\">\r\n            Terms of Service\r\n          </a>\r\n          and\r\n          <a href=\"#privacy\" (click)=\"$event.preventDefault()\" class=\"underline underline-offset-4 hover:text-primary\">\r\n            Privacy Policy\r\n          </a>.\r\n        </p>\r\n      </div>\r\n    </main>\r\n  `,\r\n})\r\nexport class Login05Component {\r\n  protected readonly BrandIcon = LucideGalleryVerticalEnd;\r\n  protected readonly submitted = signal(false);\r\n\r\n  protected onSubmit(event: Event): void {\r\n    event.preventDefault();\r\n    this.submitted.set(true);\r\n  }\r\n}\r\n"
+    }
+  ],
+  "categories": [
+    "blocks",
+    "login"
+  ]
+}

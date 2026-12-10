@@ -1,6 +1,6 @@
 {
   "name": "@buddhilive/lk",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Accessible, Shadcn-inspired Angular 22 UI component library, charts, and AI chat elements for angular.lk",
   "license": "MIT",
   "publishConfig": {
@@ -36,7 +36,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "echarts": "^6.1.0",
-    "lucide-angular": "^1.0.0",
+    "@lucide/angular": "^1.89.0",
     "marked": "^18.4.0",
     "shiki": "^4.6.0",
     "tailwind-merge": "^3.7.3"

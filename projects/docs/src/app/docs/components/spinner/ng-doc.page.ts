@@ -15,7 +15,7 @@ const SpinnerPage: NgDocPage = {
   title: 'Spinner',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 12,
+  order: 48,
   demos: {
     SpinnerDemoComponent,
     SpinnerBasicComponent,

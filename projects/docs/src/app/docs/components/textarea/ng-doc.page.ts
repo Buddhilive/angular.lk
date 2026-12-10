@@ -10,7 +10,7 @@ const TextareaPage: NgDocPage = {
   title: 'Textarea',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 16,
+  order: 52,
   demos: {
     TextareaDemoComponent,
     TextareaDisabledComponent,

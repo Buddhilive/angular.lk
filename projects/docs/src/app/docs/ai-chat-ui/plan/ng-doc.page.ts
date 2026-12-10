@@ -6,7 +6,7 @@ const PlanPage: NgDocPage = {
   title: 'Plan',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 16,
+  order: 27,
   demos: { PlanDemoComponent },
 };
 

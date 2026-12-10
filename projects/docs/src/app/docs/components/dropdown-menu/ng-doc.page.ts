@@ -9,7 +9,7 @@ const DropdownMenuPage: NgDocPage = {
   title: 'Dropdown Menu',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 42,
+  order: 21,
   demos: {
     DropdownMenuDemoComponent,
     DropdownMenuCheckboxesComponent,

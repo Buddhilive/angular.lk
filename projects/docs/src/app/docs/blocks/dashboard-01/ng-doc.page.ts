@@ -6,7 +6,7 @@ const Dashboard01Page: NgDocPage = {
   title: 'Dashboard 01',
   mdFile: './index.md',
   category: BlocksCategory,
-  order: 27,
+  order: 1,
   demos: { Dashboard01PreviewComponent },
 };
 

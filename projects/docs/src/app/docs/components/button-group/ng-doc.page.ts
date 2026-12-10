@@ -16,7 +16,7 @@ const ButtonGroupPage: NgDocPage = {
   title: 'Button Group',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 4,
+  order: 9,
   demos: {
     ButtonGroupDemoComponent,
     ButtonGroupOrientationComponent,

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "sidebar-14",
+  "type": "registry:block",
+  "title": "Sidebar 14",
+  "description": "Sidebar 14 application block for angular.lk.",
+  "registryDependencies": [
+    "breadcrumb",
+    "shared-sidebar-data",
+    "sidebar"
+  ],
+  "files": [
+    {
+      "path": "projects/docs/src/app/docs/blocks/sidebar-14/sidebar-14.component.ts",
+      "type": "registry:block",
+      "content": "import { Component } from '@angular/core';\r\nimport {\r\n  LkBreadcrumb,\r\n  LkBreadcrumbItem,\r\n  LkBreadcrumbLink,\r\n  LkBreadcrumbList,\r\n  LkBreadcrumbPage,\r\n  LkBreadcrumbSeparator,\r\n  LkSidebar,\r\n  LkSidebarContent,\r\n  LkSidebarGroup,\r\n  LkSidebarGroupContent,\r\n  LkSidebarGroupLabel,\r\n  LkSidebarInset,\r\n  LkSidebarMenu,\r\n  LkSidebarMenuButton,\r\n  LkSidebarMenuItem,\r\n  LkSidebarMenuSub,\r\n  LkSidebarMenuSubButton,\r\n  LkSidebarMenuSubItem,\r\n  LkSidebarProvider,\r\n  LkSidebarRail,\r\n  LkSidebarTrigger,\r\n} from 'lk';\r\nimport { SIDEBAR_DOCS_NAV } from '../shared/sidebar-data';\r\n\r\n@Component({\r\n  selector: 'app-sidebar-14',\r\n  imports: [\r\n    LkBreadcrumb,\r\n    LkBreadcrumbItem,\r\n    LkBreadcrumbLink,\r\n    LkBreadcrumbList,\r\n    LkBreadcrumbPage,\r\n    LkBreadcrumbSeparator,\r\n    LkSidebar,\r\n    LkSidebarContent,\r\n    LkSidebarGroup,\r\n    LkSidebarGroupContent,\r\n    LkSidebarGroupLabel,\r\n    LkSidebarInset,\r\n    LkSidebarMenu,\r\n    LkSidebarMenuButton,\r\n    LkSidebarMenuItem,\r\n    LkSidebarMenuSub,\r\n    LkSidebarMenuSubButton,\r\n    LkSidebarMenuSubItem,\r\n    LkSidebarProvider,\r\n    LkSidebarRail,\r\n    LkSidebarTrigger,\r\n  ],\r\n  template: `\r\n    <lk-sidebar-provider>\r\n      <main lkSidebarInset>\r\n        <header class=\"flex h-16 shrink-0 items-center gap-2 border-b px-4\">\r\n          <lk-breadcrumb>\r\n            <ol lkBreadcrumbList>\r\n              <li lkBreadcrumbItem class=\"hidden md:block\">\r\n                <a lkBreadcrumbLink href=\"#docs\" (click)=\"$event.preventDefault()\">\r\n                  Building Your Application\r\n                </a>\r\n              </li>\r\n              <li lkBreadcrumbSeparator class=\"hidden md:block\"></li>\r\n              <li lkBreadcrumbItem><span lkBreadcrumbPage>Data Fetching</span></li>\r\n            </ol>\r\n          </lk-breadcrumb>\r\n          <lk-sidebar-trigger class=\"-mr-1 ml-auto rotate-180\" />\r\n        </header>\r\n        <div class=\"flex flex-1 flex-col gap-4 p-4\">\r\n          <div class=\"grid auto-rows-min gap-4 md:grid-cols-3\">\r\n            <div class=\"aspect-video rounded-xl bg-muted/50\"></div>\r\n            <div class=\"aspect-video rounded-xl bg-muted/50\"></div>\r\n            <div class=\"aspect-video rounded-xl bg-muted/50\"></div>\r\n          </div>\r\n          <div class=\"min-h-[60vh] flex-1 rounded-xl bg-muted/50\"></div>\r\n        </div>\r\n      </main>\r\n      <lk-sidebar side=\"right\">\r\n        <lk-sidebar-content>\r\n          <lk-sidebar-group>\r\n            <lk-sidebar-group-label>Table of Contents</lk-sidebar-group-label>\r\n            <lk-sidebar-group-content>\r\n              <ul lkSidebarMenu>\r\n                @for (group of navGroups; track group.title) {\r\n                  <li lkSidebarMenuItem>\r\n                    <a lkSidebarMenuButton [href]=\"group.url\" (click)=\"$event.preventDefault()\" class=\"font-medium\">\r\n                      {{ group.title }}\r\n                    </a>\r\n                    @if (group.items.length) {\r\n                      <ul lkSidebarMenuSub>\r\n                        @for (item of group.items; track item.title) {\r\n                          <li lkSidebarMenuSubItem>\r\n                            <a lkSidebarMenuSubButton [href]=\"item.url\" [isActive]=\"!!item.isActive\" (click)=\"$event.preventDefault()\">\r\n                              {{ item.title }}\r\n                            </a>\r\n                          </li>\r\n                        }\r\n                      </ul>\r\n                    }\r\n                  </li>\r\n                }\r\n              </ul>\r\n            </lk-sidebar-group-content>\r\n          </lk-sidebar-group>\r\n        </lk-sidebar-content>\r\n        <button lkSidebarRail aria-label=\"Toggle right sidebar\"></button>\r\n      </lk-sidebar>\r\n    </lk-sidebar-provider>\r\n  `,\r\n})\r\nexport class Sidebar14Component {\r\n  protected readonly navGroups = SIDEBAR_DOCS_NAV;\r\n}\r\n"
+    }
+  ],
+  "categories": [
+    "blocks",
+    "sidebar"
+  ]
+}

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ArrowUp } from 'lucide-angular';
+import { LucideArrowUp } from '@lucide/angular';
 import {
   LkIcon,
   LkInputGroup,
@@ -59,5 +59,5 @@ import {
   `,
 })
 export class SpinnerInputGroupComponent {
-  protected readonly arrowUpIcon = ArrowUp;
+  protected readonly arrowUpIcon = LucideArrowUp;
 }

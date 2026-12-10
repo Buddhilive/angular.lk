@@ -6,7 +6,7 @@ const BubblePage: NgDocPage = {
   title: 'Bubble',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 2,
+  order: 5,
   demos: { BubbleDemoComponent },
 };
 

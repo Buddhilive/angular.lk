@@ -6,7 +6,7 @@ const PaginationPage: NgDocPage = {
   title: 'Pagination',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 41,
+  order: 35,
   demos: { PaginationDemoComponent },
 };
 

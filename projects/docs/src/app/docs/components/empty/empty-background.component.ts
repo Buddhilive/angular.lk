@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Bell, RefreshCcw } from 'lucide-angular';
+import { LucideBell, LucideRefreshCcw } from '@lucide/angular';
 import {
   LkButton,
   LkEmpty,
@@ -44,6 +44,6 @@ import {
   `,
 })
 export class EmptyBackgroundComponent {
-  protected readonly bellIcon = Bell;
-  protected readonly refreshIcon = RefreshCcw;
+  protected readonly bellIcon = LucideBell;
+  protected readonly refreshIcon = LucideRefreshCcw;
 }

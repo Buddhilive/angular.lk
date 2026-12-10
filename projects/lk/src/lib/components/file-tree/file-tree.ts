@@ -12,12 +12,12 @@ import {
   signal,
 } from '@angular/core';
 import {
-  ChevronRightIcon,
-  FileIcon,
-  FolderIcon,
-  FolderOpenIcon,
-  LucideAngularModule,
-} from 'lucide-angular';
+  LucideChevronRight,
+  LucideDynamicIcon,
+  LucideFile,
+  LucideFolder,
+  LucideFolderOpen,
+} from '@lucide/angular';
 import { cn } from '../../utils/cn';
 
 export type FileTreeChangeStatus = 'added' | 'modified' | 'deleted' | 'renamed';
@@ -143,7 +143,7 @@ export class LkFileTree {
 
 @Component({
   selector: 'lk-file-tree-folder',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronRight, LucideDynamicIcon],
   host: {
     'data-slot': 'file-tree-folder',
     role: 'none',
@@ -162,14 +162,14 @@ export class LkFileTree {
       (keydown.arrowRight)="expandIfCollapsed($event)"
       (keydown.arrowLeft)="collapseIfExpanded($event)"
     >
-      <lucide-icon
-        [img]="ChevronRightIcon"
+      <svg lucideChevronRight
+       
         class="size-3.5 shrink-0 text-muted-foreground transition-transform duration-150"
         [class.rotate-90]="isExpanded()"
         aria-hidden="true"
       />
-      <lucide-icon
-        [img]="isExpanded() ? FolderOpenIcon : FolderIcon"
+      <svg [lucideIcon]="isExpanded() ? FolderOpenIcon : FolderIcon"
+       
         class="size-3.5 shrink-0 text-muted-foreground"
         aria-hidden="true"
       />
@@ -185,9 +185,8 @@ export class LkFileTree {
 })
 export class LkFileTreeFolder {
   protected readonly ctx = inject(LK_FILE_TREE_CONTEXT);
-  protected readonly ChevronRightIcon = ChevronRightIcon;
-  protected readonly FolderIcon = FolderIcon;
-  protected readonly FolderOpenIcon = FolderOpenIcon;
+  protected readonly FolderIcon = LucideFolder;
+  protected readonly FolderOpenIcon = LucideFolderOpen;
 
   readonly path = input.required<string>();
   readonly name = input.required<string>();
@@ -228,7 +227,7 @@ export class LkFileTreeFolder {
 
 @Component({
   selector: 'lk-file-tree-file',
-  imports: [LucideAngularModule],
+  imports: [LucideFile],
   host: {
     'data-slot': 'file-tree-file',
     role: 'none',
@@ -246,7 +245,7 @@ export class LkFileTreeFolder {
     >
       <span class="inline-flex size-3.5 shrink-0 items-center justify-center">
         <ng-content select="[lkFileTreeIcon], lk-file-tree-icon">
-          <lucide-icon [img]="FileIcon" class="size-3.5 text-muted-foreground" aria-hidden="true" />
+          <svg lucideFile class="size-3.5 text-muted-foreground" aria-hidden="true" />
         </ng-content>
       </span>
       <span class="min-w-0 flex-1 truncate">
@@ -263,7 +262,6 @@ export class LkFileTreeFolder {
 })
 export class LkFileTreeFile {
   protected readonly ctx = inject(LK_FILE_TREE_CONTEXT);
-  protected readonly FileIcon = FileIcon;
   protected readonly cn = cn;
 
   readonly path = input.required<string>();

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Cloud } from 'lucide-angular';
+import { LucideCloud } from '@lucide/angular';
 import {
   LkButton,
   LkEmpty,
@@ -41,5 +41,5 @@ import {
   `,
 })
 export class EmptyOutlineComponent {
-  protected readonly cloudIcon = Cloud;
+  protected readonly cloudIcon = LucideCloud;
 }

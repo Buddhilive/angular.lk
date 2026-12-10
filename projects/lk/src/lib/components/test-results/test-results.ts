@@ -8,12 +8,11 @@ import {
   model,
 } from '@angular/core';
 import {
-  CheckCircle2Icon,
-  ChevronRightIcon,
-  CircleDotIcon,
-  LucideAngularModule,
-  XCircleIcon,
-} from 'lucide-angular';
+  LucideChevronRight,
+  LucideCircleCheckBig,
+  LucideCircleDot,
+  LucideCircleX,
+} from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { LkBadge } from '../badge';
 import {
@@ -193,7 +192,7 @@ export class LkTestResultsContent {
 
 @Component({
   selector: 'lk-test-results-suite',
-  imports: [LkCollapsible, LkCollapsibleTrigger, LkCollapsibleContent, LucideAngularModule],
+  imports: [LkCollapsible, LkCollapsibleTrigger, LkCollapsibleContent, LucideChevronRight, LucideCircleCheckBig, LucideCircleX],
   host: {
     'data-slot': 'test-results-suite',
     '[class]': 'hostClass()',
@@ -205,16 +204,16 @@ export class LkTestResultsContent {
         class="flex w-full items-center justify-between gap-2 rounded-md border border-border bg-muted/30 px-3 py-2 text-left text-xs font-medium"
       >
         <div class="flex min-w-0 items-center gap-2">
-          <lucide-icon
-            [img]="ChevronRightIcon"
+          <svg lucideChevronRight
+           
             class="size-3.5 shrink-0 text-muted-foreground transition-transform duration-200"
             [class.rotate-90]="open()"
             aria-hidden="true"
           />
           @if (status() === 'failed') {
-            <lucide-icon [img]="XCircleIcon" class="size-3.5 shrink-0 text-destructive" aria-hidden="true" />
+            <svg lucideCircleX class="size-3.5 shrink-0 text-destructive" aria-hidden="true" />
           } @else {
-            <lucide-icon [img]="CheckCircle2Icon" class="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+            <svg lucideCircleCheckBig class="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
           }
           <span class="truncate text-foreground">{{ name() }}</span>
         </div>
@@ -229,9 +228,6 @@ export class LkTestResultsContent {
   `,
 })
 export class LkTestResultsSuite {
-  protected readonly ChevronRightIcon = ChevronRightIcon;
-  protected readonly CheckCircle2Icon = CheckCircle2Icon;
-  protected readonly XCircleIcon = XCircleIcon;
 
   readonly name = input.required<string>();
   readonly status = input<TestCaseStatus>('passed');
@@ -243,7 +239,7 @@ export class LkTestResultsSuite {
 
 @Component({
   selector: 'lk-test-results-test',
-  imports: [LucideAngularModule],
+  imports: [LucideCircleCheckBig, LucideCircleDot, LucideCircleX],
   host: {
     'data-slot': 'test-results-test',
     '[attr.data-status]': 'status()',
@@ -254,13 +250,13 @@ export class LkTestResultsSuite {
       <div class="flex min-w-0 items-center gap-2">
         @switch (status()) {
           @case ('passed') {
-            <lucide-icon [img]="CheckCircle2Icon" class="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+            <svg lucideCircleCheckBig class="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
           }
           @case ('failed') {
-            <lucide-icon [img]="XCircleIcon" class="size-3.5 shrink-0 text-destructive" aria-hidden="true" />
+            <svg lucideCircleX class="size-3.5 shrink-0 text-destructive" aria-hidden="true" />
           }
           @default {
-            <lucide-icon [img]="CircleDotIcon" class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <svg lucideCircleDot class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
           }
         }
         <span class="truncate text-foreground">{{ name() }}</span>
@@ -275,9 +271,6 @@ export class LkTestResultsSuite {
   `,
 })
 export class LkTestResultsTest {
-  protected readonly CheckCircle2Icon = CheckCircle2Icon;
-  protected readonly XCircleIcon = XCircleIcon;
-  protected readonly CircleDotIcon = CircleDotIcon;
 
   readonly name = input.required<string>();
   readonly status = input<TestCaseStatus>('passed');

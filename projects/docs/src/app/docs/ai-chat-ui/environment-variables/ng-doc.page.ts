@@ -6,7 +6,7 @@ const EnvironmentVariablesPage: NgDocPage = {
   title: 'Environment Variables',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 34,
+  order: 14,
   demos: { EnvironmentVariablesDemoComponent },
 };
 

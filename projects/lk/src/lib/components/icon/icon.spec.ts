@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Check } from 'lucide-angular';
+import { LucideCheck } from '@lucide/angular';
 import { LkIcon } from './icon';
 
 describe('LkIcon', () => {
@@ -10,7 +10,7 @@ describe('LkIcon', () => {
       template: `<lk-icon [icon]="checkIcon" size="md" class="text-primary" />`,
     })
     class TestHost {
-      readonly checkIcon = Check;
+      readonly checkIcon = LucideCheck;
     }
 
     const fixture = TestBed.configureTestingModule({
@@ -32,7 +32,7 @@ describe('LkIcon', () => {
       template: `<lk-icon [icon]="checkIcon" label="Verified" />`,
     })
     class TestHost {
-      readonly checkIcon = Check;
+      readonly checkIcon = LucideCheck;
     }
 
     const fixture = TestBed.configureTestingModule({

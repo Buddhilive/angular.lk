@@ -11,7 +11,7 @@ const InputPage: NgDocPage = {
   title: 'Input',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 13,
+  order: 26,
   demos: {
     InputDemoComponent,
     InputFileComponent,

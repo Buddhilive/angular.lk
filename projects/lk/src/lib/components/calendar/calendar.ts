@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { type ControlValueAccessor } from '@angular/forms';
 import { type FormValueControl } from '@angular/forms/signals';
-import { ChevronLeft, ChevronRight, LucideAngularModule } from 'lucide-angular';
+import { LucideChevronLeft, LucideChevronRight } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { createCvaAdapter, nextLkId, provideValueAccessor } from '../../utils/form-control';
 import {
@@ -38,7 +38,7 @@ export type CalendarValue = Date | Date[] | DateRange | null;
 
 @Component({
   selector: 'lk-calendar',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronLeft, LucideChevronRight],
   providers: [provideValueAccessor(LkCalendar)],
   host: {
     'data-slot': 'calendar',
@@ -62,7 +62,7 @@ export type CalendarValue = Date | Date[] | DateRange | null;
                 aria-label="Previous month"
                 (click)="prevMonth()"
               >
-                <lucide-icon [img]="chevronLeftIcon" class="size-4" aria-hidden="true" />
+                <svg lucideChevronLeft class="size-4" aria-hidden="true" />
               </button>
             } @else {
               <span class="size-(--cell-size)" aria-hidden="true"></span>
@@ -114,7 +114,7 @@ export type CalendarValue = Date | Date[] | DateRange | null;
                 aria-label="Next month"
                 (click)="nextMonth()"
               >
-                <lucide-icon [img]="chevronRightIcon" class="size-4" aria-hidden="true" />
+                <svg lucideChevronRight class="size-4" aria-hidden="true" />
               </button>
             } @else {
               <span class="size-(--cell-size)" aria-hidden="true"></span>
@@ -203,8 +203,6 @@ export class LkCalendar implements ControlValueAccessor, FormValueControl<Calend
   readonly locale = input<string>('en-US');
   readonly class = input<string>('');
 
-  protected readonly chevronLeftIcon = ChevronLeft;
-  protected readonly chevronRightIcon = ChevronRight;
   protected readonly liveAnnouncement = signal<string>('');
   protected readonly focusedDate = signal<Date>(startOfDay(new Date()));
 

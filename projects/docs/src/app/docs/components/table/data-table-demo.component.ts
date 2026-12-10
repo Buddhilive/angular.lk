@@ -1,6 +1,6 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
-import { ArrowUpDown, ChevronDown, MoreHorizontal } from 'lucide-angular';
+import { LucideArrowUpDown, LucideChevronDown, LucideEllipsis } from '@lucide/angular';
 import {
   LkButton,
   LkCheckbox,
@@ -237,9 +237,9 @@ const PAYMENTS: readonly Payment[] = [
   `,
 })
 export class DataTableDemoComponent {
-  protected readonly sortIcon = ArrowUpDown;
-  protected readonly chevronDownIcon = ChevronDown;
-  protected readonly moreIcon = MoreHorizontal;
+  protected readonly sortIcon = LucideArrowUpDown;
+  protected readonly chevronDownIcon = LucideChevronDown;
+  protected readonly moreIcon = LucideEllipsis;
 
   protected readonly emailFilter = signal('');
   protected readonly sortDirection = signal<'asc' | 'desc' | null>(null);

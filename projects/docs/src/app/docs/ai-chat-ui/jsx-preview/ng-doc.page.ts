@@ -6,7 +6,7 @@ const JsxPreviewPage: NgDocPage = {
   title: 'JSX Preview',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 31,
+  order: 18,
   demos: { JsxPreviewDemoComponent },
 };
 

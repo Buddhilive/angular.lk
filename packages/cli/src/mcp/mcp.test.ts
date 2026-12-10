@@ -23,7 +23,7 @@ function setupMcpFixture(): { cwd: string; registryDir: string } {
     JSON.stringify({
       style: 'vega',
       tailwind: { css: 'src/styles.css', baseColor: 'neutral', cssVariables: true },
-      iconLibrary: 'lucide-angular',
+      iconLibrary: '@lucide/angular',
       aliases: { components: '@/components', utils: '@/lib/utils' },
     })
   );

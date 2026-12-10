@@ -16,7 +16,7 @@ const InputGroupPage: NgDocPage = {
   title: 'Input Group',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 14,
+  order: 27,
   demos: {
     InputGroupDemoComponent,
     InputGroupIconComponent,

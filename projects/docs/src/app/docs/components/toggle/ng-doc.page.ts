@@ -11,7 +11,7 @@ const TogglePage: NgDocPage = {
   title: 'Toggle',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 23,
+  order: 53,
   demos: {
     ToggleDemoComponent,
     ToggleOutlineComponent,

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ChevronDown } from 'lucide-angular';
+import { LucideChevronDown } from '@lucide/angular';
 import {
   LkAvatar,
   LkAvatarFallback,
@@ -93,6 +93,6 @@ const PEOPLE = [
   `,
 })
 export class ItemDropdownComponent {
-  protected readonly chevronDownIcon = ChevronDown;
+  protected readonly chevronDownIcon = LucideChevronDown;
   protected readonly people = PEOPLE;
 }

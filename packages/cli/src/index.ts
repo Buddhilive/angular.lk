@@ -7,6 +7,7 @@ import { runDiff } from './commands/diff.js';
 import { runInit } from './commands/init.js';
 import { runMcp } from './commands/mcp.js';
 import { runSearch } from './commands/search.js';
+import { runUpdate } from './commands/update.js';
 import { runView } from './commands/view.js';
 import { RegistryError } from './registry/errors.js';
 import { logger } from './utils/logger.js';
@@ -82,6 +83,17 @@ export function createProgram(): Command {
     .option('-c, --cwd <cwd>', 'Working directory', process.cwd())
     .action(async (component: string, opts) => {
       await runDiff(component, opts);
+    });
+
+  program
+    .command('update')
+    .description('Analyze components.json and interactively replace outdated installed components')
+    .argument('[components...]', 'Optional component names to update')
+    .option('-y, --yes', 'Replace all outdated components without prompting', false)
+    .option('--skip-install', 'Skip installing npm dependencies', false)
+    .option('-c, --cwd <cwd>', 'Working directory', process.cwd())
+    .action(async (components: string[], opts) => {
+      await runUpdate(components, opts);
     });
 
   program

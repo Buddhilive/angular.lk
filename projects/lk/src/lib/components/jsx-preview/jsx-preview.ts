@@ -10,7 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
-import { AlertCircleIcon, LucideAngularModule } from 'lucide-angular';
+import { LucideCircleExclamationPoint } from '@lucide/angular';
 import { AiMarkdownService } from '../../services/ai-markdown.service';
 import { cn } from '../../utils/cn';
 
@@ -174,7 +174,7 @@ export class LkJsxPreviewContent {
 
 @Component({
   selector: 'lk-jsx-preview-error',
-  imports: [LucideAngularModule],
+  imports: [LucideCircleExclamationPoint],
   host: {
     'data-slot': 'jsx-preview-error',
     '[class]': 'hostClass()',
@@ -185,7 +185,7 @@ export class LkJsxPreviewContent {
         role="alert"
         class="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive"
       >
-        <lucide-icon [img]="AlertCircleIcon" class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        <svg lucideCircleExclamationPoint class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
         <div class="min-w-0 flex-1">
           <ng-content>{{ err.message }}</ng-content>
         </div>
@@ -195,7 +195,6 @@ export class LkJsxPreviewContent {
 })
 export class LkJsxPreviewError {
   protected readonly ctx = inject(LK_JSX_PREVIEW_CONTEXT);
-  protected readonly AlertCircleIcon = AlertCircleIcon;
 
   readonly class = input<string>('');
   protected readonly hostClass = computed(() => cn('block', this.class()));

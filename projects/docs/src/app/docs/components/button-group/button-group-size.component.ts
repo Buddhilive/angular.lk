@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Plus } from 'lucide-angular';
+import { LucidePlus } from '@lucide/angular';
 import { LkButton, LkButtonGroup, LkIcon } from 'lk';
 
 @Component({
@@ -35,5 +35,5 @@ import { LkButton, LkButtonGroup, LkIcon } from 'lk';
   `,
 })
 export class ButtonGroupSizeComponent {
-  protected readonly plusIcon = Plus;
+  protected readonly plusIcon = LucidePlus;
 }

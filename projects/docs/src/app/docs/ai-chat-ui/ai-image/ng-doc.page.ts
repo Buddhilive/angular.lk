@@ -6,7 +6,7 @@ const AiImagePage: NgDocPage = {
   title: 'Image',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 40,
+  order: 16,
   demos: { AiImageDemoComponent },
 };
 

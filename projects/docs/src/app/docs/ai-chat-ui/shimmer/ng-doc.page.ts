@@ -6,7 +6,7 @@ const ShimmerPage: NgDocPage = {
   title: 'Shimmer',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 6,
+  order: 33,
   demos: { ShimmerDemoComponent },
 };
 

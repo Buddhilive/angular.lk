@@ -1,5 +1,5 @@
 import { Component, computed, Directive, inject, input, model } from '@angular/core';
-import { BotIcon, ChevronDownIcon, LucideAngularModule } from 'lucide-angular';
+import { LucideBot, LucideChevronDown } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { LkBadge } from '../badge';
 import { LkCodeBlock } from '../code-block';
@@ -29,14 +29,14 @@ export class LkAgent {
 
 @Component({
   selector: 'lk-agent-header',
-  imports: [LkBadge, LucideAngularModule],
+  imports: [LkBadge, LucideBot],
   host: {
     'data-slot': 'agent-header',
     '[class]': 'hostClass()',
   },
   template: `
     <div class="flex min-w-0 items-center gap-2">
-      <lucide-icon [img]="BotIcon" class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+      <svg lucideBot class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
       <span class="truncate font-semibold text-foreground">{{ name() }}</span>
       @if (modelName()) {
         <lk-badge variant="secondary" class="font-mono text-xs">{{ modelName() }}</lk-badge>
@@ -46,7 +46,6 @@ export class LkAgent {
   `,
 })
 export class LkAgentHeader {
-  protected readonly BotIcon = BotIcon;
   readonly name = input.required<string>();
   readonly modelName = input<string | undefined>(undefined);
   readonly class = input<string>('');
@@ -106,7 +105,7 @@ export class LkAgentTools {
 
 @Component({
   selector: 'lk-agent-tool',
-  imports: [LkCollapsible, LkCollapsibleTrigger, LkCollapsibleContent, LkCodeBlock, LucideAngularModule],
+  imports: [LkCollapsible, LkCollapsibleTrigger, LkCollapsibleContent, LkCodeBlock, LucideChevronDown],
   template: `
     <lk-collapsible [(open)]="open" class="px-3 py-2">
       <div lkCollapsibleTrigger class="flex w-full items-center justify-between gap-2 text-left text-xs">
@@ -114,8 +113,8 @@ export class LkAgentTools {
         @if (description()) {
           <span class="truncate text-muted-foreground">{{ description() }}</span>
         }
-        <lucide-icon
-          [img]="ChevronDownIcon"
+        <svg lucideChevronDown
+         
           class="ml-auto size-3.5 shrink-0 text-muted-foreground transition-transform duration-200"
           [class.rotate-180]="open()"
           aria-hidden="true"
@@ -131,7 +130,6 @@ export class LkAgentTools {
   `,
 })
 export class LkAgentTool {
-  protected readonly ChevronDownIcon = ChevronDownIcon;
   readonly name = input.required<string>();
   readonly description = input<string | undefined>(undefined);
   readonly schema = input<unknown>(undefined);

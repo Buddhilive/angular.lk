@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { Bold, Italic } from 'lucide-angular';
+import { LucideItalic, LucideLetterB } from '@lucide/angular';
 import { LkIcon, LkToggle } from 'lk';
 
 @Component({
@@ -18,8 +18,8 @@ import { LkIcon, LkToggle } from 'lk';
   `,
 })
 export class ToggleDemoComponent {
-  protected readonly boldIcon = Bold;
-  protected readonly italicIcon = Italic;
+  protected readonly boldIcon = LucideLetterB;
+  protected readonly italicIcon = LucideItalic;
   readonly bold = signal(false);
   readonly italic = signal(true);
 }

@@ -6,7 +6,7 @@ const SeparatorPage: NgDocPage = {
   title: 'Separator',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 10,
+  order: 42,
   demos: { SeparatorDemoComponent },
 };
 

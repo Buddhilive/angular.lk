@@ -6,7 +6,7 @@ const CollapsiblePage: NgDocPage = {
   title: 'Collapsible',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 38,
+  order: 14,
   demos: { CollapsibleDemoComponent },
 };
 

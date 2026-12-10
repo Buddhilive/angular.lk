@@ -6,7 +6,7 @@ const SuggestionPage: NgDocPage = {
   title: 'Suggestion',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 9,
+  order: 39,
   demos: { SuggestionDemoComponent },
 };
 

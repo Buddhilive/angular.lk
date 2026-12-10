@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { MoreHorizontal } from 'lucide-angular';
+import { LucideEllipsis } from '@lucide/angular';
 import {
   LkButton,
   LkDialog,
@@ -128,7 +128,7 @@ import {
   `,
 })
 export class DropdownMenuDialogComponent {
-  protected readonly MoreHorizontal = MoreHorizontal;
+  protected readonly MoreHorizontal = LucideEllipsis;
   readonly showNewDialog = signal(false);
   readonly showShareDialog = signal(false);
 }

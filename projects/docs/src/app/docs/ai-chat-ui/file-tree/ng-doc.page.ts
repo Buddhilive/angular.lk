@@ -6,7 +6,7 @@ const FileTreePage: NgDocPage = {
   title: 'File Tree',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 32,
+  order: 15,
   demos: { FileTreeDemoComponent },
 };
 

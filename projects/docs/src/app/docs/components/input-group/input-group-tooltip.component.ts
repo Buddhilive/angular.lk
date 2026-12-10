@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { HelpCircle, Info } from 'lucide-angular';
+import { LucideCircleQuestionMark, LucideInfo } from '@lucide/angular';
 import {
   LkIcon,
   LkInputGroup,
@@ -89,6 +89,6 @@ import {
   `,
 })
 export class InputGroupTooltipComponent {
-  protected readonly infoIcon = Info;
-  protected readonly helpIcon = HelpCircle;
+  protected readonly infoIcon = LucideInfo;
+  protected readonly helpIcon = LucideCircleQuestionMark;
 }

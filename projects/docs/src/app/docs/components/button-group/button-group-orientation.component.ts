@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Minus, Plus } from 'lucide-angular';
+import { LucideMinus, LucidePlus } from '@lucide/angular';
 import { LkButton, LkButtonGroup, LkIcon } from 'lk';
 
 @Component({
@@ -17,6 +17,6 @@ import { LkButton, LkButtonGroup, LkIcon } from 'lk';
   `,
 })
 export class ButtonGroupOrientationComponent {
-  protected readonly plusIcon = Plus;
-  protected readonly minusIcon = Minus;
+  protected readonly plusIcon = LucidePlus;
+  protected readonly minusIcon = LucideMinus;
 }

@@ -6,7 +6,7 @@ const MarkerPage: NgDocPage = {
   title: 'Marker',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 3,
+  order: 19,
   demos: { MarkerDemoComponent },
 };
 

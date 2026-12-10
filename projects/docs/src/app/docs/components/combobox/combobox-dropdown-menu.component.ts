@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { MoreHorizontal } from 'lucide-angular';
+import { LucideEllipsis } from '@lucide/angular';
 import {
   LkButton,
   LkCommand,
@@ -98,7 +98,7 @@ import {
   `,
 })
 export class ComboboxDropdownMenuComponent {
-  protected readonly moreIcon = MoreHorizontal;
+  protected readonly moreIcon = LucideEllipsis;
   protected readonly selectedLabel = signal('feature');
   protected readonly labels = [
     'feature',

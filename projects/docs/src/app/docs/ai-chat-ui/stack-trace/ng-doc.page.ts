@@ -6,7 +6,7 @@ const StackTracePage: NgDocPage = {
   title: 'Stack Trace',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 26,
+  order: 37,
   demos: { StackTraceDemoComponent },
 };
 

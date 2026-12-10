@@ -15,13 +15,13 @@ import {
   signal,
 } from '@angular/core';
 import {
-  AudioLinesIcon,
-  CheckIcon,
-  ChevronsUpDownIcon,
-  LucideAngularModule,
-  PauseIcon,
-  PlayIcon,
-} from 'lucide-angular';
+  LucideAudioLines,
+  LucideCheck,
+  LucideChevronsUpDown,
+  LucideDynamicIcon,
+  LucidePause,
+  LucidePlay,
+} from '@lucide/angular';
 import { isSafeUrl } from '../../services/ai-markdown.service';
 import { cn } from '../../utils/cn';
 import { type LkModalContext } from '../../utils/dialog-controller';
@@ -124,7 +124,7 @@ export class LkVoiceSelector {
 
 @Component({
   selector: 'button[lkVoiceSelectorTrigger], lk-voice-selector-trigger',
-  imports: [LucideAngularModule],
+  imports: [LucideAudioLines, LucideChevronsUpDown],
   host: {
     'data-slot': 'voice-selector-trigger',
     type: 'button',
@@ -134,19 +134,17 @@ export class LkVoiceSelector {
     '(click)': 'ctx.setOpen(!ctx.open())',
   },
   template: `
-    <lucide-icon [img]="AudioLinesIcon" class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+    <svg lucideAudioLines class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
     <span class="min-w-0 flex-1 truncate text-left">
       <ng-content />
     </span>
-    <lucide-icon [img]="ChevronsUpDownIcon" class="size-3.5 shrink-0 opacity-50" aria-hidden="true" />
+    <svg lucideChevronsUpDown class="size-3.5 shrink-0 opacity-50" aria-hidden="true" />
   `,
 })
 export class LkVoiceSelectorTrigger {
   protected readonly ctx = inject(LK_VOICE_SELECTOR_CONTEXT);
   private readonly dialogCtx = inject(LK_DIALOG_CONTEXT, { optional: true });
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
-  protected readonly AudioLinesIcon = AudioLinesIcon;
-  protected readonly ChevronsUpDownIcon = ChevronsUpDownIcon;
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
     cn(
@@ -270,14 +268,14 @@ export class LkVoiceSelectorGroup {
 
 @Component({
   selector: 'lk-voice-selector-item',
-  imports: [LkCommandItem, LucideAngularModule],
+  imports: [LkCommandItem, LucideCheck],
   template: `
     <lk-command-item [value]="value()" [keywords]="keywords()" (select)="onSelect()">
       <div class="flex min-w-0 flex-1 items-center gap-2">
         <ng-content />
       </div>
       @if (isSelected()) {
-        <lucide-icon [img]="CheckIcon" class="ml-auto size-4 shrink-0" aria-hidden="true" />
+        <svg lucideCheck class="ml-auto size-4 shrink-0" aria-hidden="true" />
       }
     </lk-command-item>
   `,
@@ -285,7 +283,6 @@ export class LkVoiceSelectorGroup {
 export class LkVoiceSelectorItem {
   protected readonly ctx = inject(LK_VOICE_SELECTOR_CONTEXT);
   private readonly dialogCtx = inject(LK_DIALOG_CONTEXT, { optional: true });
-  protected readonly CheckIcon = CheckIcon;
 
   readonly value = input.required<string>();
   readonly keywords = input<string[]>([]);
@@ -330,7 +327,7 @@ export class LkVoiceSelectorAttributes {
 
 @Component({
   selector: 'button[lkVoiceSelectorPreview], lk-voice-selector-preview',
-  imports: [LucideAngularModule],
+  imports: [LucideDynamicIcon],
   host: {
     'data-slot': 'voice-selector-preview',
     type: 'button',
@@ -338,14 +335,14 @@ export class LkVoiceSelectorAttributes {
     '[class]': 'hostClass()',
     '(click)': 'toggle($event)',
   },
-  template: `<lucide-icon [img]="playing() ? PauseIcon : PlayIcon" class="size-3" aria-hidden="true" />`,
+  template: `<svg [lucideIcon]="playing() ? PauseIcon : PlayIcon" class="size-3" aria-hidden="true" />`,
 })
 export class LkVoiceSelectorPreview {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly PlayIcon = PlayIcon;
-  protected readonly PauseIcon = PauseIcon;
+  protected readonly PlayIcon = LucidePlay;
+  protected readonly PauseIcon = LucidePause;
 
   readonly src = input<string | undefined>(undefined);
   readonly class = input<string>('');

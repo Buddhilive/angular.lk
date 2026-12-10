@@ -7,7 +7,7 @@ import {
   input,
   model,
 } from '@angular/core';
-import { ChevronDown, LucideAngularModule } from 'lucide-angular';
+import { LucideChevronDown } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 
 export type AccordionType = 'single' | 'multiple';
@@ -171,11 +171,11 @@ export class LkAccordionItem {
  */
 @Component({
   selector: 'lk-accordion-trigger, [lkAccordionTrigger]',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronDown],
   template: `
     <span class="flex-1"><ng-content /></span>
-    <lucide-icon
-      [img]="ChevronDown"
+    <svg lucideChevronDown
+     
       aria-hidden="true"
       class="text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200 group-open/accordion-item:rotate-180"
     />
@@ -189,7 +189,6 @@ export class LkAccordionItem {
 })
 export class LkAccordionTrigger {
   protected readonly item = inject(LK_ACCORDION_ITEM);
-  protected readonly ChevronDown = ChevronDown;
 
   readonly class = input<string>('');
 

@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { ArrowRight } from 'lucide-angular';
+import { LucideArrowRight } from '@lucide/angular';
 import {
   LkButton,
   LkButtonGroup,
@@ -56,7 +56,7 @@ const CURRENCIES = [
   `,
 })
 export class ButtonGroupSelectComponent {
-  protected readonly arrowRightIcon = ArrowRight;
+  protected readonly arrowRightIcon = LucideArrowRight;
   protected readonly currencies = CURRENCIES;
   readonly currency = signal('$');
 }

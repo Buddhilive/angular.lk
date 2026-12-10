@@ -20,7 +20,7 @@ describe('schema', () => {
     expect(result.success).toBe(true);
     if (result.success) {
       expect(result.data.style).toBe('vega');
-      expect(result.data.iconLibrary).toBe('lucide-angular');
+      expect(result.data.iconLibrary).toBe('@lucide/angular');
       expect(result.data.tailwind.cssVariables).toBe(true);
     }
   });

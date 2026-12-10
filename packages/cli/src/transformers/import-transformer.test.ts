@@ -8,7 +8,7 @@ function makeConfig(useAliases: boolean): ComponentsConfig {
   return {
     style: 'vega',
     tailwind: { css: 'src/styles.css', baseColor: 'neutral', cssVariables: true },
-    iconLibrary: 'lucide-angular',
+    iconLibrary: '@lucide/angular',
     aliases: useAliases
       ? {
           components: '@/components',

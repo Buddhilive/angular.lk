@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Search } from 'lucide-angular';
+import { LucideSearch } from '@lucide/angular';
 import { LkButton, LkButtonGroup, LkIcon, LkInput } from 'lk';
 
 @Component({
@@ -15,5 +15,5 @@ import { LkButton, LkButtonGroup, LkIcon, LkInput } from 'lk';
   `,
 })
 export class ButtonGroupInputComponent {
-  protected readonly searchIcon = Search;
+  protected readonly searchIcon = LucideSearch;
 }

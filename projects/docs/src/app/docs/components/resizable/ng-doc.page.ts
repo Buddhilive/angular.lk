@@ -9,7 +9,7 @@ const ResizablePage: NgDocPage = {
   title: 'Resizable',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 47,
+  order: 39,
   demos: {
     ResizableDemoComponent,
     ResizableDemoWithHandleComponent,

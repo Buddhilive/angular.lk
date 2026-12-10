@@ -10,7 +10,7 @@ import {
   PLATFORM_ID,
   signal,
 } from '@angular/core';
-import { LucideAngularModule, MicIcon, SquareIcon } from 'lucide-angular';
+import { LucideDynamicIcon, LucideMic, LucideSquare } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { type ButtonSize, type ButtonVariant, buttonVariants } from '../button';
 
@@ -33,7 +33,7 @@ type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
  */
 @Component({
   selector: 'lk-speech-input',
-  imports: [LucideAngularModule],
+  imports: [LucideDynamicIcon],
   host: {
     'data-slot': 'speech-input',
     class: 'relative inline-flex items-center justify-center',
@@ -54,7 +54,7 @@ type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
       [title]="isSupported() ? (isListening() ? 'Stop recording' : 'Voice input') : 'Speech input not supported in this browser'"
       (click)="toggleListening()"
     >
-      <lucide-icon [img]="isListening() ? SquareIcon : MicIcon" class="size-4" aria-hidden="true" />
+      <svg [lucideIcon]="isListening() ? SquareIcon : MicIcon" class="size-4" aria-hidden="true" />
       <ng-content />
     </button>
   `,
@@ -63,8 +63,8 @@ export class LkSpeechInput {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly MicIcon = MicIcon;
-  protected readonly SquareIcon = SquareIcon;
+  protected readonly MicIcon = LucideMic;
+  protected readonly SquareIcon = LucideSquare;
 
   readonly lang = input<string>('en-US');
   readonly variant = input<ButtonVariant>('outline');

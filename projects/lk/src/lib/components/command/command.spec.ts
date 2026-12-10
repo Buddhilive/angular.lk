@@ -57,6 +57,8 @@ describe('LkCommand', () => {
     await fixture.whenStable();
 
     const root = fixture.nativeElement as HTMLElement;
+    const wrapper = root.querySelector('[data-slot="command-input-wrapper"]') as HTMLElement;
+    expect(wrapper.className).not.toContain('focus-within:ring-2');
     const input = root.querySelector('input[data-slot="command-input"]') as HTMLInputElement;
     const groups = Array.from(root.querySelectorAll('[data-slot="command-group"]')) as HTMLElement[];
     const empty = root.querySelector('[data-slot="command-empty"]') as HTMLElement;

@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { CopyIcon, DownloadIcon, LucideAngularModule } from 'lucide-angular';
+import { LucideCopy, LucideDownload } from '@lucide/angular';
 import {
   LkArtifact,
   LkArtifactAction,
@@ -16,7 +16,8 @@ import {
 @Component({
   selector: 'app-artifact-demo',
   imports: [
-    LucideAngularModule,
+    LucideCopy,
+    LucideDownload,
     LkButton,
     LkArtifact,
     LkArtifactHeader,
@@ -39,10 +40,10 @@ import {
             </div>
             <lk-artifact-actions>
               <button lkArtifactAction tooltip="Copy artifact" (click)="copy()">
-                <lucide-icon [img]="CopyIcon" class="size-3.5" aria-hidden="true" />
+                <svg lucideCopy class="size-3.5" aria-hidden="true" />
               </button>
               <button lkArtifactAction tooltip="Download file">
-                <lucide-icon [img]="DownloadIcon" class="size-3.5" aria-hidden="true" />
+                <svg lucideDownload class="size-3.5" aria-hidden="true" />
               </button>
               <button lkArtifactClose (closed)="open.set(false)"></button>
             </lk-artifact-actions>
@@ -60,8 +61,6 @@ import {
   `,
 })
 export class ArtifactDemoComponent {
-  protected readonly CopyIcon = CopyIcon;
-  protected readonly DownloadIcon = DownloadIcon;
   readonly open = signal(true);
 
   readonly snippet = `export const createBudgetStore = (limit = 128_000) => {\n  const used = signal(0);\n  return { used, remaining: computed(() => limit - used()) };\n};`;

@@ -6,7 +6,7 @@ const AttachmentPage: NgDocPage = {
   title: 'Attachment',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 1,
+  order: 3,
   demos: { AttachmentDemoComponent },
 };
 

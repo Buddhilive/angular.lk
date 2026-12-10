@@ -6,7 +6,7 @@ const SpeechInputPage: NgDocPage = {
   title: 'Speech Input',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 42,
+  order: 36,
   demos: { SpeechInputDemoComponent },
 };
 

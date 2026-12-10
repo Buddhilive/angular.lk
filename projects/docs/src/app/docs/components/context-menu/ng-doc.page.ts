@@ -6,7 +6,7 @@ const ContextMenuPage: NgDocPage = {
   title: 'Context Menu',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 43,
+  order: 17,
   demos: { ContextMenuDemoComponent },
 };
 

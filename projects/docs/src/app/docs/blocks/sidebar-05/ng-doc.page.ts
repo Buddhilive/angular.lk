@@ -6,7 +6,7 @@ const Sidebar05Page: NgDocPage = {
   title: 'Sidebar 05',
   mdFile: './index.md',
   category: BlocksCategory,
-  order: 15,
+  order: 11,
   demos: { Sidebar05PreviewComponent },
 };
 

@@ -1,5 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { Check, Copy, Info, Star } from 'lucide-angular';
+import {
+  LucideCheck,
+  LucideCopy,
+  LucideInfo,
+  LucideStar,
+} from '@lucide/angular';
 import {
   LkIcon,
   LkInputGroup,
@@ -89,10 +94,10 @@ import {
   `,
 })
 export class InputGroupButtonComponent {
-  protected readonly checkIcon = Check;
-  protected readonly copyIcon = Copy;
-  protected readonly infoIcon = Info;
-  protected readonly starIcon = Star;
+  protected readonly checkIcon = LucideCheck;
+  protected readonly copyIcon = LucideCopy;
+  protected readonly infoIcon = LucideInfo;
+  protected readonly starIcon = LucideStar;
   readonly isCopied = signal(false);
   readonly isFavorite = signal(false);
   readonly infoOpen = signal(false);

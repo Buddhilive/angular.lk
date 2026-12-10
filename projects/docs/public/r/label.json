@@ -11,12 +11,12 @@
     {
       "path": "projects/lk/src/lib/components/label/index.ts",
       "type": "registry:ui",
-      "content": "export { LkLabel } from './label';\n"
+      "content": "export { LkLabel } from './label';\r\n"
     },
     {
       "path": "projects/lk/src/lib/components/label/label.ts",
       "type": "registry:ui",
-      "content": "import { computed, Directive, input } from '@angular/core';\nimport { cn } from '../../utils/cn';\n\n/**\n * Accessible label directive for native `<label lkLabel>` elements.\n */\n@Directive({\n  selector: 'label[lkLabel]',\n  host: {\n    '[class]': 'hostClasses()',\n    'data-slot': 'label',\n  },\n})\nexport class LkLabel {\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn(\n      'flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50',\n      this.class(),\n    ),\n  );\n}\n"
+      "content": "import { computed, Directive, input } from '@angular/core';\r\nimport { cn } from '../../utils/cn';\r\n\r\n/**\r\n * Accessible label directive for native `<label lkLabel>` elements.\r\n */\r\n@Directive({\r\n  selector: 'label[lkLabel]',\r\n  host: {\r\n    '[class]': 'hostClasses()',\r\n    'data-slot': 'label',\r\n  },\r\n})\r\nexport class LkLabel {\r\n  readonly class = input<string>('');\r\n\r\n  protected readonly hostClasses = computed(() =>\r\n    cn(\r\n      'flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50',\r\n      this.class(),\r\n    ),\r\n  );\r\n}\r\n"
     }
   ],
   "categories": [

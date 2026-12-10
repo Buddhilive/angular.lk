@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { AlertCircle } from 'lucide-angular';
+import { LucideCircleExclamationPoint } from '@lucide/angular';
 import { LkAlert, LkAlertDescription, LkAlertTitle, LkIcon } from 'lk';
 
 @Component({
@@ -18,5 +18,5 @@ import { LkAlert, LkAlertDescription, LkAlertTitle, LkIcon } from 'lk';
   `,
 })
 export class AlertDestructiveComponent {
-  protected readonly AlertIcon = AlertCircle;
+  protected readonly AlertIcon = LucideCircleExclamationPoint;
 }

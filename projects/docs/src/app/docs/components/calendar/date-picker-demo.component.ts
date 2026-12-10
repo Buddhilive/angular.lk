@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
-import { Calendar } from 'lucide-angular';
+import { LucideCalendar } from '@lucide/angular';
 import {
   LkButton,
   LkCalendar,
@@ -48,7 +48,7 @@ import {
 export class DatePickerDemoComponent {
   protected readonly open = signal(false);
   protected readonly selectedDate = signal<Date | null>(null);
-  protected readonly calendarIcon = Calendar;
+  protected readonly calendarIcon = LucideCalendar;
 
   protected onSelect(value: CalendarValue): void {
     if (value instanceof Date) {

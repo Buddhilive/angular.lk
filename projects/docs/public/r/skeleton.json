@@ -11,12 +11,12 @@
     {
       "path": "projects/lk/src/lib/components/skeleton/index.ts",
       "type": "registry:ui",
-      "content": "export { LkSkeleton } from './skeleton';\n"
+      "content": "export { LkSkeleton } from './skeleton';\r\n"
     },
     {
       "path": "projects/lk/src/lib/components/skeleton/skeleton.ts",
       "type": "registry:ui",
-      "content": "import { Component, computed, input } from '@angular/core';\nimport { cn } from '../../utils/cn';\n\n/**\n * Placeholder loading block hidden from the accessibility tree (`aria-hidden=\"true\"`).\n */\n@Component({\n  selector: 'lk-skeleton',\n  host: {\n    '[class]': 'hostClasses()',\n    'data-slot': 'skeleton',\n    'aria-hidden': 'true',\n  },\n  template: '',\n})\nexport class LkSkeleton {\n  readonly class = input<string>('');\n\n  protected readonly hostClasses = computed(() =>\n    cn('block motion-safe:animate-pulse rounded-md bg-accent', this.class()),\n  );\n}\n"
+      "content": "import { Component, computed, input } from '@angular/core';\r\nimport { cn } from '../../utils/cn';\r\n\r\n/**\r\n * Placeholder loading block hidden from the accessibility tree (`aria-hidden=\"true\"`).\r\n */\r\n@Component({\r\n  selector: 'lk-skeleton',\r\n  host: {\r\n    '[class]': 'hostClasses()',\r\n    'data-slot': 'skeleton',\r\n    'aria-hidden': 'true',\r\n  },\r\n  template: '',\r\n})\r\nexport class LkSkeleton {\r\n  readonly class = input<string>('');\r\n\r\n  protected readonly hostClasses = computed(() =>\r\n    cn('block motion-safe:animate-pulse rounded-md bg-accent', this.class()),\r\n  );\r\n}\r\n"
     }
   ],
   "categories": [

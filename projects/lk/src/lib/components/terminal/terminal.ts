@@ -15,7 +15,13 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { CheckIcon, CopyIcon, LucideAngularModule, TerminalIcon, Trash2Icon } from 'lucide-angular';
+import {
+  LucideCheck,
+  LucideCopy,
+  LucideDynamicIcon,
+  LucideTerminal,
+  LucideTrash,
+} from '@lucide/angular';
 import { parseAnsiSegments, stripAnsi } from '../../utils/ansi';
 import { cn } from '../../utils/cn';
 import { buttonVariants, type ButtonSize, type ButtonVariant } from '../button';
@@ -90,18 +96,17 @@ export class LkTerminalHeader {
 
 @Component({
   selector: 'lk-terminal-title',
-  imports: [LucideAngularModule],
+  imports: [LucideTerminal],
   host: {
     'data-slot': 'terminal-title',
     '[class]': 'hostClass()',
   },
   template: `
-    <lucide-icon [img]="TerminalIcon" class="size-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
+    <svg lucideTerminal class="size-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
     <span class="truncate font-mono"><ng-content>Terminal</ng-content></span>
   `,
 })
 export class LkTerminalTitle {
-  protected readonly TerminalIcon = TerminalIcon;
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
     cn('flex min-w-0 items-center gap-2 text-xs font-medium text-zinc-300', this.class()),
@@ -143,7 +148,7 @@ export class LkTerminalActions {
 
 @Component({
   selector: 'button[lkTerminalCopyButton], lk-terminal-copy-button',
-  imports: [LucideAngularModule],
+  imports: [LucideDynamicIcon],
   host: {
     'data-slot': 'terminal-copy-button',
     type: 'button',
@@ -152,7 +157,7 @@ export class LkTerminalActions {
     '(click)': 'copy()',
   },
   template: `
-    <lucide-icon [img]="copied() ? CheckIcon : CopyIcon" class="size-3.5" aria-hidden="true" />
+    <svg [lucideIcon]="copied() ? CheckIcon : CopyIcon" class="size-3.5" aria-hidden="true" />
   `,
 })
 export class LkTerminalCopyButton {
@@ -160,8 +165,8 @@ export class LkTerminalCopyButton {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly CopyIcon = CopyIcon;
-  protected readonly CheckIcon = CheckIcon;
+  protected readonly CopyIcon = LucideCopy;
+  protected readonly CheckIcon = LucideCheck;
 
   readonly variant = input<ButtonVariant>('ghost');
   readonly size = input<ButtonSize>('icon-xs');
@@ -203,7 +208,7 @@ export class LkTerminalCopyButton {
 
 @Component({
   selector: 'button[lkTerminalClearButton], lk-terminal-clear-button',
-  imports: [LucideAngularModule],
+  imports: [LucideTrash],
   host: {
     'data-slot': 'terminal-clear-button',
     type: 'button',
@@ -211,11 +216,10 @@ export class LkTerminalCopyButton {
     '[class]': 'hostClass()',
     '(click)': 'ctx.clear()',
   },
-  template: `<lucide-icon [img]="Trash2Icon" class="size-3.5" aria-hidden="true" />`,
+  template: `<svg lucideTrash class="size-3.5" aria-hidden="true" />`,
 })
 export class LkTerminalClearButton {
   protected readonly ctx = inject(LK_TERMINAL_CONTEXT);
-  protected readonly Trash2Icon = Trash2Icon;
   readonly class = input<string>('');
 
   protected readonly hostClass = computed(() =>

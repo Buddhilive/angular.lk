@@ -14,7 +14,12 @@ import {
   signal,
 } from '@angular/core';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
-import { CheckIcon, CopyIcon, FileCode2Icon, LucideAngularModule } from 'lucide-angular';
+import {
+  LucideCheck,
+  LucideCopy,
+  LucideDynamicIcon,
+  LucideFileCodeCorner,
+} from '@lucide/angular';
 import { AiMarkdownService } from '../../services/ai-markdown.service';
 import { ThemeService } from '../../services/theme.service';
 import { cn } from '../../utils/cn';
@@ -126,18 +131,17 @@ export class LkCodeBlockHeader {
  */
 @Component({
   selector: 'lk-code-block-title',
-  imports: [LucideAngularModule],
+  imports: [LucideFileCodeCorner],
   host: {
     'data-slot': 'code-block-title',
     '[class]': 'hostClass()',
   },
   template: `
-    <lucide-icon [img]="FileCode2Icon" class="size-3.5 shrink-0" aria-hidden="true" />
+    <svg lucideFileCodeCorner class="size-3.5 shrink-0" aria-hidden="true" />
     <span class="truncate font-mono"><ng-content /></span>
   `,
 })
 export class LkCodeBlockTitle {
-  protected readonly FileCode2Icon = FileCode2Icon;
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
     cn('flex min-w-0 items-center gap-2 font-medium text-foreground', this.class()),
@@ -164,7 +168,7 @@ export class LkCodeBlockActions {
  */
 @Component({
   selector: 'button[lkCodeBlockCopyButton], lk-code-block-copy-button',
-  imports: [LucideAngularModule],
+  imports: [LucideDynamicIcon],
   host: {
     'data-slot': 'code-block-copy-button',
     type: 'button',
@@ -173,7 +177,7 @@ export class LkCodeBlockActions {
     '(click)': 'copyCode()',
   },
   template: `
-    <lucide-icon [img]="copied() ? CheckIcon : CopyIcon" class="size-3.5" aria-hidden="true" />
+    <svg [lucideIcon]="copied() ? CheckIcon : CopyIcon" class="size-3.5" aria-hidden="true" />
     <span class="sr-only">{{ copied() ? 'Copied' : 'Copy code' }}</span>
   `,
 })
@@ -182,8 +186,8 @@ export class LkCodeBlockCopyButton {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly CopyIcon = CopyIcon;
-  protected readonly CheckIcon = CheckIcon;
+  protected readonly CopyIcon = LucideCopy;
+  protected readonly CheckIcon = LucideCheck;
 
   readonly code = input<string | undefined>(undefined);
   readonly timeout = input<number>(2000);

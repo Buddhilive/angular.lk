@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Bold, Italic, Underline } from 'lucide-angular';
+import { LucideItalic, LucideLetterB, LucideUnderline } from '@lucide/angular';
 import { LkIcon, LkToggleGroup, LkToggleGroupItem } from 'lk';
 
 @Component({
@@ -20,7 +20,7 @@ import { LkIcon, LkToggleGroup, LkToggleGroupItem } from 'lk';
   `,
 })
 export class ToggleGroupSmComponent {
-  protected readonly boldIcon = Bold;
-  protected readonly italicIcon = Italic;
-  protected readonly underlineIcon = Underline;
+  protected readonly boldIcon = LucideLetterB;
+  protected readonly italicIcon = LucideItalic;
+  protected readonly underlineIcon = LucideUnderline;
 }

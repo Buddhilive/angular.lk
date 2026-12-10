@@ -8,7 +8,7 @@ import {
   input,
   model,
 } from '@angular/core';
-import { ChevronsUpDownIcon, LucideAngularModule } from 'lucide-angular';
+import { LucideChevronsUpDown } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { buttonVariants } from '../button';
 import {
@@ -134,7 +134,7 @@ export class LkPlanAction {}
 
 @Component({
   selector: 'lk-plan-trigger, span[lkPlanTrigger]',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronsUpDown],
   host: {
     'data-slot': 'plan-trigger',
     class: 'inline-flex shrink-0',
@@ -147,14 +147,13 @@ export class LkPlanAction {}
       [attr.data-state]="collapsible.open() ? 'open' : 'closed'"
       (click)="collapsible.toggle()"
     >
-      <lucide-icon [img]="ChevronsUpDownIcon" class="size-4" aria-hidden="true" />
+      <svg lucideChevronsUpDown class="size-4" aria-hidden="true" />
       <span class="sr-only">{{ collapsible.open() ? 'Collapse plan' : 'Expand plan' }}</span>
     </button>
   `,
 })
 export class LkPlanTrigger {
   protected readonly collapsible = inject(LK_COLLAPSIBLE);
-  protected readonly ChevronsUpDownIcon = ChevronsUpDownIcon;
   readonly class = input<string>('');
 
   protected readonly buttonClass = computed(() =>

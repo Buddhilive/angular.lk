@@ -1,5 +1,5 @@
 import { Component, computed, Directive, input, output } from '@angular/core';
-import { LucideAngularModule, XIcon } from 'lucide-angular';
+import { LucideX } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { buttonVariants, type ButtonSize, type ButtonVariant } from '../button';
 
@@ -108,7 +108,7 @@ export class LkArtifactAction {
 
 @Component({
   selector: 'button[lkArtifactClose], lk-artifact-close',
-  imports: [LucideAngularModule],
+  imports: [LucideX],
   host: {
     'data-slot': 'artifact-close',
     type: 'button',
@@ -118,13 +118,12 @@ export class LkArtifactAction {
   },
   template: `
     <ng-content>
-      <lucide-icon [img]="XIcon" class="size-4" aria-hidden="true" />
+      <svg lucideX class="size-4" aria-hidden="true" />
       <span class="sr-only">Close</span>
     </ng-content>
   `,
 })
 export class LkArtifactClose {
-  protected readonly XIcon = XIcon;
   readonly class = input<string>('');
   readonly closed = output<void>();
 

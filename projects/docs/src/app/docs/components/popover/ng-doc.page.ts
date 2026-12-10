@@ -6,7 +6,7 @@ const PopoverPage: NgDocPage = {
   title: 'Popover',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 33,
+  order: 36,
   demos: { PopoverDemoComponent },
 };
 

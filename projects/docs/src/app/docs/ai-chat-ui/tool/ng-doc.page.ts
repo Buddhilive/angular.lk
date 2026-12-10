@@ -6,7 +6,7 @@ const ToolPage: NgDocPage = {
   title: 'Tool',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 19,
+  order: 43,
   demos: { ToolDemoComponent },
 };
 

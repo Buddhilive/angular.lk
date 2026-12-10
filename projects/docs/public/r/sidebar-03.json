@@ -1,0 +1,28 @@
+{
+  "$schema": "https://angular.lk/schema/registry-item.json",
+  "name": "sidebar-03",
+  "type": "registry:block",
+  "title": "Sidebar 03",
+  "description": "Sidebar 03 application block for angular.lk.",
+  "dependencies": [
+    "@lucide/angular"
+  ],
+  "registryDependencies": [
+    "breadcrumb",
+    "icon",
+    "separator",
+    "shared-sidebar-data",
+    "sidebar"
+  ],
+  "files": [
+    {
+      "path": "projects/docs/src/app/docs/blocks/sidebar-03/sidebar-03.component.ts",
+      "type": "registry:block",
+      "content": "import { Component, signal } from '@angular/core';\r\nimport { LucideGalleryVerticalEnd } from '@lucide/angular';\r\nimport {\r\n  LkBreadcrumb,\r\n  LkBreadcrumbItem,\r\n  LkBreadcrumbLink,\r\n  LkBreadcrumbList,\r\n  LkBreadcrumbPage,\r\n  LkBreadcrumbSeparator,\r\n  LkIcon,\r\n  LkSeparator,\r\n  LkSidebar,\r\n  LkSidebarContent,\r\n  LkSidebarGroup,\r\n  LkSidebarHeader,\r\n  LkSidebarInset,\r\n  LkSidebarMenu,\r\n  LkSidebarMenuButton,\r\n  LkSidebarMenuItem,\r\n  LkSidebarMenuSub,\r\n  LkSidebarMenuSubButton,\r\n  LkSidebarMenuSubItem,\r\n  LkSidebarProvider,\r\n  LkSidebarRail,\r\n  LkSidebarTrigger,\r\n} from 'lk';\r\nimport { SIDEBAR_DOCS_NAV } from '../shared/sidebar-data';\r\n\r\n@Component({\r\n  selector: 'app-sidebar-03',\r\n  imports: [\r\n    LkBreadcrumb,\r\n    LkBreadcrumbItem,\r\n    LkBreadcrumbLink,\r\n    LkBreadcrumbList,\r\n    LkBreadcrumbPage,\r\n    LkBreadcrumbSeparator,\r\n    LkIcon,\r\n    LkSeparator,\r\n    LkSidebar,\r\n    LkSidebarContent,\r\n    LkSidebarGroup,\r\n    LkSidebarHeader,\r\n    LkSidebarInset,\r\n    LkSidebarMenu,\r\n    LkSidebarMenuButton,\r\n    LkSidebarMenuItem,\r\n    LkSidebarMenuSub,\r\n    LkSidebarMenuSubButton,\r\n    LkSidebarMenuSubItem,\r\n    LkSidebarProvider,\r\n    LkSidebarRail,\r\n    LkSidebarTrigger,\r\n  ],\r\n  template: `\r\n    <lk-sidebar-provider>\r\n      <lk-sidebar>\r\n        <lk-sidebar-header>\r\n          <ul lkSidebarMenu>\r\n            <li lkSidebarMenuItem>\r\n              <a lkSidebarMenuButton size=\"lg\" href=\"#docs\" (click)=\"$event.preventDefault()\">\r\n                <div class=\"flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground\">\r\n                  <lk-icon [icon]=\"BrandIcon\" class=\"size-4\" />\r\n                </div>\r\n                <div class=\"flex flex-col gap-0.5 leading-none\">\r\n                  <span class=\"font-medium\">Documentation</span>\r\n                  <span class=\"text-xs text-muted-foreground\">v1.0.0</span>\r\n                </div>\r\n              </a>\r\n            </li>\r\n          </ul>\r\n        </lk-sidebar-header>\r\n        <lk-sidebar-content>\r\n          <lk-sidebar-group>\r\n            <ul lkSidebarMenu>\r\n              @for (group of navGroups; track group.title) {\r\n                <li lkSidebarMenuItem>\r\n                  <a lkSidebarMenuButton [href]=\"group.url\" (click)=\"$event.preventDefault()\" class=\"font-medium\">\r\n                    {{ group.title }}\r\n                  </a>\r\n                  @if (group.items.length) {\r\n                    <ul lkSidebarMenuSub>\r\n                      @for (item of group.items; track item.title) {\r\n                        <li lkSidebarMenuSubItem>\r\n                          <a\r\n                            lkSidebarMenuSubButton\r\n                            [href]=\"item.url\"\r\n                            [isActive]=\"activeItem() === item.title\"\r\n                            (click)=\"$event.preventDefault(); activeItem.set(item.title)\"\r\n                          >\r\n                            {{ item.title }}\r\n                          </a>\r\n                        </li>\r\n                      }\r\n                    </ul>\r\n                  }\r\n                </li>\r\n              }\r\n            </ul>\r\n          </lk-sidebar-group>\r\n        </lk-sidebar-content>\r\n        <button lkSidebarRail aria-label=\"Toggle sidebar\"></button>\r\n      </lk-sidebar>\r\n      <main lkSidebarInset>\r\n        <header class=\"flex h-16 shrink-0 items-center gap-2 border-b px-4\">\r\n          <lk-sidebar-trigger class=\"-ml-1\" />\r\n          <lk-separator orientation=\"vertical\" class=\"mr-2 h-4\" />\r\n          <lk-breadcrumb>\r\n            <ol lkBreadcrumbList>\r\n              <li lkBreadcrumbItem class=\"hidden md:block\">\r\n                <a lkBreadcrumbLink href=\"#docs\" (click)=\"$event.preventDefault()\">\r\n                  Building Your Application\r\n                </a>\r\n              </li>\r\n              <li lkBreadcrumbSeparator class=\"hidden md:block\"></li>\r\n              <li lkBreadcrumbItem>\r\n                <span lkBreadcrumbPage>{{ activeItem() }}</span>\r\n              </li>\r\n            </ol>\r\n          </lk-breadcrumb>\r\n        </header>\r\n        <div class=\"flex flex-1 flex-col gap-4 p-4\">\r\n          <div class=\"grid auto-rows-min gap-4 md:grid-cols-3\">\r\n            <div class=\"aspect-video rounded-xl bg-muted/50\"></div>\r\n            <div class=\"aspect-video rounded-xl bg-muted/50\"></div>\r\n            <div class=\"aspect-video rounded-xl bg-muted/50\"></div>\r\n          </div>\r\n          <div class=\"min-h-[60vh] flex-1 rounded-xl bg-muted/50\"></div>\r\n        </div>\r\n      </main>\r\n    </lk-sidebar-provider>\r\n  `,\r\n})\r\nexport class Sidebar03Component {\r\n  protected readonly BrandIcon = LucideGalleryVerticalEnd;\r\n  protected readonly navGroups = SIDEBAR_DOCS_NAV;\r\n  protected readonly activeItem = signal('Data Fetching');\r\n}\r\n"
+    }
+  ],
+  "categories": [
+    "blocks",
+    "sidebar"
+  ]
+}

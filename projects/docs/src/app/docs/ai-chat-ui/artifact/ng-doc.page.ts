@@ -6,7 +6,7 @@ const ArtifactPage: NgDocPage = {
   title: 'Artifact',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 28,
+  order: 2,
   demos: { ArtifactDemoComponent },
 };
 

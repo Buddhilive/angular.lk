@@ -12,7 +12,7 @@ import {
   PLATFORM_ID,
   signal,
 } from '@angular/core';
-import { CheckIcon, CopyIcon, LucideAngularModule } from 'lucide-angular';
+import { LucideCheck, LucideCopy, LucideDynamicIcon } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { buttonVariants } from '../button';
 import {
@@ -106,7 +106,7 @@ export class LkSnippetInput {
 
 @Component({
   selector: 'button[lkSnippetCopyButton], lk-snippet-copy-button',
-  imports: [LucideAngularModule],
+  imports: [LucideDynamicIcon],
   host: {
     'data-slot': 'snippet-copy-button',
     'data-size': 'icon-xs',
@@ -119,7 +119,7 @@ export class LkSnippetInput {
     '(keydown.enter)': 'copy()',
     '(keydown.space)': 'onSpace($event)',
   },
-  template: `<lucide-icon [img]="copied() ? CheckIcon : CopyIcon" class="size-3.5" aria-hidden="true" />`,
+  template: `<svg [lucideIcon]="copied() ? CheckIcon : CopyIcon" class="size-3.5" aria-hidden="true" />`,
 })
 export class LkSnippetCopyButton {
   protected readonly ctx = inject(LK_SNIPPET_CONTEXT);
@@ -128,8 +128,8 @@ export class LkSnippetCopyButton {
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly isNativeButton = this.el.nativeElement.tagName === 'BUTTON';
-  protected readonly CopyIcon = CopyIcon;
-  protected readonly CheckIcon = CheckIcon;
+  protected readonly CopyIcon = LucideCopy;
+  protected readonly CheckIcon = LucideCheck;
 
   readonly timeout = input<number>(2000);
   readonly class = input<string>('');

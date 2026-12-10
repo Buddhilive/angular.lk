@@ -11,7 +11,7 @@ const BreadcrumbPage: NgDocPage = {
   title: 'Breadcrumb',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 40,
+  order: 7,
   demos: {
     BreadcrumbDemoComponent,
     BreadcrumbSeparatorComponent,

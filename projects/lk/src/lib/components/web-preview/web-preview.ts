@@ -14,13 +14,12 @@ import {
 } from '@angular/core';
 import { DomSanitizer, type SafeResourceUrl } from '@angular/platform-browser';
 import {
-  ChevronDownIcon,
-  ExternalLinkIcon,
-  LucideAngularModule,
-  RefreshCwIcon,
-  TerminalIcon,
-  Trash2Icon,
-} from 'lucide-angular';
+  LucideChevronDown,
+  LucideExternalLink,
+  LucideRefreshCw,
+  LucideTerminal,
+  LucideTrash,
+} from '@lucide/angular';
 import { isSafeUrl } from '../../services/ai-markdown.service';
 import { cn } from '../../utils/cn';
 import { buttonVariants } from '../button';
@@ -155,7 +154,7 @@ export class LkWebPreviewNavigationButton {
 
 @Component({
   selector: 'lk-web-preview-url',
-  imports: [LucideAngularModule],
+  imports: [LucideExternalLink, LucideRefreshCw],
   host: {
     'data-slot': 'web-preview-url',
     '[class]': 'hostClass()',
@@ -177,7 +176,7 @@ export class LkWebPreviewNavigationButton {
         aria-label="Reload preview"
         (click)="ctx.reload()"
       >
-        <lucide-icon [img]="RefreshCwIcon" class="size-3.5" aria-hidden="true" />
+        <svg lucideRefreshCw class="size-3.5" aria-hidden="true" />
       </button>
     }
     @if (safeExternalUrl(); as extUrl) {
@@ -188,15 +187,13 @@ export class LkWebPreviewNavigationButton {
         class="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring"
         aria-label="Open preview in new tab"
       >
-        <lucide-icon [img]="ExternalLinkIcon" class="size-3.5" aria-hidden="true" />
+        <svg lucideExternalLink class="size-3.5" aria-hidden="true" />
       </a>
     }
   `,
 })
 export class LkWebPreviewUrl {
   protected readonly ctx = inject(LK_WEB_PREVIEW_CONTEXT);
-  protected readonly RefreshCwIcon = RefreshCwIcon;
-  protected readonly ExternalLinkIcon = ExternalLinkIcon;
 
   readonly placeholder = input<string>('https://example.com');
   readonly showRefresh = input<boolean>(true);
@@ -293,7 +290,7 @@ export class LkWebPreviewBody {
 
 @Component({
   selector: 'lk-web-preview-console',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronDown, LucideTerminal, LucideTrash],
   host: {
     'data-slot': 'web-preview-console',
     '[class]': 'hostClass()',
@@ -306,15 +303,15 @@ export class LkWebPreviewBody {
         [attr.aria-expanded]="ctx.consoleOpen()"
         (click)="ctx.toggleConsole()"
       >
-        <lucide-icon [img]="TerminalIcon" class="size-3.5" aria-hidden="true" />
+        <svg lucideTerminal class="size-3.5" aria-hidden="true" />
         <span>Console</span>
         @if (logs().length > 0) {
           <span class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[10px] text-foreground">
             {{ logs().length }}
           </span>
         }
-        <lucide-icon
-          [img]="ChevronDownIcon"
+        <svg lucideChevronDown
+         
           class="ml-auto size-3.5 transition-transform duration-200"
           [class.rotate-180]="ctx.consoleOpen()"
           aria-hidden="true"
@@ -327,7 +324,7 @@ export class LkWebPreviewBody {
           aria-label="Clear console logs"
           (click)="clear.emit()"
         >
-          <lucide-icon [img]="Trash2Icon" class="size-3" aria-hidden="true" />
+          <svg lucideTrash class="size-3" aria-hidden="true" />
         </button>
       }
     </div>
@@ -356,9 +353,6 @@ export class LkWebPreviewBody {
 })
 export class LkWebPreviewConsole {
   protected readonly ctx = inject(LK_WEB_PREVIEW_CONTEXT);
-  protected readonly TerminalIcon = TerminalIcon;
-  protected readonly ChevronDownIcon = ChevronDownIcon;
-  protected readonly Trash2Icon = Trash2Icon;
 
   readonly logs = input<readonly WebPreviewLogEntry[]>([]);
   readonly class = input<string>('');

@@ -10,7 +10,7 @@ const KbdPage: NgDocPage = {
   title: 'Kbd',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 8,
+  order: 30,
   demos: {
     KbdDemoComponent,
     KbdGroupComponent,

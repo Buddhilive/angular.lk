@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Link2 } from 'lucide-angular';
+import { LucideLinkHorizontal } from '@lucide/angular';
 import {
   LkButtonGroup,
   LkButtonGroupText,
@@ -39,5 +39,5 @@ import {
   `,
 })
 export class InputGroupButtonGroupComponent {
-  protected readonly linkIcon = Link2;
+  protected readonly linkIcon = LucideLinkHorizontal;
 }

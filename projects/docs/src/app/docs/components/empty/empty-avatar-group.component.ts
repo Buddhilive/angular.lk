@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Plus } from 'lucide-angular';
+import { LucidePlus } from '@lucide/angular';
 import {
   LkAvatar,
   LkAvatarFallback,
@@ -65,5 +65,5 @@ import {
   `,
 })
 export class EmptyAvatarGroupComponent {
-  protected readonly plusIcon = Plus;
+  protected readonly plusIcon = LucidePlus;
 }

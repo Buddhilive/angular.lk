@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Underline } from 'lucide-angular';
+import { LucideUnderline } from '@lucide/angular';
 import { LkIcon, LkToggle } from 'lk';
 
 @Component({
@@ -12,5 +12,5 @@ import { LkIcon, LkToggle } from 'lk';
   `,
 })
 export class ToggleDisabledComponent {
-  protected readonly underlineIcon = Underline;
+  protected readonly underlineIcon = LucideUnderline;
 }

@@ -10,7 +10,7 @@ const CalendarPage: NgDocPage = {
   title: 'Calendar',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 52,
+  order: 10,
   demos: {
     CalendarDemoComponent,
     CalendarHijriComponent,

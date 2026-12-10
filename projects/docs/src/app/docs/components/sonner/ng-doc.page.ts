@@ -7,7 +7,7 @@ const SonnerPage: NgDocPage = {
   title: 'Sonner',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 36,
+  order: 47,
   demos: { SonnerDemoComponent, SonnerTypesComponent },
 };
 

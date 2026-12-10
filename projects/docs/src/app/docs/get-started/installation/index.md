@@ -18,7 +18,7 @@ Initialize `components.json`, the `cn()` helper, and Tailwind v4 `oklch` design 
 npx @buddhilive/cli init
 ```
 
-The `init` command detects your Angular project (`angular.json`), installs the core styling utilities (`clsx`, `tailwind-merge`, `class-variance-authority`, `lucide-angular`), scaffolds `cn()`, and injects the base `oklch` CSS variables into your global stylesheet.
+The `init` command detects your Angular project (`angular.json`), installs the core styling utilities (`clsx`, `tailwind-merge`, `class-variance-authority`, `@lucide/angular`), scaffolds `cn()`, and injects the base `oklch` CSS variables into your global stylesheet. If `components.json` already exists, `init` automatically delegates to the `update` workflow.
 
 Add components or blocks directly into your source tree with automatic transitive dependency resolution:
 
@@ -26,8 +26,17 @@ Add components or blocks directly into your source tree with automatic transitiv
 npx @buddhilive/cli add button card dialog tabs switch
 ```
 
+Update installed components and global CSS tokens against the upstream registry:
+
+```bash
+npx @buddhilive/cli update
+```
+
+`lk update` reads `components.json`, scans your configured `ui`, `blocks`, `services`, and `components` paths, compares each installed item against the registry, and prompts one by one before replacing modified files. Pass `-y` (`--yes`) to replace all outdated items without prompting, or `--skip-install` to skip installing updated npm dependencies.
+
 Useful CLI commands:
 
+- `lk update [-y] [--skip-install]` — Check installed components against `components.json` and update outdated files and tokens
 - `lk search [query]` — Search available components, blocks, and charts
 - `lk view <item...>` — Inspect registry metadata, files, and dependencies
 - `lk diff <component>` — Compare local files against upstream registry sources
@@ -40,7 +49,7 @@ Useful CLI commands:
 Install `@buddhilive/lk` alongside its peer and styling dependencies:
 
 ```bash
-npm install @buddhilive/lk @angular/cdk lucide-angular class-variance-authority clsx tailwind-merge
+npm install @buddhilive/lk @angular/cdk @lucide/angular class-variance-authority clsx tailwind-merge
 ```
 
 ### 2. Import Stylesheets

@@ -6,7 +6,7 @@ const DirectionPage: NgDocPage = {
   title: 'Direction',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 5,
+  order: 19,
   demos: { DirectionDemoComponent },
 };
 

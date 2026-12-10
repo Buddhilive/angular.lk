@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CircleFadingArrowUp } from 'lucide-angular';
+import { LucideCircleFadingArrowUp } from '@lucide/angular';
 import { LkButton, LkIcon } from 'lk';
 
 @Component({
@@ -12,5 +12,5 @@ import { LkButton, LkIcon } from 'lk';
   `,
 })
 export class ButtonIconComponent {
-  protected readonly arrowUpIcon = CircleFadingArrowUp;
+  protected readonly arrowUpIcon = LucideCircleFadingArrowUp;
 }

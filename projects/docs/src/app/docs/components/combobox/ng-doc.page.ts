@@ -9,7 +9,7 @@ const ComboboxPage: NgDocPage = {
   title: 'Combobox',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 53,
+  order: 15,
   demos: {
     ComboboxDemoComponent,
     ComboboxPopoverComponent,

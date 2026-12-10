@@ -1,5 +1,5 @@
 import { booleanAttribute, Component, computed, Directive, inject, input, model } from '@angular/core';
-import { ChevronDownIcon, FileIcon, LucideAngularModule } from 'lucide-angular';
+import { LucideChevronDown, LucideFile } from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import { buttonVariants, type ButtonSize, type ButtonVariant } from '../button';
 import {
@@ -54,7 +54,7 @@ export class LkQueueSection {
 
 @Component({
   selector: 'lk-queue-section-trigger',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronDown],
   template: `
     <button
       type="button"
@@ -64,8 +64,8 @@ export class LkQueueSection {
       [attr.data-state]="collapsible.open() ? 'open' : 'closed'"
       (click)="collapsible.toggle()"
     >
-      <lucide-icon
-        [img]="ChevronDownIcon"
+      <svg lucideChevronDown
+       
         class="size-3.5 shrink-0 transition-transform duration-200"
         [class.-rotate-90]="!collapsible.open()"
         aria-hidden="true"
@@ -76,7 +76,6 @@ export class LkQueueSection {
 })
 export class LkQueueSectionTrigger {
   protected readonly collapsible = inject(LK_COLLAPSIBLE);
-  protected readonly ChevronDownIcon = ChevronDownIcon;
   readonly class = input<string>('');
 
   protected readonly triggerClass = computed(() =>
@@ -286,18 +285,17 @@ export class LkQueueItemImage {
 
 @Component({
   selector: 'lk-queue-item-file',
-  imports: [LucideAngularModule],
+  imports: [LucideFile],
   host: {
     'data-slot': 'queue-item-file',
     '[class]': 'hostClass()',
   },
   template: `
-    <lucide-icon [img]="FileIcon" class="size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
+    <svg lucideFile class="size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
     <span class="max-w-28 truncate"><ng-content /></span>
   `,
 })
 export class LkQueueItemFile {
-  protected readonly FileIcon = FileIcon;
   readonly class = input<string>('');
   protected readonly hostClass = computed(() =>
     cn(

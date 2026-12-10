@@ -6,7 +6,7 @@ const ProgressPage: NgDocPage = {
   title: 'Progress',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 28,
+  order: 37,
   demos: { ProgressDemoComponent },
 };
 

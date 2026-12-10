@@ -7,13 +7,12 @@ import {
   model,
 } from '@angular/core';
 import {
-  AlertCircleIcon,
-  CheckCircle2Icon,
-  ChevronRightIcon,
-  CircleIcon,
-  Loader2Icon,
-  LucideAngularModule,
-} from 'lucide-angular';
+  LucideChevronRight,
+  LucideCircle,
+  LucideCircleCheckBig,
+  LucideCircleExclamationPoint,
+  LucideLoaderCircle,
+} from '@lucide/angular';
 import { cn } from '../../utils/cn';
 import {
   LK_COLLAPSIBLE,
@@ -57,7 +56,7 @@ export class LkTrace {
  */
 @Component({
   selector: 'lk-trace-trigger',
-  imports: [LucideAngularModule],
+  imports: [LucideChevronRight, LucideCircle, LucideCircleCheckBig, LucideCircleExclamationPoint, LucideLoaderCircle],
   host: {
     'data-slot': 'trace-trigger',
   },
@@ -72,16 +71,16 @@ export class LkTrace {
       <span class="inline-flex size-4 shrink-0 items-center justify-center" aria-hidden="true">
         @switch (status()) {
           @case ('running') {
-            <lucide-icon [img]="Loader2Icon" class="size-3.5 animate-spin text-muted-foreground" />
+            <svg lucideLoaderCircle class="size-3.5 animate-spin text-muted-foreground" />
           }
           @case ('error') {
-            <lucide-icon [img]="AlertCircleIcon" class="size-3.5 text-destructive" />
+            <svg lucideCircleExclamationPoint class="size-3.5 text-destructive" />
           }
           @case ('pending') {
-            <lucide-icon [img]="CircleIcon" class="size-3 text-muted-foreground/60" />
+            <svg lucideCircle class="size-3 text-muted-foreground/60" />
           }
           @default {
-            <lucide-icon [img]="CheckCircle2Icon" class="size-3.5 text-emerald-600 dark:text-emerald-400" />
+            <svg lucideCircleCheckBig class="size-3.5 text-emerald-600 dark:text-emerald-400" />
           }
         }
       </span>
@@ -93,8 +92,8 @@ export class LkTrace {
           {{ duration() }}
         </span>
       }
-      <lucide-icon
-        [img]="ChevronRightIcon"
+      <svg lucideChevronRight
+       
         class="size-3.5 shrink-0 text-muted-foreground transition-transform duration-200"
         [class.rotate-90]="collapsible.open()"
         aria-hidden="true"
@@ -104,11 +103,6 @@ export class LkTrace {
 })
 export class LkTraceTrigger {
   protected readonly collapsible = inject(LK_COLLAPSIBLE);
-  protected readonly Loader2Icon = Loader2Icon;
-  protected readonly AlertCircleIcon = AlertCircleIcon;
-  protected readonly CircleIcon = CircleIcon;
-  protected readonly CheckCircle2Icon = CheckCircle2Icon;
-  protected readonly ChevronRightIcon = ChevronRightIcon;
 
   readonly status = input<TraceStatus>('complete');
   readonly duration = input<string | undefined>(undefined);
@@ -146,7 +140,7 @@ export class LkTraceContent {
  */
 @Component({
   selector: 'lk-trace-step',
-  imports: [LucideAngularModule],
+  imports: [LucideCircle, LucideCircleCheckBig, LucideCircleExclamationPoint, LucideLoaderCircle],
   host: {
     'data-slot': 'trace-step',
     '[attr.data-status]': 'status()',
@@ -156,16 +150,16 @@ export class LkTraceContent {
     <span class="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center" aria-hidden="true">
       @switch (status()) {
         @case ('running') {
-          <lucide-icon [img]="Loader2Icon" class="size-3.5 animate-spin text-foreground" />
+          <svg lucideLoaderCircle class="size-3.5 animate-spin text-foreground" />
         }
         @case ('error') {
-          <lucide-icon [img]="AlertCircleIcon" class="size-3.5 text-destructive" />
+          <svg lucideCircleExclamationPoint class="size-3.5 text-destructive" />
         }
         @case ('pending') {
-          <lucide-icon [img]="CircleIcon" class="size-3 text-muted-foreground/50" />
+          <svg lucideCircle class="size-3 text-muted-foreground/50" />
         }
         @default {
-          <lucide-icon [img]="CheckCircle2Icon" class="size-3.5 text-muted-foreground" />
+          <svg lucideCircleCheckBig class="size-3.5 text-muted-foreground" />
         }
       }
     </span>
@@ -181,10 +175,6 @@ export class LkTraceContent {
   `,
 })
 export class LkTraceStep {
-  protected readonly Loader2Icon = Loader2Icon;
-  protected readonly AlertCircleIcon = AlertCircleIcon;
-  protected readonly CircleIcon = CircleIcon;
-  protected readonly CheckCircle2Icon = CheckCircle2Icon;
 
   readonly label = input.required<string>();
   readonly status = input<TraceStatus>('complete');

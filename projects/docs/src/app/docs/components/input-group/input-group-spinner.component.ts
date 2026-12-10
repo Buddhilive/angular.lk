@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Loader } from 'lucide-angular';
+import { LucideLoader } from '@lucide/angular';
 import {
   LkIcon,
   LkInputGroup,
@@ -56,5 +56,5 @@ import {
   `,
 })
 export class InputGroupSpinnerComponent {
-  protected readonly loaderIcon = Loader;
+  protected readonly loaderIcon = LucideLoader;
 }

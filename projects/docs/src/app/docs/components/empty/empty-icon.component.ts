@@ -1,5 +1,10 @@
 import { Component } from '@angular/core';
-import { Bookmark, Heart, Inbox, Star } from 'lucide-angular';
+import {
+  LucideBookmark,
+  LucideHeart,
+  LucideInbox,
+  LucideStar,
+} from '@lucide/angular';
 import {
   LkEmpty,
   LkEmptyDescription,
@@ -72,8 +77,8 @@ import {
   `,
 })
 export class EmptyIconComponent {
-  protected readonly inboxIcon = Inbox;
-  protected readonly starIcon = Star;
-  protected readonly heartIcon = Heart;
-  protected readonly bookmarkIcon = Bookmark;
+  protected readonly inboxIcon = LucideInbox;
+  protected readonly starIcon = LucideStar;
+  protected readonly heartIcon = LucideHeart;
+  protected readonly bookmarkIcon = LucideBookmark;
 }

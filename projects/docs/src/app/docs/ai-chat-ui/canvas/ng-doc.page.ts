@@ -6,7 +6,7 @@ const CanvasPage: NgDocPage = {
   title: 'Canvas',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 47,
+  order: 6,
   demos: { CanvasDemoComponent },
 };
 

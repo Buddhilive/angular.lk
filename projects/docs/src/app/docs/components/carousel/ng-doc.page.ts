@@ -11,7 +11,7 @@ const CarouselPage: NgDocPage = {
   title: 'Carousel',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 55,
+  order: 12,
   demos: {
     CarouselDemoComponent,
     CarouselSizeComponent,

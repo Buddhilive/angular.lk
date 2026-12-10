@@ -15,7 +15,7 @@ const ItemPage: NgDocPage = {
   title: 'Item',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 7,
+  order: 29,
   demos: {
     ItemDemoComponent,
     ItemVariantComponent,

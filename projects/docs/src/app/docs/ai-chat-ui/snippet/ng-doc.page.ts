@@ -6,7 +6,7 @@ const SnippetPage: NgDocPage = {
   title: 'Snippet',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 24,
+  order: 34,
   demos: { SnippetDemoComponent },
 };
 

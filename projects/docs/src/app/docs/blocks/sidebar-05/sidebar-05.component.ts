@@ -1,5 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { GalleryVerticalEnd, Minus, Plus, Search } from 'lucide-angular';
+import {
+  LucideGalleryVerticalEnd,
+  LucideMinus,
+  LucidePlus,
+  LucideSearch,
+} from '@lucide/angular';
 import {
   LkBreadcrumb,
   LkBreadcrumbItem,
@@ -162,10 +167,10 @@ import { SIDEBAR_DOCS_NAV } from '../shared/sidebar-data';
   `,
 })
 export class Sidebar05Component {
-  protected readonly BrandIcon = GalleryVerticalEnd;
-  protected readonly SearchIcon = Search;
-  protected readonly PlusIcon = Plus;
-  protected readonly MinusIcon = Minus;
+  protected readonly BrandIcon = LucideGalleryVerticalEnd;
+  protected readonly SearchIcon = LucideSearch;
+  protected readonly PlusIcon = LucidePlus;
+  protected readonly MinusIcon = LucideMinus;
 
   protected readonly navGroups = SIDEBAR_DOCS_NAV;
   protected readonly activeItem = signal('Data Fetching');

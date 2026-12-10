@@ -7,7 +7,7 @@ const AlertPage: NgDocPage = {
   title: 'Alert',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 27,
+  order: 2,
   demos: { AlertDemoComponent, AlertDestructiveComponent },
 };
 

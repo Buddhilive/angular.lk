@@ -6,7 +6,7 @@ const VoiceSelectorPage: NgDocPage = {
   title: 'Voice Selector',
   mdFile: './index.md',
   category: AiChatUiCategory,
-  order: 44,
+  order: 46,
   demos: { VoiceSelectorDemoComponent },
 };
 

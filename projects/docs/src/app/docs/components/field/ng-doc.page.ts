@@ -17,7 +17,7 @@ const FieldPage: NgDocPage = {
   title: 'Field',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 25,
+  order: 23,
   demos: {
     FieldDemoComponent,
     FieldInputComponent,

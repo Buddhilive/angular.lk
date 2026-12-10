@@ -7,7 +7,7 @@ const SkeletonPage: NgDocPage = {
   title: 'Skeleton',
   mdFile: './index.md',
   category: ComponentsCategory,
-  order: 11,
+  order: 45,
   demos: { SkeletonDemoComponent, SkeletonCardComponent },
 };
 
