@@ -130,8 +130,9 @@ export class ExampleComponent {
 
 The workspace includes a Shadcn-compatible CLI (`npx @buddhilive/cli` / `lk`) in `packages/cli` for copying component and block sources directly into consumer Angular projects:
 
-- `lk init` — Detect Angular 19–22+ workspace, configure `components.json`, scaffold `cn()`, and inject Tailwind v4 `oklch` tokens.
+- `lk init` — Detect Angular 19–22+ workspace, configure `components.json`, scaffold `cn()`, and inject Tailwind v4 `oklch` tokens (delegates to `update` if `components.json` already exists).
 - `lk add <component...>` — Fetch/copy component or block sources, resolve transitive `registryDependencies` and npm dependencies, and rewrite imports to match `components.json` aliases.
+- `lk update [-y] [--skip-install]` — Check installed components against `components.json`, prompt one by one to replace outdated files, and update global CSS tokens.
 - `lk build` — Validate `registry.json` and compile static `<name>.json` + `index.json` artifacts.
 - `lk search [query]` — Search items across configured registries with pagination.
 - `lk view <item...>` — Inspect item metadata, dependencies, and files.
@@ -154,3 +155,41 @@ Contributors should follow the conventions defined in [`AGENTS.md`](./AGENTS.md)
 ## Acknowledgments & License
 
 MIT License. See [`LICENSE`](./LICENSE) and [`ACKNOWLEDGMENT.md`](./ACKNOWLEDGMENT.md) for credits and inspiration from the [shadcn/ui](https://ui.shadcn.com) project.
+
+---
+
+## Building & Publishing (Maintainers)
+
+### Component Library (`@buddhilive/lk`)
+
+1. Bump the version in [`projects/lk/package.json`](./projects/lk/package.json).
+2. Run the unit tests and build the library:
+
+```bash
+npx ng test lk --watch=false
+npx ng build lk
+```
+
+3. Publish the compiled package from `dist/lk`:
+
+```bash
+cd dist/lk
+npm publish --access public
+```
+
+### CLI (`@buddhilive/cli`)
+
+1. Bump the version in [`packages/cli/package.json`](./packages/cli/package.json).
+2. Run the CLI tests, build the CLI, and regenerate the static registry if needed:
+
+```bash
+npm run cli:test
+npm run cli:build
+npm run registry:build
+```
+
+3. Publish the CLI workspace package:
+
+```bash
+npm publish --workspace=@buddhilive/cli --access public
+```
